@@ -1,0 +1,162 @@
+[
+  {
+    "id": "tour-types-and-their-description",
+    "title": "Tour Types and their description",
+    "items": [
+      {
+        "q": "Can I combine tours?",
+        "a": "Yes, you can combine any tours."
+      },
+      {
+        "q": "Do I have to cook and set up the tents myself?",
+        "a": "No, you don't. Our team will take care of these tasks, but any help or volunteering is always welcome."
+      },
+      {
+        "q": "What is the mobile toilet?",
+        "a": "To optimize space in the jeep and maintain eco-friendly practices, we utilize a mobile toilet."
+      },
+      {
+        "q": "Can I customize my tour?",
+        "a": "Yes, we offer customizable tours. Contact us with your preferences, and we will tailor the itinerary to suit your interests."
+      },
+      {
+        "q": "What if I want to join a group tour but none are currently departing on my preferred date?",
+        "a": "You may request a private tour with the option to join other tourists. Here’s how it works:\n• We will publish a specific date for the tour on our website, open for others to join.\n• We will inform you if there is interest from other participants.\n• The tour price will be recalculated among the participants, and everyone will receive an updated booking confirmation."
+      }
+    ]
+  },
+  {
+    "id": "booking",
+    "title": "Booking",
+    "items": [
+      {
+        "q": "How can I book a tour?",
+        "a": "You can book a tour by emailing us. Our operational manager will send you a booking confirmation after all details have been agreed upon. For group bookings or special requests, please also contact us directly."
+      },
+      {
+        "q": "How do I know if my booking is confirmed?",
+        "a": "You will receive a deposit receipt confirmation email with all the tour details once your deposit has reached us, unless otherwise agreed with the manager. If you do not receive a confirmation, please contact us."
+      },
+      {
+        "q": "Can I cancel or reschedule my tour?",
+        "a": "Yes, you can reschedule your tour. Cancellation is possible for serious reasons such as flight delays, illness, etc. Please refer to our Payment & Refund policy on our website for specific details and any applicable fees."
+      },
+      {
+        "q": "Can I book a last-minute tour?",
+        "a": "Last-minute bookings are subject to availability. We recommend contacting us directly to check for open spots and to make arrangements as soon as possible."
+      },
+      {
+        "q": "What are your tour booking office hours?",
+        "a": "Our office hours are Monday to Friday, 8 AM to 5 PM."
+      }
+    ]
+  },
+  {
+    "id": "payments",
+    "title": "Payments",
+    "items": [
+      {
+        "q": "Is there a deposit required for booking?",
+        "a": "Yes, a deposit, as specified on the website, is required to secure your booking. This helps cover the costs of pre-arranged services and ensures the smooth organization of your upcoming tour."
+      },
+      {
+        "q": "Can I get a receipt or invoice for my booking?",
+        "a": "Yes, a deposit receipt and invoice will be provided electronically via email for your booking. If you require a different type of receipt, please let us know."
+      },
+      {
+        "q": "What is your refund policy?",
+        "a": "Our cancellation policy allows for cancellation up to two weeks before the tour departure. Payments can be refunded as a voucher, allowing you to reschedule the tour for different dates.\nAlternatively, the payment can be returned in USD via bank transfer, with a fee of 20% of the total amount withheld. Please refer to our Payment & Refund policy on our website for more information."
+      },
+      {
+        "q": "Are there any additional costs or hidden fees?",
+        "a": "The total amount does not include any bank transaction fees or commissions. These additional charges must be covered by the sender.\nWe strive to make all costs transparent. Any additional costs, such as optional activities or personal expenses, will be clearly outlined in the tour description."
+      }
+    ]
+  },
+  {
+    "id": "preparation-and-requirements",
+    "title": "Preparation and Requirements",
+    "items": [
+      {
+        "q": "When is the best season to visit Mangystau? Do you run tours in winter?",
+        "a": "Our 4×4 expedition season runs from March through November. The peak months are spring (April–June), when temperatures are mild and desert wildflowers bloom, and autumn (September–October), with golden light and crisp nights.\nWe do not run regular off-road tours in winter (December–February) due to freezing temperatures, fierce steppe winds, and muddy clay tracks."
+      },
+      {
+        "q": "What should I pack for the tour?",
+        "a": "• Comfortable Clothing: Lightweight, breathable clothes for the day and warmer layers for the evening, as desert climates can vary greatly.\n• Sturdy Footwear: Hiking boots or sturdy sneakers for exploring rocky terrain.\n• Hat or Cap: For sun protection.\n• Sunscreen: High SPF to protect against strong sun exposure.\n• Sunglasses: UV-protective lenses.\n• Reusable Water Bottle: Stay hydrated throughout the tour.\n• Snacks: Energy bars or nuts for quick energy boosts.\nPersonal Items\n• Passport/ID: Required for identification and bookings.\n• First Aid Kit: Include basic items like band-aids, antiseptic, and any personal medications.\n• Lip Balm: To prevent dry, cracked lips in arid climates.\n• Insect Repellent: Useful, especially if visiting areas with bugs.\nGadgets\n• Camera or Smartphone: To capture the stunning landscapes.\n• Power Bank: To keep your devices charged.\n• Portable Wi-Fi or Local SIM: If you need connectivity during the tour.\nMiscellaneous\n• Backpack: A small, comfortable one to carry daily essentials.\n• Raincoat or Windbreaker: In case of unexpected weather.\n• Towel or Wipes: For personal hygiene.\nOptional\n• Notebook or Sketchpad: To journal or draw inspiration from the unique surroundings.\n• Guidebook or Map: If you'd like to learn more about the region."
+      },
+      {
+        "q": "Do I need travel insurance if I have my own?",
+        "a": "Travel insurance is mandatory for tours within Kazakhstan, as required by government regulations. It is included in the tour price and costs a maximum of $2 per day. This insurance provides coverage of up to $10,000 for unforeseen situations during the tour. While this travel insurance cannot be excluded from your package, there are no restrictions on any additional insurance you may choose to have for yourself."
+      },
+      {
+        "q": "Are there any age restrictions for your tours?",
+        "a": "For private tours, we do not have any specific restrictions; however, you should consider the tour itinerary to ensure it is appropriate for your children. For group tours, we recommend that children under 8 years old do not join. Tourists aged 8 to 99 years old may apply for any tour, considering their health and fitness."
+      },
+      {
+        "q": "Are there restrooms available during the tours?",
+        "a": "Yes, restrooms are available at various points during the tour. Your guide will inform you of restroom locations and opportunities for breaks."
+      },
+      {
+        "q": "How do you handle inclement weather during the tour?",
+        "a": "We monitor weather conditions closely and make adjustments to the itinerary as needed to ensure the safety and comfort of our guests. In case of severe weather, alternative activities or accommodations will be arranged."
+      },
+      {
+        "q": "Can I bring a drone on the tour?",
+        "a": "Yes, bringing a drone to Kazakhstan is accepted. However, there are some restricted areas for drone flights, so you must always clarify with your guide."
+      },
+      {
+        "q": "Are there any cultural etiquette guidelines I should be aware of?",
+        "a": "Here are some general guidelines that are commonly observed in the regional community:\n• Greeting: A typical Kazakh greeting is a handshake, but for women, a gentle nod or a hand on the heart is also common.\n• Respect for Elders: Elders are highly respected in Kazakh culture. It’s customary to stand when an elder enters the room and to listen attentively to their advice.\n• Hospitality: Kazakhs are known for their hospitality. If invited to someone’s home, it’s polite to bring a small gift, such as sweets or fruit. Remove your shoes before entering the home, and be prepared to participate in a traditional tea or meal.\n• Meals: At meals, it’s customary to wait for the host to start before eating. Traditional foods like beshbarmak (a dish of boiled meat with pasta) are often served. It's polite to accept a small serving of food and to taste everything offered.\n• Blowing your nose at the table in Kazakhstan is generally considered impolite and should be avoided; instead, it is advisable to excuse yourself to a more private area to maintain decorum and hygiene.\n• Flatulence at the table or in public is considered impolite in Kazakhstan, so it's best to excuse yourself to a private area if you need to."
+      },
+      {
+        "q": "What if I need to leave the tour early?",
+        "a": "If you need to leave the tour early, please inform your guide and our office. We will assist with arrangements, but no refunds will be provided for the unused portion of the tour, and returning from the field to the city may incur additional costs."
+      },
+      {
+        "q": "Is there free time during the tours?",
+        "a": "Most tours include some free time for you to explore on your own or relax, typically after dinner."
+      },
+      {
+        "q": "Can I contact my guide before the tour?",
+        "a": "If you provided your WhatsApp number during booking, you will receive car, driver, and guide details the day before the tour starts."
+      },
+      {
+        "q": "What happens if I arrive late for the tour?",
+        "a": "If you are late, we can arrange transport for you to reach the group at an additional cost."
+      },
+      {
+        "q": "Can I upgrade my accommodation?",
+        "a": "Upgrades may be available depending on the tour and destination. Contact us to discuss your preferences and availability."
+      },
+      {
+        "q": "What if I have a complaint during the tour?",
+        "a": "If you have a complaint during the tour, please inform your guide or contact our office immediately. We strive to resolve issues promptly to ensure your satisfaction."
+      }
+    ]
+  },
+  {
+    "id": "emergency-situations",
+    "title": "Emergency Situations",
+    "items": [
+      {
+        "q": "What should I do in an emergency situation?",
+        "a": "• Contact Your Guide and Driver Immediately: Inform your tour guide or driver about the emergency. They are trained to handle such situations and can provide immediate assistance.\n• Follow Instructions: Adhere to any instructions given by your guide, driver, or emergency personnel to ensure your safety.\n• Emergency Contacts: Use the emergency contact numbers provided at the start of the tour or in your travel documentation.\n• Seek Medical Help: If medical assistance is needed, your guide and driver will help arrange for local medical facilities.\n• Stay Calm: Try to stay calm and focused. Panicking can make the situation worse.\n• Report the Incident: After the situation is resolved, report the incident to our office so we can review and improve our procedures."
+      }
+    ]
+  },
+  {
+    "id": "additional-information",
+    "title": "Additional Information",
+    "items": [
+      {
+        "q": "Do you offer gift certificates?",
+        "a": "Yes, we offer gift certificates which can be purchased by contacting our office or via email."
+      },
+      {
+        "q": "Where can I find news and promotional deals?",
+        "a": "You can find news and promotional deals on our website and Instagram."
+      }
+    ]
+  }
+]

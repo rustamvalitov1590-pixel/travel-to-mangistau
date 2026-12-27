@@ -350,6 +350,7 @@ const html = `<!DOCTYPE html>
             <li><a href="/tours">All 8 Mangystau Tours</a></li>
             <li><a href="/#quiz">30-Second Route Quiz</a></li>
             <li><a href="/reviews">Traveler Reviews &amp; Videos</a></li>
+            <li><a href="/faq">FAQ (31 Answers)</a></li>
           </ul>
         </div>
 

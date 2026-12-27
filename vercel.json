@@ -15,7 +15,6 @@
     { "source": "/our_team", "destination": "/#about", "permanent": true },
     { "source": "/review", "destination": "/reviews", "permanent": true },
     { "source": "/privacy", "destination": "/#contact", "permanent": true },
-    { "source": "/faq", "destination": "/tours", "permanent": true },
     { "source": "/thank_you", "destination": "/", "permanent": true }
   ],
   "headers": [

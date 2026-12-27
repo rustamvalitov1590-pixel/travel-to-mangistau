@@ -352,30 +352,37 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgba(10, 11, 9, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: #0a0b09;
     border-bottom: 1px solid var(--line-dark);
-    opacity: 0;
+    opacity: 1;
     pointer-events: none;
     transition: opacity 0.28s ease;
   }
 
-  .site-header.is-scrolled::after {
-    opacity: 1;
-  }
+  @media (min-width: 62rem) {
+    .site-header::after {
+      background: rgba(10, 11, 9, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+    }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-      @keyframes header-solid {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
+    .site-header.is-scrolled::after {
+      opacity: 1;
+    }
 
-      .site-header::after {
-        animation: header-solid linear both;
-        animation-timeline: scroll(block root);
-        animation-range: 24px 120px;
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+        @keyframes header-solid {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        .site-header::after {
+          animation: header-solid linear both;
+          animation-timeline: scroll(block root);
+          animation-range: 24px 120px;
+        }
       }
     }
   }
@@ -1704,14 +1711,23 @@
     border-color: var(--accent-orange);
   }
 
-  /* Mobile Full-Screen Navigation Drawer */
+  /* Mobile Full-Screen Navigation Drawer (100% Solid Opaque Dark) */
   .nav-dialog {
+    position: fixed;
+    inset: 0;
     width: 100%;
     max-width: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
+    height: 100%;
+    max-height: 100%;
     margin: 0;
-    background: var(--surface-black);
+    background-color: #0a0b09;
+    background: #0a0b09;
+  }
+
+  .nav-dialog::backdrop {
+    background: #0a0b09;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .nav-dialog[open] {
@@ -1721,9 +1737,11 @@
 
   .nav-dialog__inner {
     flex: 1;
+    min-height: 100%;
+    background-color: #0a0b09;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding: 1.15rem var(--gutter) 2rem;
+    padding: max(1.15rem, env(safe-area-inset-top)) var(--gutter) max(2rem, env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     justify-content: space-between;

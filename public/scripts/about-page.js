@@ -3,7 +3,7 @@
    ========================================================================== */
 
 import { initTripPlanner } from './planner.js?v=18';
-import { initPrado3D } from './prado-3d.js?v=19';
+import { initPrado3D } from './prado-3d.js?v=23';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

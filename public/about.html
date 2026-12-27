@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="/styles/tokens.css?v=18" />
   <link rel="stylesheet" href="/styles/main.css?v=18" />
   <link rel="stylesheet" href="/styles/tours.css?v=18" />
-  <link rel="stylesheet" href="/styles/about.css?v=18" />
+  <link rel="stylesheet" href="/styles/about.css?v=20" />
 
   <script defer src="/scripts/analytics.js?v=18"></script>
 
@@ -143,18 +143,20 @@
         <header class="section-head">
           <p class="kicker">Interactive 3D Expedition Rig</p>
           <h2 class="display-title">Inspect your <span>4×4 before you ride</span></h2>
-          <p class="section-lead">Spin our Toyota Land Cruiser Prado 120 on 360°, open the doors, lift the hood, swing open the tailgate to see our desert camp gear, or unfurl the awning.</p>
+          <p class="section-lead">Spin our Toyota Land Cruiser Prado 120 on 360°, tap the doors, hood, trunk, or awning directly to open them, or fire up the 4.0L V6 engine.</p>
         </header>
 
         <div class="rig-shell">
           <div class="rig-stage-wrap">
             <span class="rig-badge">Interactive 3D · Prado 120 4×4</span>
             <div id="prado-3d-stage" class="rig-stage" role="img" aria-label="Interactive 3D model of white Toyota Land Cruiser Prado 120 4x4 expedition vehicle"></div>
-            <span class="rig-hint">Drag to rotate · Pinch / scroll to zoom</span>
+            <span class="rig-hint">Drag to spin · Tap doors, hood, trunk or awning</span>
           </div>
 
           <div class="rig-controls-grid">
             <div class="rig-actions" role="group" aria-label="3D vehicle controls">
+              <button type="button" class="rig-btn rig-btn--engine" data-rig-toggle="engine" aria-pressed="false">Start V6</button>
+              <button type="button" id="rig-rev-gas" class="rig-btn rig-btn--rev" hidden>Rev Gas</button>
               <button type="button" class="rig-btn" data-rig-toggle="doors" aria-pressed="false">Doors (4)</button>
               <button type="button" class="rig-btn" data-rig-toggle="hood" aria-pressed="false">Hood &amp; V6</button>
               <button type="button" class="rig-btn" data-rig-toggle="trunk" aria-pressed="false">Trunk &amp; Gear</button>
@@ -168,7 +170,7 @@
             <div class="rig-info" aria-live="polite">
               <span id="rig-info-tag" class="rig-info__tag">Toyota Land Cruiser Prado 120 · 4×4</span>
               <h3 id="rig-info-title" class="rig-info__title">Built for the Ustyurt Plateau</h3>
-              <p id="rig-info-text" class="rig-info__text">Drag to orbit 360° or pinch/scroll to zoom. Use the controls to open the doors, lift the hood, inspect our camping gear in the trunk, or unfurl the desert awning.</p>
+              <p id="rig-info-text" class="rig-info__text">Drag to orbit 360° or pinch to zoom. Tap directly on the doors, hood, tailgate, or awning — or use the controls to start the 4.0L V6 engine and inspect our camp setup.</p>
             </div>
           </div>
         </div>
@@ -504,6 +506,6 @@
     </div>
   </div>
 
-  <script type="module" src="/scripts/about-page.js?v=19"></script>
+  <script type="module" src="/scripts/about-page.js?v=23"></script>
 </body>
 </html>

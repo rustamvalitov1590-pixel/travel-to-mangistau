@@ -5,7 +5,7 @@
    - Seasonal Guard: Open March–November, closed Winter (Dec–Feb) due to cold & winds
    ========================================================================== */
 
-import { WHATSAPP_NUMBER, TOUR_PRICING } from './data.js?v=11';
+import { WHATSAPP_NUMBER, TOUR_PRICING } from './data.js?v=12';
 
 const MIN_TRAVELERS = 1;
 const MAX_TRAVELERS = 16;

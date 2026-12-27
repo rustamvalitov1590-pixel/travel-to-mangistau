@@ -8,7 +8,7 @@ const TOURS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/tours-data.js
 const OUT_DIR = path.join(ROOT, 'public/tours');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-const ASSET_V = '11';
+const ASSET_V = '12';
 
 function esc(str = '') {
   return String(str)

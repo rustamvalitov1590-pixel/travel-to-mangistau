@@ -9,7 +9,7 @@ import {
   REVIEWS_SUBMIT_WEBHOOK,
   VIDEO_REVIEWS,
   STATIC_REVIEWS,
-} from './data.js?v=11';
+} from './data.js?v=12';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -27,7 +27,7 @@ function bindBackdropDismiss(dialog) {
 }
 
 /* ==========================================================================
-   1. Universal Cinema Video Lightbox (YouTube + Kinescope)
+   1. Universal Cinema Video Lightbox (YouTube + Kinescope, 16:9 & 9:16 Portrait)
    ========================================================================== */
 export function initVideoLightbox() {
   const dialog = document.getElementById('film-dialog');
@@ -37,13 +37,19 @@ export function initVideoLightbox() {
 
   if (!dialog || !slot) return () => {};
 
-  const openVideo = ({ provider = 'youtube', id = YOUTUBE_FILM_ID, title = 'Mangystau 4×4 Film' } = {}) => {
+  const openVideo = ({
+    provider = 'youtube',
+    id = YOUTUBE_FILM_ID,
+    title = 'Mangystau 4×4 Film',
+    orientation = 'landscape',
+  } = {}) => {
     if (titleEl) titleEl.textContent = title;
+    dialog.classList.toggle('is-portrait', orientation === 'portrait');
 
     if (provider === 'kinescope') {
-      slot.innerHTML = `<iframe src="https://kinescope.io/embed/${encodeURIComponent(id)}?autoplay=1" title="${escapeHtml(title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen></iframe>`;
+      slot.innerHTML = `<iframe src="https://kinescope.io/embed/${encodeURIComponent(id)}?autoplay=1&amp;playsinline=1" title="${escapeHtml(title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen></iframe>`;
     } else {
-      slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&amp;rel=0&amp;playsinline=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     }
     dialog.showModal();
   };
@@ -54,6 +60,7 @@ export function initVideoLightbox() {
       provider: 'youtube',
       id: YOUTUBE_FILM_ID,
       title: 'Italian Travel Blogger Explores Mangystau',
+      orientation: 'landscape',
     });
   });
 
@@ -65,12 +72,14 @@ export function initVideoLightbox() {
       provider: trigger.getAttribute('data-video-provider') || 'youtube',
       id: trigger.getAttribute('data-video-id') || YOUTUBE_FILM_ID,
       title: trigger.getAttribute('data-video-title') || 'Mangystau Traveler Video',
+      orientation: trigger.getAttribute('data-video-orientation') || 'landscape',
     });
   });
 
   closeBtn?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     slot.innerHTML = '';
+    dialog.classList.remove('is-portrait');
   });
   bindBackdropDismiss(dialog);
 
@@ -95,12 +104,14 @@ export function renderVideoStories(containerId, { excludeFeatured = false } = {}
       data-video-provider="${v.provider}"
       data-video-id="${v.id}"
       data-video-title="${escapeHtml(v.title)}"
+      data-video-orientation="${v.orientation || 'landscape'}"
       aria-label="Play video: ${escapeHtml(v.title)}"
     >
       <img
         src="${v.poster}"
         alt="${escapeHtml(v.alt)}"
         class="video-story__img"
+        style="object-position: ${escapeHtml(v.posterPos || 'center 24%')}"
         loading="lazy"
       />
       <span class="video-story__badge">${escapeHtml(v.badge)}</span>

@@ -9,6 +9,59 @@ export const REVIEWS_READ_API =
 export const REVIEWS_SUBMIT_WEBHOOK =
   'https://hook.eu1.make.com/0ua40tk95ecy3cdiisl9gjglja3pp1wr';
 
+export const VIDEO_REVIEWS = [
+  {
+    id: 'NoTJzGBtMyg',
+    provider: 'youtube',
+    featured: true,
+    badge: 'YouTube Expedition Film',
+    title: 'Italian Travel Blogger Explores Mangystau',
+    subtitle: 'Full vlog across alien canyons, underground mosques, and silent desert camps with Eduard.',
+    poster: '/assets/images/camp-panorama.webp',
+    alt: 'Italian travel blogger expedition video thumbnail overlooking Karynzharyk desert mesas in Mangystau',
+  },
+  {
+    id: 'nf55LUEtgwuzBH3oCqfXmY',
+    provider: 'kinescope',
+    featured: false,
+    badge: 'Guest Video #1',
+    title: 'Bozzhyra & Wild Desert Camp',
+    subtitle: 'Real impressions straight from the off-road trail.',
+    poster: '/assets/images/landmark-bozzhyra.webp',
+    alt: 'Guest video testimonial filmed at Bozzhyra chalk cliffs in Mangystau',
+  },
+  {
+    id: 'jNMU9ifn6R48Ee7KsZJXd1',
+    provider: 'kinescope',
+    featured: false,
+    badge: 'Guest Video #2',
+    title: 'Kyzylkup Canyons & Field Kitchen',
+    subtitle: 'Life on the track with Eduard and the 4×4 team.',
+    poster: '/assets/images/landmark-kyzylkup.webp',
+    alt: 'Guest video review from Kyzylkup crimson cliffs in Western Kazakhstan',
+  },
+  {
+    id: '3EjPzDW7YpaQ8vjkjVQa3c',
+    provider: 'kinescope',
+    featured: false,
+    badge: 'Guest Video #3',
+    title: 'Sherkala & Ancient Silk Road',
+    subtitle: 'Travelers sharing their favorite moments from Mangystau.',
+    poster: '/assets/images/landmark-sherkala.webp',
+    alt: 'Guest video story near Mount Sherkala in Mangystau steppe',
+  },
+  {
+    id: 'rRMM8n3TomK3VRmucwMqkp',
+    provider: 'kinescope',
+    featured: false,
+    badge: 'Guest Video #4',
+    title: 'Tuzbair Salt Flats Crossing',
+    subtitle: 'Unfiltered emotions after days beyond the asphalt.',
+    poster: '/assets/images/landmark-tuzbair.webp',
+    alt: 'Guest video testimonial from Tuzbair salt marsh in Mangystau',
+  },
+];
+
 export const TOUR_PRICING = {
   8: { name: '8-Day Hidden Gem Expedition', basic: { 1: 2094, 2: 1248, 3: 907, 4: 808 }, plus: { 1: 3000, 2: 1750, 3: 1250, 4: 1000 }, group: 1350 },
   7: { name: '7-Day Discovery Tour', basic: { 1: 1830, 2: 1091, 3: 792, 4: 705 }, plus: { 1: 2631, 2: 1538, 3: 1098, 4: 900 }, group: 1150 },

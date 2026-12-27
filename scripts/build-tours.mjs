@@ -8,7 +8,7 @@ const TOURS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/tours-data.js
 const OUT_DIR = path.join(ROOT, 'public/tours');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-const ASSET_V = '10';
+const ASSET_V = '11';
 
 function esc(str = '') {
   return String(str)
@@ -141,7 +141,7 @@ function renderSharedChrome(defaultDays = '4') {
         <a class="nav-desktop__link" href="/#quiz">Route Quiz</a>
         <a class="nav-desktop__link" href="/tours">4×4 Tours</a>
         <a class="nav-desktop__link" href="/#about">The Guide</a>
-        <a class="nav-desktop__link" href="/#reviews">Reviews</a>
+        <a class="nav-desktop__link" href="/reviews">Reviews</a>
       </nav>
 
       <div class="header-right">
@@ -179,7 +179,7 @@ function renderSharedChrome(defaultDays = '4') {
             <li><a href="/tours">All 8 Mangystau Tours</a></li>
             <li><a href="/#places">19 Mangystau Places</a></li>
             <li><a href="/#quiz">30-Second Route Quiz</a></li>
-            <li><a href="/#reviews">Traveler Reviews</a></li>
+            <li><a href="/reviews">Traveler Reviews</a></li>
           </ul>
         </div>
 
@@ -225,7 +225,7 @@ function renderSharedChrome(defaultDays = '4') {
           <li><a class="nav-dialog__link" href="/tours">4×4 Tours <span>02</span></a></li>
           <li><a class="nav-dialog__link" href="/#places">19 Places <span>03</span></a></li>
           <li><a class="nav-dialog__link" href="/#quiz">Route Quiz <span>04</span></a></li>
-          <li><a class="nav-dialog__link" href="/#reviews">Reviews <span>05</span></a></li>
+          <li><a class="nav-dialog__link" href="/reviews">Reviews <span>05</span></a></li>
         </ul>
       </nav>
 

@@ -1,0 +1,391 @@
+/* ==========================================================================
+   Travel to Mangistau — Video Stories Reel & Dedicated /reviews Trust Wall
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     HOMEPAGE & SHARED VIDEO STORIES REEL (5 Real Videos — Zero Eager Iframes)
+     ------------------------------------------------------------------------ */
+  .video-reel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .video-reel-hint {
+    font-size: 0.85rem;
+    color: var(--ink-light-dim);
+  }
+
+  .video-reel {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-bottom: 0.5rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+    scrollbar-width: none;
+  }
+
+  .video-reel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .video-story {
+    position: relative;
+    flex: 0 0 82%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-dark-strong);
+    background: var(--surface-basalt);
+    overflow: hidden;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    scroll-snap-align: center;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: border-color 0.25s ease, transform 0.35s var(--ease-expo);
+  }
+
+  @media (min-width: 36rem) {
+    .video-story {
+      flex: 0 0 56%;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .video-reel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: stretch;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+      padding-bottom: 0;
+    }
+
+    .video-story {
+      flex: initial;
+      height: 100%;
+      aspect-ratio: 16 / 10;
+    }
+
+    .video-story--featured {
+      grid-column: span 2;
+      aspect-ratio: auto;
+      min-height: 18.5rem;
+    }
+  }
+
+  .video-story:hover {
+    border-color: var(--accent-orange);
+    transform: translateY(-4px);
+  }
+
+  .video-story__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
+    z-index: -2;
+    transition: transform 0.7s var(--ease-expo), filter 0.35s ease;
+    filter: brightness(0.76);
+  }
+
+  .video-story:hover .video-story__img {
+    transform: scale(1.06);
+    filter: brightness(0.88);
+  }
+
+  .video-story::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 11, 9, 0.24) 0%,
+      rgba(10, 11, 9, 0.14) 36%,
+      rgba(10, 11, 9, 0.9) 100%
+    );
+  }
+
+  .video-story__badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: rgba(10, 11, 9, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+
+  .video-story--featured .video-story__badge {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #ffffff;
+  }
+
+  .video-story__play {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 50%;
+    background: rgba(228, 87, 46, 0.94);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+    transition: transform 0.3s var(--ease-expo), background-color 0.2s ease;
+  }
+
+  .video-story:hover .video-story__play {
+    transform: scale(1.08);
+    background: var(--accent-orange-hover);
+  }
+
+  .video-story__body {
+    padding: 4.5rem 1.2rem 1.15rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .video-story__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.5vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.02;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .video-story--featured .video-story__title {
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  }
+
+  .video-story__sub {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: rgba(246, 243, 236, 0.82);
+  }
+
+  .reviews-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     /reviews DEDICATED PAGE — SCOREBOARD, FEATURED VLOG & 2x2 VIDEO GRID
+     ------------------------------------------------------------------------ */
+  .score-strip {
+    background: var(--surface-basalt);
+    border-block: 1px solid var(--line-dark);
+  }
+
+  .score-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.75rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    .score-strip__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .score-item {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .score-item__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light-dim);
+  }
+
+  .score-item__val {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  .score-item__val--accent {
+    color: var(--accent-orange);
+  }
+
+  /* Featured Italian Travel Blogger Vlog Card */
+  .vlog-feature {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    align-items: center;
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    border-radius: var(--radius-lg);
+    background: var(--surface-basalt);
+    border: 1px solid var(--line-dark-strong);
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  @media (min-width: 56rem) {
+    .vlog-feature {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+    }
+  }
+
+  .vlog-feature__copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .vlog-feature__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+    font-weight: 700;
+    line-height: 0.96;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .vlog-feature__desc {
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: var(--ink-light-muted);
+  }
+
+  .vlog-feature__quote {
+    font-size: 0.85rem;
+    color: var(--accent-sand);
+    border-left: 2px solid var(--accent-orange);
+    padding-left: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .vlog-feature__poster {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-dark-strong);
+    overflow: hidden;
+    padding: 0;
+    background: var(--surface-black);
+    cursor: pointer;
+    isolation: isolate;
+    transition: border-color 0.25s ease, transform 0.35s var(--ease-expo);
+  }
+
+  .vlog-feature__poster:hover {
+    border-color: var(--accent-orange);
+    transform: translateY(-3px);
+  }
+
+  .vlog-feature__poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 28% 24%;
+    filter: brightness(0.8);
+    transition: transform 0.7s var(--ease-expo), filter 0.3s ease;
+  }
+
+  .vlog-feature__poster:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.92);
+  }
+
+  .vlog-feature__play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: var(--accent-orange);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    transition: transform 0.3s var(--ease-expo), background-color 0.2s ease;
+  }
+
+  .vlog-feature__poster:hover .vlog-feature__play {
+    transform: scale(1.1);
+    background: var(--accent-orange-hover);
+  }
+
+  /* 2x2 Guest Kinescope Video Grid on /reviews */
+  .videos-grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 44rem) {
+    .videos-grid-2x2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .videos-grid-2x2 .video-story {
+    flex: initial;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Inline Review Form Section on /reviews */
+  .review-inline-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .review-inline-grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+  }
+
+  .review-inline-copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .review-inline-card {
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    background: var(--surface-basalt);
+    border: 1px solid var(--line-dark-strong);
+  }
+}

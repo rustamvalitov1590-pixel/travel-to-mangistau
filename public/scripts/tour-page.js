@@ -2,7 +2,7 @@
    Travel to Mangistau — Shared Tours Catalog & Tour Detail Page Interactivity
    ========================================================================== */
 
-import { initTripPlanner } from './planner.js?v=10';
+import { initTripPlanner } from './planner.js?v=11';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

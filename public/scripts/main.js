@@ -4,14 +4,16 @@
 
 import {
   WHATSAPP_NUMBER,
-  YOUTUBE_FILM_ID,
-  REVIEWS_READ_API,
-  REVIEWS_SUBMIT_WEBHOOK,
   TOUR_PRICING,
   LANDMARKS,
-  STATIC_REVIEWS,
-} from './data.js?v=10';
-import { initTripPlanner } from './planner.js?v=10';
+} from './data.js?v=11';
+import { initTripPlanner } from './planner.js?v=11';
+import {
+  initVideoLightbox,
+  renderVideoStories,
+  initReviewsShowcase,
+  initReviewModal,
+} from './reviews-ui.js?v=11';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -398,179 +400,7 @@ function initExpeditionQuiz(openPlannerWith) {
   renderStep();
 }
 
-/* 5. Real Reviews Showcase (Live Google Sheets API + 19 Real Static Reviews) */
-function initReviewsShowcase() {
-  const grid = document.getElementById('reviews-grid');
-  const loadMoreBtn = document.getElementById('reviews-load-more');
-  const countEl = document.getElementById('reviews-count-note');
-
-  if (!grid) return;
-
-  let allReviews = [...STATIC_REVIEWS];
-  let shown = 0;
-  const BATCH = 6;
-
-  const stars = (n) => {
-    const val = Math.min(5, Math.max(1, parseInt(n, 10) || 5));
-    return '★'.repeat(val) + '☆'.repeat(5 - val);
-  };
-
-  const renderBatch = () => {
-    const slice = allReviews.slice(shown, shown + BATCH);
-    slice.forEach((rev) => {
-      const fullText = (rev.text || rev.review || '').trim();
-      if (!fullText) return;
-      const isLong = fullText.length > 230;
-      const shortText = isLong ? `${fullText.slice(0, 230).trimEnd()}…` : fullText;
-
-      const card = document.createElement('article');
-      card.className = 'review-card';
-      card.innerHTML = `
-        <div class="review-card__top">
-          <span class="review-card__stars" aria-label="5 out of 5 stars">${stars(rev.guide_rating || 5)}</span>
-          <span class="review-card__scores">Route ${rev.route_rating || 5}/5 · Guide ${rev.guide_rating || 5}/5 · Food ${rev.food_rating || 5}/5</span>
-        </div>
-        <p class="review-card__text">${escapeHtml(shortText)}</p>
-        ${isLong ? '<button type="button" class="review-card__more">Read full story</button>' : ''}
-        <p class="review-card__author">${escapeHtml(rev.author || rev.name || 'Traveler')}</p>
-      `;
-
-      if (isLong) {
-        const textP = card.querySelector('.review-card__text');
-        const btn = card.querySelector('.review-card__more');
-        let expanded = false;
-        btn?.addEventListener('click', () => {
-          expanded = !expanded;
-          if (textP) textP.textContent = expanded ? fullText : shortText;
-          btn.textContent = expanded ? 'Show less' : 'Read full story';
-        });
-      }
-
-      grid.appendChild(card);
-    });
-
-    shown += slice.length;
-    if (countEl) {
-      countEl.textContent = `Showing ${Math.min(shown, allReviews.length)} of ${allReviews.length} verified guest reviews`;
-    }
-    if (loadMoreBtn) {
-      loadMoreBtn.hidden = shown >= allReviews.length;
-    }
-  };
-
-  loadMoreBtn?.addEventListener('click', renderBatch);
-
-  // Render static verified reviews immediately for instant paint, then prepend any newer live reviews
-  renderBatch();
-
-  fetch(REVIEWS_READ_API)
-    .then((res) => (res.ok ? res.json() : null))
-    .then((live) => {
-      if (Array.isArray(live) && live.length > 0) {
-        const newestFirst = [...live].reverse();
-        const existingAuthors = new Set(STATIC_REVIEWS.map((r) => `${r.author}:${(r.text || '').slice(0, 30)}`));
-        const uniqueLive = newestFirst.filter((r) => !existingAuthors.has(`${r.author || r.name}:${(r.text || r.review || '').slice(0, 30)}`));
-        if (uniqueLive.length > 0) {
-          allReviews = [...uniqueLive, ...STATIC_REVIEWS];
-          grid.innerHTML = '';
-          shown = 0;
-          renderBatch();
-        }
-      }
-    })
-    .catch(() => {
-      /* Offline or blocked: 19 real verified static reviews remain rendered */
-    });
-}
-
-/* 6. Leave a Review Modal (Connected to Real Make.com Webhook) */
-function initReviewModal() {
-  const dialog = document.getElementById('review-dialog');
-  const openBtn = document.getElementById('open-review-dialog');
-  const closeBtn = document.getElementById('close-review-dialog');
-  const cancelBtn = document.getElementById('cancel-review-dialog');
-  const form = document.getElementById('review-submit-form');
-  const statusEl = document.getElementById('review-submit-status');
-  const submitBtn = document.getElementById('review-submit-btn');
-  const resetBtn = document.getElementById('review-write-another');
-
-  if (!dialog || !form) return;
-
-  const ratings = { route: 5, guide: 5, food: 5 };
-
-  dialog.querySelectorAll('[data-star-group]').forEach((group) => {
-    const key = group.getAttribute('data-star-group');
-    const btns = group.querySelectorAll('[data-star-val]');
-
-    const paint = (val) => {
-      btns.forEach((b) => {
-        const n = Number(b.getAttribute('data-star-val'));
-        b.classList.toggle('is-on', n <= val);
-      });
-    };
-
-    paint(5);
-    btns.forEach((b) => {
-      b.addEventListener('click', () => {
-        const val = Number(b.getAttribute('data-star-val')) || 5;
-        ratings[key] = val;
-        paint(val);
-      });
-    });
-  });
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
-    }
-
-    const payload = {
-      name: document.getElementById('rev-name')?.value.trim() || '',
-      email: document.getElementById('rev-email')?.value.trim() || '',
-      review: document.getElementById('rev-text')?.value.trim() || '',
-      route_rating: ratings.route,
-      guide_rating: ratings.guide,
-      food_rating: ratings.food,
-      lang: 'EN',
-    };
-
-    try {
-      const res = await fetch(REVIEWS_SUBMIT_WEBHOOK, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error('Webhook error');
-      form.hidden = true;
-      if (statusEl) statusEl.hidden = false;
-      form.reset();
-    } catch {
-      alert('Could not send your review right now. Please try again in a moment.');
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Publish Review';
-      }
-    }
-  });
-
-  resetBtn?.addEventListener('click', () => {
-    if (statusEl) statusEl.hidden = true;
-    form.hidden = false;
-  });
-
-  openBtn?.addEventListener('click', () => {
-    if (statusEl) statusEl.hidden = true;
-    form.hidden = false;
-    dialog.showModal();
-  });
-
-  closeBtn?.addEventListener('click', () => dialog.close());
-  cancelBtn?.addEventListener('click', () => dialog.close());
-  bindBackdropDismiss(dialog);
-}
+/* 5–6. Reviews Showcase & Leave-a-Review Modal — imported from ./reviews-ui.js */
 
 /* 7. Accessible Hero Video Play / Pause */
 function initHeroVideo() {
@@ -646,26 +476,7 @@ function initMobileNav() {
 
 /* 10. Trip Configurator Modal — imported from ./planner.js */
 
-/* 11. Film Lightbox */
-function initFilmDialog() {
-  const dialog = document.getElementById('film-dialog');
-  const openBtn = document.getElementById('open-film-dialog');
-  const closeBtn = document.getElementById('close-film-dialog');
-  const slot = document.getElementById('film-iframe-slot');
-
-  if (!dialog || !slot) return;
-
-  openBtn?.addEventListener('click', () => {
-    slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${YOUTUBE_FILM_ID}?autoplay=1&rel=0" title="Mangystau 4x4 Expedition Film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    dialog.showModal();
-  });
-
-  closeBtn?.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
-    slot.innerHTML = '';
-  });
-  bindBackdropDismiss(dialog);
-}
+/* 11. Universal Video Lightbox (YouTube + Kinescope) — imported from ./reviews-ui.js */
 
 /* 12. Global Back-to-Top Button */
 function initBackToTop() {
@@ -748,11 +559,12 @@ initScrollReveals();
 initTerrainShowcase();
 const openPlannerWith = initTripPlanner();
 initExpeditionQuiz(openPlannerWith);
-initReviewsShowcase();
+renderVideoStories('home-video-reel');
+initReviewsShowcase({ batchSize: 6 });
 initReviewModal();
 initHeroVideo();
 initRouteFilters();
 initMobileNav();
-initFilmDialog();
+initVideoLightbox();
 initBackToTop();
 initQuickContact();

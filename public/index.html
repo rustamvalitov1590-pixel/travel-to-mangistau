@@ -51,10 +51,11 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="/styles/tokens.css?v=10" />
-  <link rel="stylesheet" href="/styles/main.css?v=10" />
-  <link rel="stylesheet" href="/styles/tours.css?v=10" />
-  <script defer src="/scripts/analytics.js?v=10"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=11" />
+  <link rel="stylesheet" href="/styles/main.css?v=11" />
+  <link rel="stylesheet" href="/styles/tours.css?v=11" />
+  <link rel="stylesheet" href="/styles/reviews.css?v=11" />
+  <script defer src="/scripts/analytics.js?v=11"></script>
 
   <!-- Structured Data (Schema.org) -->
   <script type="application/ld+json">
@@ -142,7 +143,7 @@
         <a class="nav-desktop__link" href="#quiz">Route Quiz</a>
         <a class="nav-desktop__link" href="/tours">4×4 Tours</a>
         <a class="nav-desktop__link" href="#about">The Guide</a>
-        <a class="nav-desktop__link" href="#reviews">Reviews</a>
+        <a class="nav-desktop__link" href="/reviews">Reviews</a>
       </nav>
 
       <div class="header-right">
@@ -617,15 +618,15 @@
     </section>
 
     <!-- ====================================================================
-         REAL TRAVELER REVIEWS (LIVE + 19 VERIFIED STORIES + LEAVE A REVIEW)
+         REAL TRAVELER REVIEWS (5 VIDEO STORIES + LIVE REVIEWS + LEAVE A REVIEW)
          ==================================================================== -->
     <section id="reviews" class="section section--black">
       <div class="container">
         <header class="section-head section-head--row" data-reveal>
           <div>
-            <p class="kicker">Verified Guest Reviews</p>
+            <p class="kicker">Verified Guest Reviews &amp; Videos</p>
             <h2 class="display-title">After the <span>dust settles</span></h2>
-            <p id="reviews-count-note" class="section-lead" style="margin-top: 0.5rem;">Real stories from explorers who rode with Eduard across Mangystau.</p>
+            <p id="reviews-count-note" class="section-lead" style="margin-top: 0.5rem;">Real expedition films and stories from explorers who rode with Eduard across Mangystau.</p>
           </div>
 
           <button type="button" id="open-review-dialog" class="btn btn--outline-light">
@@ -633,10 +634,19 @@
           </button>
         </header>
 
+        <div class="video-reel-head">
+          <p class="kicker">5 Real Expedition Videos</p>
+          <span class="video-reel-hint">Tap any video to watch in cinema mode</span>
+        </div>
+        <div id="home-video-reel" class="video-reel" role="region" aria-label="Traveler video reviews"></div>
+
         <div id="reviews-grid" class="reviews-grid"></div>
 
         <div class="reviews-footer">
-          <button type="button" id="reviews-load-more" class="btn btn--outline-light">Load More Reviews</button>
+          <div class="reviews-footer-actions">
+            <button type="button" id="reviews-load-more" class="btn btn--outline-light">Load More Reviews</button>
+            <a href="/reviews" class="btn btn--primary">All Reviews &amp; Videos</a>
+          </div>
         </div>
       </div>
     </section>
@@ -706,7 +716,7 @@
             <li><a href="#quiz">30-Second Route Quiz</a></li>
             <li><a href="/tours">Ready &amp; Custom 4×4 Tours</a></li>
             <li><a href="#about">About Eduard</a></li>
-            <li><a href="#reviews">Traveler Reviews</a></li>
+            <li><a href="/reviews">Traveler Reviews &amp; Videos</a></li>
           </ul>
         </div>
 
@@ -760,7 +770,7 @@
           <li><a class="nav-dialog__link" href="#quiz">Route Quiz <span>02</span></a></li>
           <li><a class="nav-dialog__link" href="/tours">4×4 Tours <span>03</span></a></li>
           <li><a class="nav-dialog__link" href="#about">The Guide <span>04</span></a></li>
-          <li><a class="nav-dialog__link" href="#reviews">Reviews <span>05</span></a></li>
+          <li><a class="nav-dialog__link" href="/reviews">Reviews <span>05</span></a></li>
         </ul>
       </nav>
 
@@ -953,7 +963,7 @@
        ====================================================================== -->
   <dialog id="film-dialog" class="film-dialog" aria-label="Mangystau expedition film">
     <div class="film-dialog__bar">
-      <span class="film-dialog__title">Mangystau 4×4 Film</span>
+      <span id="film-dialog-title" class="film-dialog__title">Mangystau 4×4 Film</span>
       <button type="button" id="close-film-dialog" class="modal-close" aria-label="Close video">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18" />
@@ -1046,6 +1056,6 @@
     </div>
   </div>
 
-  <script type="module" src="/scripts/main.js?v=10"></script>
+  <script type="module" src="/scripts/main.js?v=11"></script>
 </body>
 </html>

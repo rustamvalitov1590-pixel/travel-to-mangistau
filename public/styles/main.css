@@ -1,6 +1,6 @@
 /* ==========================================================================
    Travel to Mangistau — Awwwards-Grade Off-Road 4x4 Stylesheet
-   Fluid Rubber Layout + Choreographed Scroll Motion + Bulletproof Mobile UX
+   Fluid Rubber Layout + Choreographed Scroll Motion + Quiz + Reviews + Mobile UX
    ========================================================================== */
 
 @layer reset, base, layout, components, sections, motion, modals;
@@ -49,7 +49,8 @@
 
   button,
   input,
-  select {
+  select,
+  textarea {
     font: inherit;
     color: inherit;
   }
@@ -99,7 +100,6 @@
     top: 1rem;
   }
 
-  /* Sleek 3px Scroll Progress Ribbon across top viewport edge */
   .scroll-progress {
     position: fixed;
     inset-block-start: 0;
@@ -115,12 +115,8 @@
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
       @keyframes progress-grow {
-        from {
-          transform: scaleX(0);
-        }
-        to {
-          transform: scaleX(1);
-        }
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
       }
 
       .scroll-progress {
@@ -164,7 +160,7 @@
   .section-head {
     display: grid;
     gap: 0.8rem;
-    margin-bottom: clamp(2.25rem, 5vw, 4.25rem);
+    margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
     max-width: 48rem;
   }
 
@@ -216,18 +212,17 @@
 }
 
 @layer components {
-  /* High-Impact Magnetic-Feel Buttons */
   .btn {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 3.15rem;
-    padding: 0.82rem 1.7rem;
+    min-height: 3.1rem;
+    padding: 0.8rem 1.65rem;
     border-radius: var(--radius-pill);
     border: 1.5px solid transparent;
-    font-size: 0.9375rem;
+    font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -258,7 +253,7 @@
   }
 
   .btn--glass {
-    background: rgba(10, 11, 9, 0.42);
+    background: rgba(10, 11, 9, 0.48);
     border-color: rgba(255, 255, 255, 0.36);
     color: #ffffff;
     backdrop-filter: blur(12px);
@@ -267,6 +262,17 @@
 
   .btn--glass:hover {
     background: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+  }
+
+  .btn--outline-light {
+    background: transparent;
+    border-color: var(--line-dark-strong);
+    color: #ffffff;
+  }
+
+  .btn--outline-light:hover {
+    background: rgba(255, 255, 255, 0.1);
     border-color: #ffffff;
   }
 
@@ -294,6 +300,39 @@
     transform: translateX(4px);
   }
 
+  /* Filter Pills (Shared by Terrain & Routes) */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    min-height: 2.55rem;
+    padding: 0.45rem 1.15rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--line-dark-strong);
+    background: transparent;
+    color: var(--ink-light-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #ffffff;
+  }
+
   /* ========================================================================
      HEADER & NAVIGATION
      ======================================================================== */
@@ -313,7 +352,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgba(10, 11, 9, 0.86);
+    background: rgba(10, 11, 9, 0.88);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line-dark);
@@ -377,10 +416,10 @@
   .nav-desktop {
     display: none;
     align-items: center;
-    gap: clamp(1.25rem, 2.4vw, 2.4rem);
+    gap: clamp(1.1rem, 2vw, 2.1rem);
   }
 
-  @media (min-width: 58rem) {
+  @media (min-width: 62rem) {
     .nav-desktop {
       display: flex;
     }
@@ -388,7 +427,7 @@
 
   .nav-desktop__link {
     position: relative;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -428,7 +467,7 @@
     display: none;
   }
 
-  @media (min-width: 58rem) {
+  @media (min-width: 62rem) {
     .header-cta {
       display: inline-flex;
     }
@@ -449,7 +488,7 @@
     cursor: pointer;
   }
 
-  @media (min-width: 58rem) {
+  @media (min-width: 62rem) {
     .menu-toggle {
       display: none;
     }
@@ -458,7 +497,7 @@
 
 @layer sections {
   /* ========================================================================
-     AWWWARDS FULL-SCREEN 4x4 HERO (Parallax Video + Masked Typography Reveal)
+     FULL-SCREEN 4x4 HERO
      ======================================================================== */
   .hero {
     position: relative;
@@ -493,14 +532,13 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-      linear-gradient(
-        180deg,
-        rgba(10, 11, 9, 0.52) 0%,
-        rgba(10, 11, 9, 0.16) 35%,
-        rgba(10, 11, 9, 0.56) 66%,
-        rgba(10, 11, 9, 0.94) 100%
-      );
+    background: linear-gradient(
+      180deg,
+      rgba(10, 11, 9, 0.52) 0%,
+      rgba(10, 11, 9, 0.16) 35%,
+      rgba(10, 11, 9, 0.56) 66%,
+      rgba(10, 11, 9, 0.94) 100%
+    );
     pointer-events: none;
   }
 
@@ -615,7 +653,7 @@
   }
 
   /* ========================================================================
-     KINETIC OFF-ROAD MARQUEE BAND
+     KINETIC MARQUEE & METRICS
      ======================================================================== */
   .marquee-band {
     background: var(--surface-basalt);
@@ -648,7 +686,6 @@
   .marquee-item::after {
     content: '/';
     color: var(--accent-orange);
-    font-weight: 700;
   }
 
   .marquee-item--outline {
@@ -658,16 +695,12 @@
 
   @media (prefers-reduced-motion: no-preference) {
     @keyframes marquee-scroll {
-      from {
-        transform: translateX(0);
-      }
-      to {
-        transform: translateX(-50%);
-      }
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
 
     .marquee-track {
-      animation: marquee-scroll 30s linear infinite;
+      animation: marquee-scroll 34s linear infinite;
     }
 
     .marquee-band:hover .marquee-track {
@@ -675,9 +708,6 @@
     }
   }
 
-  /* ========================================================================
-     METRICS STRIP
-     ======================================================================== */
   .metrics-strip {
     background: var(--surface-black);
     border-bottom: 1px solid var(--line-dark);
@@ -719,16 +749,14 @@
   }
 
   /* ========================================================================
-     AWWWARDS STICKY SCROLLYTELLING — "THE TERRAIN"
-     Desktop: Sticky cinema stage + scroll-triggered story chapters
-     Mobile: Smooth horizontal snap filmstrip
+     THE TERRAIN — ALL 19 MANGYSTAU LOCATIONS (FILTERABLE SCROLLYTELLING)
      ======================================================================== */
-  .terrain-stage-layout {
-    display: grid;
-    gap: 2rem;
+  .terrain-note {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-light-muted);
   }
 
-  /* Mobile Filmstrip */
   .terrain-mobile-strip {
     display: flex;
     gap: 1rem;
@@ -761,7 +789,7 @@
 
   @media (min-width: 36rem) {
     .terrain-slide {
-      flex: 0 0 64%;
+      flex: 0 0 60%;
       min-height: 27rem;
     }
   }
@@ -781,7 +809,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(180deg, rgba(10, 11, 9, 0) 38%, rgba(10, 11, 9, 0.88) 100%);
+    background: linear-gradient(180deg, rgba(10, 11, 9, 0) 38%, rgba(10, 11, 9, 0.9) 100%);
   }
 
   .terrain-slide__body {
@@ -800,7 +828,7 @@
 
   .terrain-slide__title {
     font-family: var(--font-display);
-    font-size: 2.15rem;
+    font-size: 2.05rem;
     font-weight: 700;
     line-height: 0.96;
     text-transform: uppercase;
@@ -851,12 +879,12 @@
       object-fit: cover;
       object-position: center 28%;
       opacity: 0;
-      transform: scale(1.08);
-      clip-path: inset(10% 0 0 0);
+      transform: scale(1.07);
+      clip-path: inset(8% 0 0 0);
       transition:
-        opacity 0.65s var(--ease-expo),
-        transform 0.95s var(--ease-expo),
-        clip-path 0.8s var(--ease-expo);
+        opacity 0.6s var(--ease-expo),
+        transform 0.9s var(--ease-expo),
+        clip-path 0.75s var(--ease-expo);
     }
 
     .terrain-frame__img.is-active {
@@ -871,8 +899,8 @@
       inset-inline: 0;
       bottom: 0;
       z-index: 3;
-      padding: 2rem 2rem 1.5rem;
-      background: linear-gradient(180deg, rgba(10, 11, 9, 0) 0%, rgba(10, 11, 9, 0.84) 100%);
+      padding: 2.25rem 2rem 1.5rem;
+      background: linear-gradient(180deg, rgba(10, 11, 9, 0) 0%, rgba(10, 11, 9, 0.88) 100%);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -892,15 +920,16 @@
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--accent-orange);
+      white-space: nowrap;
     }
 
     .terrain-steps {
       display: grid;
-      gap: 0.75rem;
+      gap: 0.55rem;
     }
 
     .terrain-step {
-      padding: 1.6rem 1.5rem;
+      padding: 1.35rem 1.4rem;
       border-radius: var(--radius-md);
       border: 1px solid transparent;
       border-bottom-color: var(--line-dark);
@@ -908,17 +937,17 @@
       text-align: left;
       cursor: pointer;
       display: grid;
-      gap: 0.4rem;
-      opacity: 0.48;
+      gap: 0.35rem;
+      opacity: 0.52;
       transition:
-        opacity 0.35s ease,
-        background-color 0.35s ease,
-        border-color 0.35s ease,
-        transform 0.35s var(--ease-expo);
+        opacity 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s var(--ease-expo);
     }
 
     .terrain-step:hover {
-      opacity: 0.82;
+      opacity: 0.86;
     }
 
     .terrain-step.is-active {
@@ -938,7 +967,7 @@
 
     .terrain-step__title {
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 700;
       line-height: 1;
       text-transform: uppercase;
@@ -946,47 +975,190 @@
     }
 
     .terrain-step__desc {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--ink-light-muted);
-      line-height: 1.55;
+      line-height: 1.52;
     }
   }
 
   /* ========================================================================
-     8 EXPEDITION ROUTES (Bold Cards + Filter Pills + Smooth Reveal)
+     HIGH-CONVERTING 4-STEP EXPEDITION QUIZ
      ======================================================================== */
-  .route-filters {
+  .quiz-shell {
+    background: var(--surface-black);
+    border: 1px solid var(--line-dark-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .quiz-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .quiz-step-label {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-orange);
+  }
+
+  .quiz-progress-track {
+    width: 100%;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-basalt-up);
+    overflow: hidden;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--accent-orange);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-expo);
+  }
+
+  .quiz-question {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3vw + 0.6rem, 3.1rem);
+    font-weight: 700;
+    line-height: 0.98;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: 0.85rem;
+  }
+
+  .quiz-option {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.25rem 1.35rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--line-dark-strong);
+    background: var(--surface-basalt);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.22s ease,
+      background-color 0.22s ease,
+      transform 0.25s var(--ease-expo);
+  }
+
+  .quiz-option:hover {
+    border-color: var(--accent-orange);
+    background: var(--surface-basalt-up);
+    transform: translateY(-2px);
+  }
+
+  .quiz-option[aria-pressed='true'] {
+    border-color: var(--accent-orange);
+    background: rgba(228, 87, 46, 0.16);
+  }
+
+  .quiz-option__title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .quiz-option__sub {
+    font-size: 0.875rem;
+    color: var(--ink-light-muted);
+    line-height: 1.45;
+  }
+
+  .quiz-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .quiz-back {
+    background: transparent;
+    border: 0;
+    padding: 0.45rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-light-muted);
+    cursor: pointer;
+  }
+
+  .quiz-back:hover {
+    color: #ffffff;
+  }
+
+  .quiz-result {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .quiz-result-box {
+    padding: clamp(1.35rem, 3vw, 2rem);
+    border-radius: var(--radius-md);
+    background: var(--surface-basalt);
+    border: 1px solid rgba(228, 87, 46, 0.42);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .quiz-result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .quiz-result-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  .quiz-result-price {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-weight: 700;
+    color: var(--accent-orange);
+  }
+
+  .quiz-result-stops {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
 
-  .filter-btn {
-    min-height: 2.6rem;
-    padding: 0.45rem 1.25rem;
+  .quiz-stop-tag {
+    padding: 0.35rem 0.8rem;
     border-radius: var(--radius-pill);
-    border: 1.5px solid var(--line-dark-strong);
-    background: transparent;
-    color: var(--ink-light-muted);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    background: var(--surface-black);
+    border: 1px solid var(--line-dark);
+    font-size: 0.82rem;
+    color: var(--ink-light);
   }
 
-  .filter-btn:hover {
-    color: #ffffff;
-    border-color: #ffffff;
-  }
-
-  .filter-btn[aria-pressed='true'] {
-    background: var(--accent-orange);
-    border-color: var(--accent-orange);
-    color: #ffffff;
-  }
-
+  /* ========================================================================
+     8 ROUTES + DEDICATED TAILOR-MADE CUSTOM EXPEDITION CARD
+     ======================================================================== */
   .routes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
@@ -1000,9 +1172,7 @@
     border: 1px solid var(--line-dark);
     border-radius: var(--radius-md);
     overflow: hidden;
-    transition:
-      border-color 0.3s ease,
-      transform 0.4s var(--ease-expo);
+    transition: border-color 0.3s ease, transform 0.4s var(--ease-expo);
   }
 
   .route-card:hover {
@@ -1104,8 +1274,43 @@
     border-color: var(--accent-orange);
   }
 
+  /* Custom Tailor-Made Expedition Banner */
+  .custom-banner {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(228, 87, 46, 0.16) 0%, rgba(10, 11, 9, 0.92) 65%);
+    border: 1px solid rgba(228, 87, 46, 0.45);
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+  }
+
+  @media (min-width: 54rem) {
+    .custom-banner {
+      grid-template-columns: minmax(0, 1.4fr) auto;
+    }
+  }
+
+  .custom-banner__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3vw, 2.8rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.98;
+    color: #ffffff;
+    margin-top: 0.35rem;
+  }
+
+  .custom-banner__text {
+    margin-top: 0.65rem;
+    color: var(--ink-light-muted);
+    max-width: 40rem;
+  }
+
   /* ========================================================================
-     THE GUIDE — HIGH-CONTRAST CHALK BREAK WITH PARALLAX PORTRAIT
+     THE GUIDE — HIGH-CONTRAST CHALK BREAK
      ======================================================================== */
   .founder-layout {
     display: grid;
@@ -1187,7 +1392,7 @@
   }
 
   /* ========================================================================
-     TRAVELER REVIEWS
+     REAL TRAVELER REVIEWS + LOAD MORE + LEAVE REVIEW
      ======================================================================== */
   .reviews-grid {
     display: grid;
@@ -1198,53 +1403,78 @@
   .review-card {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding: clamp(1.5rem, 2.8vw, 2.15rem);
+    gap: 0.9rem;
+    padding: clamp(1.4rem, 2.5vw, 1.95rem);
     background: var(--surface-basalt);
     border: 1px solid var(--line-dark);
     border-radius: var(--radius-md);
   }
 
+  .review-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
   .review-card__stars {
     color: var(--accent-orange);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     font-size: 0.95rem;
+  }
+
+  .review-card__scores {
+    font-size: 0.75rem;
+    color: var(--ink-light-dim);
   }
 
   .review-card__text {
     flex: 1;
-    font-size: 0.97rem;
-    line-height: 1.65;
+    font-size: 0.95rem;
+    line-height: 1.64;
     color: var(--ink-light);
+    white-space: pre-line;
+  }
+
+  .review-card__more {
+    align-self: flex-start;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-orange);
+    cursor: pointer;
   }
 
   .review-card__author {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line-dark);
     font-family: var(--font-display);
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     color: #ffffff;
   }
 
-  .review-card__from {
-    display: block;
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--ink-light-dim);
+  .reviews-footer {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
   }
 
   /* ========================================================================
-     CLOSING HORIZON CTA & FOOTER
+     CLOSING HORIZON CTA — EDUARD & SUNSET UNCROPPED & UNOBSTRUCTED
      ======================================================================== */
   .cta-horizon {
     position: relative;
-    min-height: clamp(26rem, 52vh, 36rem);
+    min-height: clamp(32rem, 72vh, 45rem);
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     color: #ffffff;
     overflow: clip;
     isolation: isolate;
@@ -1256,6 +1486,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 34% 16%;
     z-index: -2;
     will-change: transform;
   }
@@ -1265,16 +1496,50 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(90deg, rgba(10, 11, 9, 0.88) 0%, rgba(10, 11, 9, 0.42) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(10, 11, 9, 0.08) 0%,
+      rgba(10, 11, 9, 0.35) 45%,
+      rgba(10, 11, 9, 0.92) 100%
+    );
   }
 
   .cta-horizon__content {
-    padding-block: clamp(3.5rem, 7vw, 5.5rem);
-    max-width: 40rem;
+    padding-top: clamp(12rem, 30vh, 18rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    max-width: 36rem;
     display: grid;
     gap: 1.15rem;
   }
 
+  @media (min-width: 58rem) {
+    .cta-horizon {
+      align-items: center;
+    }
+
+    .cta-horizon__bg {
+      object-position: 26% 18%;
+    }
+
+    .cta-horizon::after {
+      background: linear-gradient(
+        270deg,
+        rgba(10, 11, 9, 0.92) 0%,
+        rgba(10, 11, 9, 0.72) 42%,
+        rgba(10, 11, 9, 0.14) 72%,
+        rgba(10, 11, 9, 0.04) 100%
+      );
+    }
+
+    .cta-horizon__content {
+      margin-left: auto;
+      padding-block: clamp(4rem, 8vw, 6rem);
+    }
+  }
+
+  /* ========================================================================
+     CLEAN FOOTER (NO SITEMAP / ROBOTS CLUTTER)
+     ======================================================================== */
   .site-footer {
     background-color: var(--surface-black);
     color: var(--ink-light-muted);
@@ -1323,76 +1588,33 @@
 }
 
 @layer motion {
-  /* ========================================================================
-     AWWWARDS CHOREOGRAPHED ENTRANCE & SCROLL-DRIVEN PARALLAX
-     100% Compositor-Thread (transform, opacity, clip-path) + Reduced-Motion Safe
-     ======================================================================== */
   @media (prefers-reduced-motion: no-preference) {
-    /* Hero Load Entrance Choreography */
     @keyframes hero-media-settle {
-      from {
-        transform: scale(1.1);
-      }
-      to {
-        transform: scale(1);
-      }
+      from { transform: scale(1.1); }
+      to { transform: scale(1); }
     }
 
     @keyframes hero-line-up {
-      from {
-        transform: translateY(108%);
-        opacity: 0;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
+      from { transform: translateY(108%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     @keyframes hero-fade-up {
-      from {
-        transform: translateY(22px);
-        opacity: 0;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
+      from { transform: translateY(22px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
-    .hero__backdrop {
-      animation: hero-media-settle 1.6s var(--ease-expo) both;
-    }
+    .hero__backdrop { animation: hero-media-settle 1.6s var(--ease-expo) both; }
+    .hero__eyebrow { animation: hero-fade-up 0.8s var(--ease-expo) 0.08s both; }
+    .hero__line--1 { animation: hero-line-up 0.95s var(--ease-expo) 0.15s both; }
+    .hero__line--2 { animation: hero-line-up 0.95s var(--ease-expo) 0.28s both; }
+    .hero__lead { animation: hero-fade-up 0.9s var(--ease-expo) 0.42s both; }
+    .hero__bottom { animation: hero-fade-up 0.9s var(--ease-expo) 0.54s both; }
 
-    .hero__eyebrow {
-      animation: hero-fade-up 0.8s var(--ease-expo) 0.08s both;
-    }
-
-    .hero__line--1 {
-      animation: hero-line-up 0.95s var(--ease-expo) 0.15s both;
-    }
-
-    .hero__line--2 {
-      animation: hero-line-up 0.95s var(--ease-expo) 0.28s both;
-    }
-
-    .hero__lead {
-      animation: hero-fade-up 0.9s var(--ease-expo) 0.42s both;
-    }
-
-    .hero__bottom {
-      animation: hero-fade-up 0.9s var(--ease-expo) 0.54s both;
-    }
-
-    /* Native CSS Scroll-Driven Parallax (with JS fallback in main.js) */
     @supports ((animation-timeline: view()) and (animation-range: entry)) {
       @keyframes hero-parallax-out {
-        from {
-          transform: translateY(0) scale(1);
-        }
-        to {
-          transform: translateY(16%) scale(1.08);
-        }
+        from { transform: translateY(0) scale(1); }
+        to { transform: translateY(16%) scale(1.08); }
       }
 
       .hero__media-wrap {
@@ -1402,12 +1624,8 @@
       }
 
       @keyframes portrait-parallax {
-        from {
-          transform: translateY(-14%);
-        }
-        to {
-          transform: translateY(2%);
-        }
+        from { transform: translateY(-14%); }
+        to { transform: translateY(2%); }
       }
 
       .founder-img {
@@ -1417,12 +1635,8 @@
       }
 
       @keyframes horizon-zoom {
-        from {
-          transform: scale(1.14);
-        }
-        to {
-          transform: scale(1);
-        }
+        from { transform: scale(1.05); }
+        to { transform: scale(1); }
       }
 
       .cta-horizon__bg {
@@ -1432,13 +1646,12 @@
       }
     }
 
-    /* Scroll-Reveal Progressive Enhancement (JS adds .has-reveal on html) */
     .has-reveal [data-reveal] {
       opacity: 0;
-      transform: translateY(34px);
+      transform: translateY(30px);
       transition:
-        opacity 0.85s var(--ease-expo),
-        transform 0.85s var(--ease-expo);
+        opacity 0.8s var(--ease-expo),
+        transform 0.8s var(--ease-expo);
       transition-delay: var(--reveal-delay, 0ms);
     }
 
@@ -1450,9 +1663,6 @@
 }
 
 @layer modals {
-  /* ========================================================================
-     BULLETPROOF MOBILE BOTTOM-SHEET & DESKTOP DIALOGS
-     ======================================================================== */
   dialog {
     padding: 0;
     border: 0;
@@ -1492,7 +1702,7 @@
     border-color: var(--accent-orange);
   }
 
-  /* Kinetic Full-Screen Mobile Navigation Drawer */
+  /* Mobile Full-Screen Navigation Drawer */
   .nav-dialog {
     width: 100%;
     max-width: 100%;
@@ -1505,16 +1715,6 @@
   .nav-dialog[open] {
     display: flex;
     flex-direction: column;
-    transition:
-      opacity 0.28s var(--ease-expo),
-      display 0.28s allow-discrete,
-      overlay 0.28s allow-discrete;
-  }
-
-  @starting-style {
-    .nav-dialog[open] {
-      opacity: 0;
-    }
   }
 
   .nav-dialog__inner {
@@ -1542,10 +1742,10 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding: 0.85rem 0;
+    padding: 0.8rem 0;
     border-bottom: 1px solid var(--line-dark);
     font-family: var(--font-display);
-    font-size: clamp(2.1rem, 8vw, 3rem);
+    font-size: clamp(2rem, 7.5vw, 2.8rem);
     font-weight: 700;
     text-transform: uppercase;
     color: #ffffff;
@@ -1561,8 +1761,8 @@
     gap: 0.75rem;
   }
 
-  /* Trip Planner: Mobile Bottom Sheet / Desktop Centered Modal */
-  .planner-dialog {
+  /* Bottom-Sheet / Centered Modal (Shared by Trip Planner & Review Form) */
+  .sheet-dialog {
     width: 100%;
     max-width: 100%;
     max-height: 88dvh;
@@ -1575,8 +1775,8 @@
   }
 
   @media (min-width: 38rem) {
-    .planner-dialog {
-      width: min(calc(100vw - 2rem), 34rem);
+    .sheet-dialog {
+      width: min(calc(100vw - 2rem), 35rem);
       max-width: calc(100vw - 2rem);
       max-height: calc(100dvh - 2rem);
       margin: auto;
@@ -1585,7 +1785,7 @@
     }
   }
 
-  .planner-dialog[open] {
+  .sheet-dialog[open] {
     display: flex;
     flex-direction: column;
     transition:
@@ -1596,13 +1796,13 @@
   }
 
   @starting-style {
-    .planner-dialog[open] {
+    .sheet-dialog[open] {
       opacity: 0;
       transform: translateY(28px);
     }
   }
 
-  .planner-dialog__head {
+  .sheet-dialog__head {
     flex-shrink: 0;
     padding: 1rem 1.25rem;
     border-bottom: 1px solid var(--line-dark);
@@ -1613,15 +1813,15 @@
     gap: 1rem;
   }
 
-  .planner-dialog__title {
+  .sheet-dialog__title {
     font-family: var(--font-display);
-    font-size: 1.7rem;
+    font-size: 1.65rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.02em;
   }
 
-  .planner-dialog__body {
+  .sheet-dialog__body {
     flex: 1 1 auto;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -1645,7 +1845,8 @@
   }
 
   .field select,
-  .field input {
+  .field input,
+  .field textarea {
     width: 100%;
     min-height: 2.9rem;
     padding: 0.65rem 0.9rem;
@@ -1656,8 +1857,14 @@
     font-size: 1rem;
   }
 
+  .field textarea {
+    min-height: 5.5rem;
+    resize: vertical;
+  }
+
   .field select:focus,
-  .field input:focus {
+  .field input:focus,
+  .field textarea:focus {
     border-color: var(--accent-orange);
     outline: none;
   }
@@ -1674,7 +1881,6 @@
     }
   }
 
-  /* Tactile Segmented Pill Selectors (way smoother than dropdowns on phones!) */
   .seg-group {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr));
@@ -1722,27 +1928,27 @@
 
   .estimate-box__price {
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: 700;
     color: #ffffff;
   }
 
-  .planner-dialog__actions {
+  .sheet-actions {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.65rem;
   }
 
   @media (min-width: 28rem) {
-    .planner-dialog__actions {
+    .sheet-actions {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  .planner-dialog__cancel {
+  .sheet-cancel {
     background: transparent;
     border: 0;
-    padding: 0.55rem;
+    padding: 0.5rem;
     color: var(--ink-light-muted);
     font-size: 0.875rem;
     font-weight: 600;
@@ -1751,7 +1957,64 @@
     justify-self: center;
   }
 
-  /* Expedition Film Lightbox */
+  /* Interactive Star Rating Rows (Review Form) */
+  .rating-rows {
+    display: grid;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-black);
+    border: 1px solid var(--line-dark);
+  }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .rating-row__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-light-muted);
+  }
+
+  .star-group {
+    display: inline-flex;
+    gap: 0.2rem;
+  }
+
+  .star-btn {
+    background: transparent;
+    border: 0;
+    padding: 0.15rem 0.2rem;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.24);
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .star-btn.is-on {
+    color: var(--accent-orange);
+  }
+
+  .star-btn:hover {
+    transform: scale(1.15);
+  }
+
+  .review-status {
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+    background: rgba(228, 87, 46, 0.14);
+    border: 1px solid rgba(228, 87, 46, 0.45);
+    text-align: center;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  /* Film Lightbox */
   .film-dialog {
     width: min(calc(100vw - 1.5rem), 60rem);
     max-width: calc(100vw - 1.5rem);

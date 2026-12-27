@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Travel to Mangistau — /about Page & Interactive 3D Expedition 4x4 Studio
+   ========================================================================== */
+
+@layer components {
+  /* Interactive 3D Expedition Rig Shell */
+  .rig-shell {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    border-radius: var(--radius-lg);
+    background: var(--surface-basalt);
+    border: 1px solid var(--line-dark-strong);
+  }
+
+  .rig-stage-wrap {
+    position: relative;
+    width: 100%;
+    height: clamp(20rem, 52vh, 33rem);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--line-dark);
+    background:
+      radial-gradient(ellipse at 50% 62%, rgba(228, 87, 46, 0.16) 0%, rgba(28, 25, 21, 0.65) 48%, #0a0b09 100%);
+  }
+
+  .rig-stage {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .rig-stage:active {
+    cursor: grabbing;
+  }
+
+  .rig-stage canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .rig-badge {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    z-index: 2;
+    padding: 0.34rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: rgba(10, 11, 9, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    pointer-events: none;
+  }
+
+  .rig-hint {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    z-index: 2;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: rgba(10, 11, 9, 0.76);
+    border: 1px solid var(--line-dark);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-light-muted);
+    pointer-events: none;
+  }
+
+  .rig-fallback {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    text-align: center;
+    color: var(--ink-light-muted);
+  }
+
+  /* Controls & Live Feature Readout */
+  .rig-controls-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  @media (min-width: 58rem) {
+    .rig-controls-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+  }
+
+  .rig-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .rig-btn {
+    min-height: 2.65rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--line-dark-strong);
+    background: var(--surface-black);
+    color: var(--ink-light-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+  }
+
+  .rig-btn:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .rig-btn[aria-pressed='true'] {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #ffffff;
+  }
+
+  .rig-btn--ghost {
+    border-style: dashed;
+    color: var(--accent-sand);
+  }
+
+  .rig-info {
+    padding: 1.15rem 1.3rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-black);
+    border: 1px solid var(--line-dark);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .rig-info__tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-orange);
+  }
+
+  .rig-info__title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.02;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .rig-info__text {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-light-muted);
+  }
+
+  /* 3 Core Principles Grid */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 52rem) {
+    .pillars-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pillar-card {
+    padding: clamp(1.35rem, 2.5vw, 1.9rem);
+    border-radius: var(--radius-md);
+    background: var(--surface-basalt);
+    border: 1px solid var(--line-dark);
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .pillar-card__num {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent-orange);
+  }
+
+  .pillar-card__title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .pillar-card__text {
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--ink-light-muted);
+  }
+
+  /* 5 Goals Editorial List */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 48rem) {
+    .goals-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .goal-item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-black);
+    border: 1px solid var(--line-dark);
+  }
+
+  .goal-item__num {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--accent-orange);
+    flex-shrink: 0;
+  }
+
+  .goal-item__text {
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink-light);
+  }
+}

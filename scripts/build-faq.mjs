@@ -193,7 +193,7 @@ const html = `<!DOCTYPE html>
         <a class="nav-desktop__link" href="/attractions">19 Places</a>
         <a class="nav-desktop__link" href="/#quiz">Route Quiz</a>
         <a class="nav-desktop__link" href="/tours">4×4 Tours</a>
-        <a class="nav-desktop__link" href="/#about">The Guide</a>
+        <a class="nav-desktop__link" href="/about">The Guide</a>
         <a class="nav-desktop__link" href="/reviews">Reviews</a>
       </nav>
 

@@ -14,7 +14,6 @@
     { "source": "/1-day", "destination": "/tours/1-day", "permanent": true },
     { "source": "/our_team", "destination": "/#about", "permanent": true },
     { "source": "/review", "destination": "/reviews", "permanent": true },
-    { "source": "/privacy", "destination": "/#contact", "permanent": true },
     { "source": "/thank_you", "destination": "/", "permanent": true }
   ],
   "headers": [

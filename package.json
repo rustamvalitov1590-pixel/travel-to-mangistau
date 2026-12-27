@@ -1,0 +1,14 @@
+{
+  "name": "travel-to-mangistau",
+  "version": "1.0.0",
+  "description": "Travel to Mangistau — Private & Group 4x4 Jeep Expeditions in Mangystau, Kazakhstan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

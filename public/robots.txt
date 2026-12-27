@@ -1,0 +1,7 @@
+# Travel to Mangistau — Robots Policy
+User-agent: *
+Allow: /
+Disallow: /thank-you
+Disallow: /api/
+
+Sitemap: https://traveltomangistau.kz/sitemap.xml

@@ -824,6 +824,43 @@ function initBackToTop() {
   });
 }
 
+/* 13. Global Quick-Contact Widget */
+function initQuickContact() {
+  const root = document.getElementById('quick-contact');
+  const trigger = document.getElementById('quick-contact-trigger');
+  const menu = document.getElementById('quick-contact-menu');
+  const chatIcon = document.getElementById('qc-icon-chat');
+  const closeIcon = document.getElementById('qc-icon-close');
+
+  if (!root || !trigger || !menu) return;
+
+  const setOpen = (open) => {
+    root.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-hidden', String(!open));
+    if (chatIcon) chatIcon.hidden = open;
+    if (closeIcon) closeIcon.hidden = !open;
+  };
+
+  trigger.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setOpen(!root.classList.contains('is-open'));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (root.classList.contains('is-open') && !root.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && root.classList.contains('is-open')) {
+      setOpen(false);
+      trigger.focus();
+    }
+  });
+}
+
 /* Boot */
 initScrollFallbacks();
 initScrollReveals();
@@ -837,3 +874,4 @@ initRouteFilters();
 initMobileNav();
 initFilmDialog();
 initBackToTop();
+initQuickContact();

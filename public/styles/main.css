@@ -1334,10 +1334,12 @@
   }
 
   .founder-img {
+    position: absolute;
+    inset: -8% 0;
     width: 100%;
-    height: 118%;
+    height: 116%;
     object-fit: cover;
-    transform: translateY(-9%);
+    object-position: center 35%;
     will-change: transform;
   }
 
@@ -1624,8 +1626,8 @@
       }
 
       @keyframes portrait-parallax {
-        from { transform: translateY(-14%); }
-        to { transform: translateY(2%); }
+        from { transform: translateY(-6%); }
+        to { transform: translateY(6%); }
       }
 
       .founder-img {

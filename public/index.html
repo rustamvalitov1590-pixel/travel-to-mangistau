@@ -10,6 +10,8 @@
   <meta name="keywords" content="Mangystau 4x4 tours, Mangistau jeep tours, Kazakhstan off-road expeditions, Bozzhyra tour, Aktau jeep tour, Beket-Ata underground mosque, Shakpak-Ata mosque, Karaman-Ata, Kyzylkup Tiramisu canyon, Mount Sherkala, Torysh Valley of Balls, Tuzbair salt marsh, custom Kazakhstan tour, Travel to Mangistau" />
   <meta name="author" content="Eduard Chuishbaev — Travel to Mangistau" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="google-site-verification" content="5HoiZVF5J_bxrgXJn5o5nFZ5pqMsOC05vXt81dhmdiE" />
+  <meta name="yandex-verification" content="a34e08b857d6dcae" />
   <link rel="canonical" href="https://traveltomangistau.kz/" />
 
   <!-- Local Geo SEO -->
@@ -49,8 +51,10 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="/styles/tokens.css?v=8" />
-  <link rel="stylesheet" href="/styles/main.css?v=8" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=10" />
+  <link rel="stylesheet" href="/styles/main.css?v=10" />
+  <link rel="stylesheet" href="/styles/tours.css?v=10" />
+  <script defer src="/scripts/analytics.js?v=10"></script>
 
   <!-- Structured Data (Schema.org) -->
   <script type="application/ld+json">
@@ -136,7 +140,7 @@
       <nav class="nav-desktop" aria-label="Primary navigation">
         <a class="nav-desktop__link" href="#places">19 Places</a>
         <a class="nav-desktop__link" href="#quiz">Route Quiz</a>
-        <a class="nav-desktop__link" href="#tours">4×4 Tours</a>
+        <a class="nav-desktop__link" href="/tours">4×4 Tours</a>
         <a class="nav-desktop__link" href="#about">The Guide</a>
         <a class="nav-desktop__link" href="#reviews">Reviews</a>
       </nav>
@@ -394,122 +398,146 @@
 
         <div class="routes-grid">
           <article class="route-card" data-route-category="deep" data-reveal>
-            <div class="route-card__media">
+            <a href="/tours/8-day" class="route-card__media" aria-label="View full 8-Day Hidden Gem Expedition itinerary">
               <img src="/assets/images/tour-8-day.webp" alt="8-Day Mangystau Hidden Gem 4x4 expedition across Bozzhyra and Karynzharyk" class="route-card__img" width="960" height="1280" loading="lazy" />
               <span class="route-card__days">8 Days</span>
-            </div>
+            </a>
             <div class="route-card__body">
               <div class="route-card__head">
-                <h3 class="route-card__title">Hidden Gem</h3>
+                <h3 class="route-card__title"><a href="/tours/8-day">Hidden Gem</a></h3>
                 <span class="route-card__price">from $808</span>
               </div>
               <p class="route-card__summary">The complete Mangystau crossing: canyons, salt flats, sacred mosques, and the Caspian coast.</p>
-              <button type="button" class="route-card__action" data-open-planner data-preset-days="8">Configure &amp; Quote</button>
+              <div class="route-card__actions">
+                <a href="/tours/8-day" class="route-card__link">Full Itinerary</a>
+                <button type="button" class="route-card__quote-btn" data-open-planner data-preset-days="8">Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="route-card" data-route-category="deep" data-reveal style="--reveal-delay: 60ms">
-            <div class="route-card__media">
+            <a href="/tours/7-day" class="route-card__media" aria-label="View full 7-Day Discovery Tour itinerary">
               <img src="/assets/images/tour-7-day.webp" alt="7-Day Mangystau Discovery off-road Jeep tour through canyons and petroglyphs" class="route-card__img" width="960" height="1280" loading="lazy" />
               <span class="route-card__days">7 Days</span>
-            </div>
+            </a>
             <div class="route-card__body">
               <div class="route-card__head">
-                <h3 class="route-card__title">Discovery</h3>
+                <h3 class="route-card__title"><a href="/tours/7-day">Discovery</a></h3>
                 <span class="route-card__price">from $705</span>
               </div>
               <p class="route-card__summary">Seven days of remote canyons, prehistoric fossils, and wild desert nights under the stars.</p>
-              <button type="button" class="route-card__action" data-open-planner data-preset-days="7">Configure &amp; Quote</button>
+              <div class="route-card__actions">
+                <a href="/tours/7-day" class="route-card__link">Full Itinerary</a>
+                <button type="button" class="route-card__quote-btn" data-open-planner data-preset-days="7">Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="route-card" data-route-category="deep" data-reveal style="--reveal-delay: 120ms">
-            <div class="route-card__media">
+            <a href="/tours/6-day" class="route-card__media" aria-label="View full 6-Day Adventure Tour itinerary">
               <img src="/assets/images/tour-6-day.webp" alt="6-Day Mangystau Adventure 4x4 expedition on Silk Road desert trails" class="route-card__img" width="622" height="1280" loading="lazy" />
               <span class="route-card__days">6 Days</span>
-            </div>
+            </a>
             <div class="route-card__body">
               <div class="route-card__head">
-                <h3 class="route-card__title">Adventure</h3>
+                <h3 class="route-card__title"><a href="/tours/6-day">Adventure</a></h3>
                 <span class="route-card__price">from $604</span>
               </div>
               <p class="route-card__summary">Legendary caravan tracks, underground Sufi mosques, and dramatic Ustyurt cliffs.</p>
-              <button type="button" class="route-card__action" data-open-planner data-preset-days="6">Configure &amp; Quote</button>
+              <div class="route-card__actions">
+                <a href="/tours/6-day" class="route-card__link">Full Itinerary</a>
+                <button type="button" class="route-card__quote-btn" data-open-planner data-preset-days="6">Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="route-card" data-route-category="deep" data-reveal style="--reveal-delay: 180ms">
-            <div class="route-card__media">
+            <a href="/tours/5-day" class="route-card__media" aria-label="View full 5-Day Wild Side Tour itinerary">
               <img src="/assets/images/tour-5-day.webp" alt="5-Day Wild Side Mangystau 4x4 tour across Bozzhyra, Kyzylkup, and Tuzbair" class="route-card__img" width="960" height="1706" loading="lazy" />
               <span class="route-card__days">5 Days</span>
-            </div>
+            </a>
             <div class="route-card__body">
               <div class="route-card__head">
-                <h3 class="route-card__title">Wild Side</h3>
+                <h3 class="route-card__title"><a href="/tours/5-day">Wild Side</a></h3>
                 <span class="route-card__price">from $501</span>
               </div>
               <p class="route-card__summary">Two curated five-day desert loops linking Bozzhyra, Kyzylkup, Tuzbair, and Sherkala.</p>
-              <button type="button" class="route-card__action" data-open-planner data-preset-days="5">Configure &amp; Quote</button>
+              <div class="route-card__actions">
+                <a href="/tours/5-day" class="route-card__link">Full Itinerary</a>
+                <button type="button" class="route-card__quote-btn" data-open-planner data-preset-days="5">Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="route-card" data-route-category="deep" data-reveal>
-            <div class="route-card__media">
+            <a href="/tours/4-day" class="route-card__media" aria-label="View full 4-Day Intensive Tour itinerary">
               <img src="/assets/images/tour-4-day.webp" alt="4-Day Intensive Mangystau Jeep tour through mountains, dunes, and canyons" class="route-card__img" width="960" height="960" loading="lazy" />
               <span class="route-card__days">4 Days</span>
-            </div>
+            </a>
             <div class="route-card__body">
               <div class="route-card__head">
-                <h3 class="route-card__title">Intensive</h3>
+                <h3 class="route-card__title"><a href="/tours/4-day">Intensive</a></h3>
                 <span class="route-card__price">from $397</span>
               </div>
               <p class="route-card__summary">Our signature four-day balance of chalk spires, sand dunes, and sacred valleys.</p>
-              <button type="button" class="route-card__action" data-open-planner data-preset-days="4">Configure &amp; Quote</button>
+              <div class="route-card__actions">
+                <a href="/tours/4-day" class="route-card__link">Full Itinerary</a>
+                <button type="button" class="route-card__quote-btn" data-open-planner data-preset-days="4">Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="route-card" data-route-category="short" data-reveal style="--reveal-delay: 60ms">
-            <div class="route-card__media">
+            <a href="/tours/3-day" class="route-card__media" aria-label="View full 3-Day Desert Tour itinerary">
               <img src="/assets/images/tour-3-day.webp" alt="3-Day Mangystau Desert Jeep tour visiting top canyon highlights" class="route-card__img" width="960" height="960" loading="lazy" />
               <span class="route-card__days">3 Days</span>
-            </div>
+            </a>
             <div class="route-card__body">
               <div class="route-card__head">
-                <h3 class="route-card__title">Desert</h3>
+                <h3 class="route-card__title"><a href="/tours/3-day">Desert</a></h3>
                 <span class="route-card__price">from $296</span>
               </div>
               <p class="route-card__summary">Three high-impact off-road days hitting Mangystau’s signature canyons and rocks.</p>
-              <button type="button" class="route-card__action" data-open-planner data-preset-days="3">Configure &amp; Quote</button>
+              <div class="route-card__actions">
+                <a href="/tours/3-day" class="route-card__link">Full Itinerary</a>
+                <button type="button" class="route-card__quote-btn" data-open-planner data-preset-days="3">Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="route-card" data-route-category="short" data-reveal style="--reveal-delay: 120ms">
-            <div class="route-card__media">
+            <a href="/tours/2-day" class="route-card__media" aria-label="View full 2-Day Weekend Tour itinerary">
               <img src="/assets/images/tour-2-day.webp" alt="2-Day Weekend Escape Mangystau 4x4 getaway with overnight desert camp" class="route-card__img" width="890" height="1113" loading="lazy" />
               <span class="route-card__days">2 Days</span>
-            </div>
+            </a>
             <div class="route-card__body">
               <div class="route-card__head">
-                <h3 class="route-card__title">Weekend Escape</h3>
+                <h3 class="route-card__title"><a href="/tours/2-day">Weekend Escape</a></h3>
                 <span class="route-card__price">from $193</span>
               </div>
               <p class="route-card__summary">Overnight desert adventure from Aktau with sunset cliffs and warm field dinner.</p>
-              <button type="button" class="route-card__action" data-open-planner data-preset-days="2">Configure &amp; Quote</button>
+              <div class="route-card__actions">
+                <a href="/tours/2-day" class="route-card__link">Full Itinerary</a>
+                <button type="button" class="route-card__quote-btn" data-open-planner data-preset-days="2">Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="route-card" data-route-category="short" data-reveal style="--reveal-delay: 180ms">
-            <div class="route-card__media">
+            <a href="/tours/1-day" class="route-card__media" aria-label="View full 1-Day Express Tour routes">
               <img src="/assets/images/tour-1-day.webp" alt="1-Day Mangystau Express Jeep tour departing from Aktau" class="route-card__img" width="960" height="694" loading="lazy" />
               <span class="route-card__days">1 Day</span>
-            </div>
+            </a>
             <div class="route-card__body">
               <div class="route-card__head">
-                <h3 class="route-card__title">Express</h3>
+                <h3 class="route-card__title"><a href="/tours/1-day">Express</a></h3>
                 <span class="route-card__price">from $90</span>
               </div>
               <p class="route-card__summary">Nine focused one-day tracks departing Aktau with same-day return.</p>
-              <button type="button" class="route-card__action" data-open-planner data-preset-days="1">Configure &amp; Quote</button>
+              <div class="route-card__actions">
+                <a href="/tours/1-day" class="route-card__link">Full Itinerary</a>
+                <button type="button" class="route-card__quote-btn" data-open-planner data-preset-days="1">Quote</button>
+              </div>
             </div>
           </article>
         </div>
@@ -676,7 +704,7 @@
           <ul class="footer-links">
             <li><a href="#places">19 Mangystau Places</a></li>
             <li><a href="#quiz">30-Second Route Quiz</a></li>
-            <li><a href="#tours">Ready &amp; Custom 4×4 Tours</a></li>
+            <li><a href="/tours">Ready &amp; Custom 4×4 Tours</a></li>
             <li><a href="#about">About Eduard</a></li>
             <li><a href="#reviews">Traveler Reviews</a></li>
           </ul>
@@ -730,7 +758,7 @@
         <ul class="nav-dialog__list">
           <li><a class="nav-dialog__link" href="#places">19 Places <span>01</span></a></li>
           <li><a class="nav-dialog__link" href="#quiz">Route Quiz <span>02</span></a></li>
-          <li><a class="nav-dialog__link" href="#tours">4×4 Tours <span>03</span></a></li>
+          <li><a class="nav-dialog__link" href="/tours">4×4 Tours <span>03</span></a></li>
           <li><a class="nav-dialog__link" href="#about">The Guide <span>04</span></a></li>
           <li><a class="nav-dialog__link" href="#reviews">Reviews <span>05</span></a></li>
         </ul>
@@ -757,7 +785,7 @@
       </button>
     </div>
 
-    <form id="expedition-planner-form" class="sheet-dialog__body">
+    <form id="expedition-planner-form" class="sheet-dialog__body" novalidate>
       <div class="field">
         <label for="planner-days">Route Selection</label>
         <select id="planner-days" name="days">
@@ -789,18 +817,31 @@
 
       <div class="field">
         <span class="field__label">Travelers</span>
-        <div class="seg-group" role="group" aria-label="Number of travelers">
-          <button type="button" class="seg-btn" data-traveler-choice="1" aria-pressed="false">1</button>
-          <button type="button" class="seg-btn" data-traveler-choice="2" aria-pressed="true">2</button>
-          <button type="button" class="seg-btn" data-traveler-choice="3" aria-pressed="false">3</button>
-          <button type="button" class="seg-btn" data-traveler-choice="4" aria-pressed="false">4</button>
+        <div class="stepper" role="group" aria-label="Number of travelers">
+          <button type="button" id="planner-travelers-dec" class="stepper__btn" aria-label="Decrease travelers">−</button>
+          <div class="stepper__readout" aria-live="polite">
+            <span id="planner-travelers-count" class="stepper__value">2 travelers</span>
+            <span id="planner-travelers-meta" class="stepper__meta">1 × 4×4 SUV (max 4 per car)</span>
+          </div>
+          <button type="button" id="planner-travelers-inc" class="stepper__btn" aria-label="Increase travelers">+</button>
+          <input type="hidden" id="planner-travelers" name="travelers" value="2" />
         </div>
       </div>
 
       <div class="field-row">
         <div class="field">
-          <label for="planner-date">Start Date</label>
-          <input id="planner-date" name="date" type="date" />
+          <label for="planner-date">Start Date (Mar – Nov)</label>
+          <div id="planner-date-wrap" class="date-field">
+            <input id="planner-date" name="date" type="date" />
+            <button type="button" id="planner-date-trigger" class="date-field__btn" aria-label="Open calendar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </button>
+          </div>
         </div>
         <div class="field">
           <label for="planner-name">Your Name</label>
@@ -808,8 +849,14 @@
         </div>
       </div>
 
+      <p id="planner-date-hint" class="field__hint">Expedition season: March – November (closed Dec – Feb due to winter cold &amp; winds).</p>
+      <div id="planner-date-alert" class="date-alert" role="alert" hidden></div>
+
       <div class="estimate-box" aria-live="polite">
-        <span class="estimate-box__label">Estimated Rate</span>
+        <div>
+          <span class="estimate-box__label">Estimated Rate</span>
+          <span id="planner-estimate-sub" class="estimate-box__sub">1 × 4×4 SUV · Total $1,234</span>
+        </div>
         <strong id="planner-estimate" class="estimate-box__price">$617 / person</strong>
       </div>
 
@@ -999,6 +1046,6 @@
     </div>
   </div>
 
-  <script type="module" src="/scripts/main.js?v=8"></script>
+  <script type="module" src="/scripts/main.js?v=10"></script>
 </body>
 </html>

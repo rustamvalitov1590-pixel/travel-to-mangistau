@@ -10,14 +10,14 @@ export const REVIEWS_SUBMIT_WEBHOOK =
   'https://hook.eu1.make.com/0ua40tk95ecy3cdiisl9gjglja3pp1wr';
 
 export const TOUR_PRICING = {
-  8: { name: '8-Day Hidden Gem', basic: { 1: 2094, 2: 1248, 3: 907, 4: 808 }, plus: { 1: 3000, 2: 1750, 3: 1250, 4: 1000 }, group: 1350 },
-  7: { name: '7-Day Discovery Tour', basic: { 1: 1830, 2: 1091, 3: 792, 4: 705 }, plus: { 1: 2650, 2: 1550, 3: 1120, 4: 900 }, group: 1180 },
-  6: { name: '6-Day Adventure Tour', basic: { 1: 1565, 2: 934, 3: 676, 4: 604 }, plus: { 1: 2300, 2: 1350, 3: 980, 4: 800 }, group: 1020 },
-  5: { name: '5-Day Wild Side Tour', basic: { 1: 1300, 2: 774, 3: 561, 4: 501 }, plus: { 1: 1900, 2: 1100, 3: 800, 4: 650 }, group: 860 },
-  4: { name: '4-Day Intensive Tour', basic: { 1: 1037, 2: 617, 3: 447, 4: 397 }, plus: { 1: 1500, 2: 880, 3: 630, 4: 500 }, group: 690 },
-  3: { name: '3-Day Desert Tour', basic: { 1: 772, 2: 458, 3: 332, 4: 296 }, plus: { 1: 1100, 2: 640, 3: 460, 4: 350 }, group: 520 },
-  2: { name: '2-Day Weekend Escape', basic: { 1: 507, 2: 301, 3: 218, 4: 193 }, plus: { 1: 720, 2: 420, 3: 300, 4: 230 }, group: 350 },
-  1: { name: '1-Day Express Tour', basic: { 1: 242, 2: 141, 3: 101, 4: 90 }, plus: { 1: 350, 2: 205, 3: 145, 4: 110 }, group: 180 },
+  8: { name: '8-Day Hidden Gem Expedition', basic: { 1: 2094, 2: 1248, 3: 907, 4: 808 }, plus: { 1: 3000, 2: 1750, 3: 1250, 4: 1000 }, group: 1350 },
+  7: { name: '7-Day Discovery Tour', basic: { 1: 1830, 2: 1091, 3: 792, 4: 705 }, plus: { 1: 2631, 2: 1538, 3: 1098, 4: 900 }, group: 1150 },
+  6: { name: '6-Day Adventure Tour', basic: { 1: 1565, 2: 934, 3: 676, 4: 604 }, plus: { 1: 2263, 2: 1322, 3: 950, 4: 800 }, group: 980 },
+  5: { name: '5-Day Wild Side Tour', basic: { 1: 1300, 2: 774, 3: 561, 4: 501 }, plus: { 1: 1892, 2: 1109, 3: 777, 4: 650 }, group: 810 },
+  4: { name: '4-Day Intensive Tour', basic: { 1: 1037, 2: 617, 3: 447, 4: 397 }, plus: { 1: 1524, 2: 893, 3: 640, 4: 500 }, group: 645 },
+  3: { name: '3-Day Desert Tour', basic: { 1: 772, 2: 458, 3: 332, 4: 296 }, plus: { 1: 1096, 2: 635, 3: 436, 4: 350 }, group: 480 },
+  2: { name: '2-Day Weekend Tour', basic: { 1: 507, 2: 301, 3: 218, 4: 193 }, plus: { 1: 727, 2: 420, 3: 296, 4: 230 }, group: 320 },
+  1: { name: '1-Day Express Tour', basic: { 1: 242, 2: 141, 3: 101, 4: 90 }, plus: { 1: 343, 2: 193, 3: 132, 4: 110 }, group: 160 },
 };
 
 export const LANDMARKS = [

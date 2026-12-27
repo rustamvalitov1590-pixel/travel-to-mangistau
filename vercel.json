@@ -3,6 +3,22 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/8-day", "destination": "/tours/8-day", "permanent": true },
+    { "source": "/7-day", "destination": "/tours/7-day", "permanent": true },
+    { "source": "/6-day", "destination": "/tours/6-day", "permanent": true },
+    { "source": "/5-day", "destination": "/tours/5-day", "permanent": true },
+    { "source": "/4-day", "destination": "/tours/4-day", "permanent": true },
+    { "source": "/3-day", "destination": "/tours/3-day", "permanent": true },
+    { "source": "/2-day", "destination": "/tours/2-day", "permanent": true },
+    { "source": "/1-day", "destination": "/tours/1-day", "permanent": true },
+    { "source": "/attractions", "destination": "/#places", "permanent": true },
+    { "source": "/our_team", "destination": "/#about", "permanent": true },
+    { "source": "/review", "destination": "/#reviews", "permanent": true },
+    { "source": "/privacy", "destination": "/#contact", "permanent": true },
+    { "source": "/faq", "destination": "/tours", "permanent": true },
+    { "source": "/thank_you", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

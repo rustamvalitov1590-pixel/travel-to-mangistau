@@ -1,0 +1,1222 @@
+[
+  {
+    "days": 8,
+    "slug": "8-day",
+    "url": "/tours/8-day",
+    "title": "8-Day Hidden Gem Expedition",
+    "subtitle": "Roam wild Mangistau by Jeep",
+    "duration": "8 Days / 7 Nights",
+    "season": "March – November",
+    "difficulty": "Moderate",
+    "groupSize": "1–4 guests per 4×4",
+    "cardImage": "/assets/images/tour-8-day.webp",
+    "coverImage": "/assets/images/landmark-bozzhyra.webp",
+    "about": "Discover the colorful wonders of Mangistau in eight days: picturesque canyons, sacred necropolises, and wild steppes. Roam wild Mangistau by Jeep — from Bozzhyra's alien landscapes to Sherkala's mighty peak and the shores of the Caspian. Immerse yourself in nature and culture!",
+    "highlights": [
+      "Sherkala Mountain – the mountain of legends",
+      "Torysh Valley of Balls – nature's oddities",
+      "Zhygylgan – the Fallen Land geological wonder",
+      "Sultan Epe Underground Mosque",
+      "Karagiye Depression – one of the lowest points in Central Asia",
+      "Beket Ata Underground Mosque – sacred pilgrimage site",
+      "Bozzhyra Valley with Mars Panorama and the Fangs",
+      "Tuzbair Salt Marsh – vast endless white expanse"
+    ],
+    "pricing": {
+      "basic": {
+        "1": 2094,
+        "2": 1248,
+        "3": 907,
+        "4": 808
+      },
+      "plus": {
+        "1": 3000,
+        "2": 1750,
+        "3": 1250,
+        "4": 1000
+      },
+      "group": 1350
+    },
+    "inclusions": {
+      "basic": [],
+      "plus": [],
+      "group": []
+    },
+    "itineraries": [
+      {
+        "label": "Day-by-Day Itinerary",
+        "days": [
+          {
+            "title": "Day 1: Karagiye Depression & Ustyurt Plateau",
+            "locations": [
+              "Karagiye – Depression, a Geographical Phenomenon",
+              "Karynzharyk – Ustyurt Plateau, a Desert Wonderland"
+            ],
+            "description": "Begin your adventure with a descent into the Karagiye Depression — one of the lowest points in Central Asia — before crossing the vast, windswept Ustyurt Plateau and witnessing the surreal beauty of Karynzharyk, where salt flats and towering cliffs paint a desert dreamscape."
+          },
+          {
+            "title": "Day 2",
+            "locations": [
+              "Onere – Oasis, a Refreshing Haven",
+              "Beket Ata – Underground Mosque, a Sacred Pilgrimage Site",
+              "Bozzhyra (Ridge Panorama) – a Stunning Desert View"
+            ],
+            "description": "Journey through the serene oasis of Onere before descending into the spiritual silence of Beket Ata, an underground mosque carved into stone. End the day with sweeping views from the Bozzhyra Ridge — where jagged cliffs meet the endless desert horizon"
+          },
+          {
+            "title": "Day 3",
+            "locations": [
+              "Bozzhyra (Mars Panorama) – a Surreal Landscape",
+              "Bozzhyra (Upper Plateau of the Fangs) – Towering Heights",
+              "Bozzhyra (Under the Fangs) – Hidden Mysteries"
+            ],
+            "description": "Explore the otherworldly terrain of Bozzhyra, where Mars-like panoramas stretch beyond the horizon, the towering \"Fangs\" rise from the plateau, and hidden paths beneath their shadows whisper the ancient secrets of the desert."
+          },
+          {
+            "title": "Day 4",
+            "locations": [
+              "Baysary – Mountain of Serenity",
+              "Bokty – Towering Majesty",
+              "Kyzylkup (Tiramisu) – Sweet Desert Views"
+            ],
+            "description": "Traverse the tranquil heights of Baysary, marvel at the majestic silhouette of Mount Bokty, and end your day at Kyzylkup — the “Tiramisu” of the desert — where layered cliffs reveal nature’s sweetest masterpiece."
+          },
+          {
+            "title": "Day 5",
+            "locations": [
+              "Shopan Ata – Underground Mosque, a Spiritual Retreat",
+              "Tuzbair (Salt Marsh) – Bleak and Beautiful"
+            ],
+            "description": "Visit the solemn underground sanctuary of Shopan Ata, steeped in legend and devotion, then venture into the stark beauty of Tuzbair — a vast salt marsh where silence and space stretch to infinity."
+          },
+          {
+            "title": "Day 6",
+            "locations": [
+              "Tuzbair (Upper Viewpoint) – a Sky-High Panorama",
+              "Ybyk Sai – Lace Canyon, a Natural Marvel",
+              "Karaman Ata – Underground Mosque, a Sacred Sanctuary",
+              "Ayrakty – Valley of Castles, Nature’s Fortress"
+            ],
+            "description": "Take in the sweeping heights of Tuzbair’s upper viewpoint, wander through the delicate curves of Ybyk Sai Canyon, visit the solemn Karaman Ata mosque, and finish the day in Ayrakty — the Valley of Castles, where nature sculpted its own fortress."
+          },
+          {
+            "title": "Day 7",
+            "locations": [
+              "Sherkala – The Mountain of Legends",
+              "Kok Kala – Jurassic Clays, a Journey Through Time",
+              "Torysh – Valley of Balls, Nature’s Oddities",
+              "Shakpak Ata – Underground Mosque, a Place of Reflection",
+              "Kapamsai – Canyon, a Hidden Gem"
+            ],
+            "description": "Stand before the legendary Sherkala Mountain, walk ancient Jurassic clays at Kok Kala, explore the surreal stone spheres of Torysh, reflect in the depths of Shakpak Ata mosque, and uncover the hidden beauty of Kapamsai Canyon."
+          },
+          {
+            "title": "Day 8",
+            "locations": [
+              "Kenty-Baba – Necropolis, a Historical Treasure",
+              "Sultan Epe – Underground Mosque, a Sacred Monument",
+              "Zhygylgan – The Fallen Land, a Geological Wonder",
+              "Aktau – Gateway to Mangistau, a Coastal Finale"
+            ],
+            "description": "Explore the ancient necropolis of Kenty-Baba, descend into the sacred depths of the underground mosque Sultan Epe, stand in awe at the geological wonder of Zhygylgan—the “Fallen Land,” and end your journey in the coastal charm of Aktau, the vibrant gateway to Mangistau."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the duration of the tour?",
+        "a": "The tour lasts 8 days and 7 nights"
+      },
+      {
+        "q": "Where is the meeting point?",
+        "a": "The meeting point is Aktau city"
+      },
+      {
+        "q": "What should I bring for a comfortable journey?",
+        "a": "Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"
+      },
+      {
+        "q": "Are there any restrictions for participants?",
+        "a": "Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"
+      },
+      {
+        "q": "What is included in the tour price?",
+        "a": "Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"
+      },
+      {
+        "q": "What is not included in the tour price?",
+        "a": "Flights and accommodation in Aktau Tips for the guide and drivers"
+      }
+    ]
+  },
+  {
+    "days": 7,
+    "slug": "7-day",
+    "url": "/tours/7-day",
+    "title": "7-Day Discovery Tour",
+    "subtitle": "Explore underground caves, desert oases, and ancient legends",
+    "duration": "7 Days / 6 Nights",
+    "season": "March – November",
+    "difficulty": "Moderate",
+    "groupSize": "1–4 guests per 4×4",
+    "cardImage": "/assets/images/tour-7-day.webp",
+    "coverImage": "/assets/images/landmark-karynzharyk.webp",
+    "about": "Seven days of adventures and discoveries: unique landscapes, ancient petroglyphs, and the spirit of nomads. Explore underground caves, desert oases, and ancient legends. An unforgettable journey through Mangistau!",
+    "highlights": [
+      "Ayrakty Valley of Castles",
+      "Sherkala Mountain of Legends",
+      "Torysh Valley of Stone Balls",
+      "Saura Turtle Lake",
+      "Bolyoyik Underground Cave with Lake",
+      "Bozzhyra Valley panoramas",
+      "Kyzylkup 'Tiramisu' Canyon",
+      "Tuzbair Salt Marsh"
+    ],
+    "pricing": {
+      "basic": {
+        "1": 1830,
+        "2": 1091,
+        "3": 792,
+        "4": 705
+      },
+      "plus": {
+        "1": 2631,
+        "2": 1538,
+        "3": 1098,
+        "4": 900
+      },
+      "group": 1150
+    },
+    "inclusions": {
+      "basic": [],
+      "plus": [],
+      "group": []
+    },
+    "itineraries": [
+      {
+        "label": "Day-by-Day Itinerary",
+        "days": [
+          {
+            "title": "Day 1",
+            "locations": [
+              "Bolyoyik – Underground Cave with a Lake at its Heart",
+              "Karynjaryk – The Majestic Ustyurt Plateau"
+            ],
+            "description": "Start your journey by exploring Bolyoyik, an extraordinary underground cave featuring a mysterious lake at its heart — a hidden gem beneath the surface. Then, ascend to the vast Ustyurt Plateau at Karynjaryk, where sweeping views of salt flats and towering cliffs reveal the majestic beauty of this unique desert landscape."
+          },
+          {
+            "title": "Day 2",
+            "locations": [
+              "Onere – An Oasis in the Heart of the Desert",
+              "Bozzhyra – Ridge Panorama, a Stunning View",
+              "Bozzhyra – Mars Panorama, an Otherworldly Landscape",
+              "Bozzhyra – Upper Plateau of the Fangs, a View from the Heights"
+            ],
+            "description": "Discover the lush oasis of Onere, a surprising burst of life amid the arid desert. Then, venture to the Bozzhyra area, where panoramic views unfold over ridges and cliffs resembling an alien world, crowned by the dramatic Upper Plateau of the Fangs."
+          },
+          {
+            "title": "Day 3",
+            "locations": [
+              "Bozzhyra – Beneath the Fangs, a Hidden World",
+              "Baysary – The Majestic Mountain",
+              "Bokty – The Towering Mountain",
+              "Kyzylkup – Tiramisu, a Sweet Desert Landmark"
+            ],
+            "description": "Delve deeper into Bozzhyra’s mysterious landscapes, exploring hidden valleys and towering mountains like Baysary and Bokty. End your day with a visit to Kyzylkup, known locally as “Tiramisu” for its layered red-hued rock formations."
+          },
+          {
+            "title": "Day 4",
+            "locations": [
+              "Shopan Ata – Underground Mosque, a Place of Peace",
+              "Tuzbair – Salt Marsh, a Bleak Beauty"
+            ],
+            "description": "Find tranquility in Shopan Ata’s underground mosque, a unique spiritual retreat, before heading to Tuzbair, where the vast salt marsh offers a stark yet hauntingly beautiful landscape."
+          },
+          {
+            "title": "Day 5",
+            "locations": [
+              "Tuzbair – Upper Viewpoint, a Sky-High Panorama",
+              "Ayrakty – Valley of Castles, Nature’s Fortress"
+            ],
+            "description": "Climb to Tuzbair’s upper viewpoint for breathtaking vistas, then explore the Ayrakty valley, a natural fortress of rock formations that resemble ancient castles."
+          },
+          {
+            "title": "Day 6",
+            "locations": [
+              "Sherkala – The Mountain of Legends",
+              "Kok Kala – Jurassic Clays, Ancient Time Preserved",
+              "Torysh – Valley of Balls, Nature’s Oddities",
+              "Shakpak Ata – Underground Mosque, a Sacred Retreat",
+              "Kapamsay – Canyon, Nature's Masterpiece"
+            ],
+            "description": "Traverse Sherkala, a mountain steeped in legend, then marvel at the Jurassic clays of Kok Kala. Visit Torysh’s bizarre valley of stone spheres, experience spiritual calm at Shakpak Ata’s mosque, and end the day at the breathtaking Kapamsay canyon."
+          },
+          {
+            "title": "Day 7",
+            "locations": [
+              "Kenty-Baba – Ancient Necropolis, Echoes of the Past",
+              "Sultan Epe – Underground Mosque, a Sacred Haven",
+              "Saura – Turtle Lake and Wild Beach, a Hidden Paradise",
+              "Aktau – The Gateway to the Ustyurt Plateau"
+            ],
+            "description": "Conclude your expedition with visits to ancient sacred sites — Kenty-Baba necropolis and Sultan Epe mosque. Relax by the serene Turtle Lake and its wild beach in Saura before returning to Aktau, the vibrant gateway to the Ustyurt Plateau."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the duration of the tour?",
+        "a": "The tour lasts 7 days and 6 nights"
+      },
+      {
+        "q": "Where is the meeting point?",
+        "a": "The meeting point is Aktau city"
+      },
+      {
+        "q": "What should I bring for a comfortable journey?",
+        "a": "Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"
+      },
+      {
+        "q": "Are there any restrictions for participants?",
+        "a": "Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"
+      },
+      {
+        "q": "What is included in the tour price?",
+        "a": "Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"
+      },
+      {
+        "q": "What is not included in the tour price?",
+        "a": "Flights and accommodation in Aktau Tips for the guide and drivers"
+      }
+    ]
+  },
+  {
+    "days": 6,
+    "slug": "6-day",
+    "url": "/tours/6-day",
+    "title": "6-Day Adventure Tour",
+    "subtitle": "Legendary routes, rituals, and ancient tribal secrets",
+    "duration": "6 Days / 5 Nights",
+    "season": "March – November",
+    "difficulty": "Moderate",
+    "groupSize": "1–4 guests per 4×4",
+    "cardImage": "/assets/images/tour-6-day.webp",
+    "coverImage": "/assets/images/landmark-airakty.webp",
+    "about": "Six days that will take you back in time: legendary routes, rituals, and ancient tribal secrets. A complete immersion into history and the natural wonders of Mangistau!",
+    "highlights": [
+      "Valley of Castles",
+      "Sherkala Mountain",
+      "Torysh Valley of Balls",
+      "Bozzhyra Valley exploration",
+      "Underground mosques",
+      "Tuzbair Salt Marsh"
+    ],
+    "pricing": {
+      "basic": {
+        "1": 1565,
+        "2": 934,
+        "3": 676,
+        "4": 604
+      },
+      "plus": {
+        "1": 2263,
+        "2": 1322,
+        "3": 950,
+        "4": 800
+      },
+      "group": 980
+    },
+    "inclusions": {
+      "basic": [],
+      "plus": [],
+      "group": []
+    },
+    "itineraries": [
+      {
+        "label": "Day-by-Day Itinerary",
+        "days": [
+          {
+            "title": "Day 1",
+            "locations": [
+              "Zhigylgan – The Fallen Land, a Mysterious Phenomenon",
+              "Kenty-Baba – Ancient Necropolis, Echoes of the Past",
+              "Sultan Epe – Underground Mosque, a Sacred Refuge",
+              "Kapamsay – Canyon, a Natural Masterpiece"
+            ],
+            "description": "Begin your journey exploring Zhigylgan — The Fallen Land, a mysterious natural phenomenon that tells tales of the earth’s ancient forces. Visit Kenty-Baba, an ancient necropolis echoing the whispers of the past. Seek refuge in Sultan Epe’s underground mosque, a sacred sanctuary hidden beneath the surface. End the day in Kapamsay Canyon, a breathtaking natural masterpiece carved by time."
+          },
+          {
+            "title": "Day 2",
+            "locations": [
+              "Shakpak Ata – Underground Mosque, a Hidden Sanctuary",
+              "Torysh – Valley of Balls, Nature's Curious Creation",
+              "Kok Kala – Jurassic Clays, a Walk Through Time",
+              "Sherkala – The Mountain of Legends",
+              "Ayrakty – Valley of Castles, Nature’s Fortress"
+            ],
+            "description": "Explore Shakpak Ata, an underground mosque offering a quiet sanctuary. Wander through Torysh, the Valley of Balls, where nature’s curious stone spheres spark wonder. Walk across Jurassic clays at Kok Kala, where ancient times are preserved in every step. Marvel at Sherkala, the mountain wrapped in legends, and finish the day at Ayrakty — the Valley of Castles, a natural fortress of stone."
+          },
+          {
+            "title": "Day 3",
+            "locations": [
+              "Tuzbair – Upper Viewpoint, a Sky-High Panorama",
+              "Tuzbair – Salt Marsh, a Bleak Beauty"
+            ],
+            "description": "Climb to Tuzbair’s Upper Viewpoint for sky-high panoramas over the vast desert. Then descend to Tuzbair Salt Marsh — a stark, hauntingly beautiful landscape that reveals nature’s raw power and fragility."
+          },
+          {
+            "title": "Day 4",
+            "locations": [
+              "Shopan Ata – Underground Mosque, a Place of Peace",
+              "Kyzylkup – Tiramisu, a Sweet Desert Landmark",
+              "Bokty – The Towering Mountain, a Majestic Peak"
+            ],
+            "description": "Find peace at Shopan Ata’s underground mosque, a serene place of spirituality. Visit Kyzylkup, known as the “Tiramisu” of the desert for its layered red rock formations. Conclude the day with Bokty, a towering mountain that stands as a majestic peak against the endless desert sky."
+          },
+          {
+            "title": "Day 5",
+            "locations": [
+              "Bozzhyra – Mars Panorama, a Surreal Landscape",
+              "Bozzhyra – Ridge Panorama, a Stunning View",
+              "Bozzhyra – Upper Plateau of the Fangs, a View from the Heights",
+              "Bozzhyra – Beneath the Fangs, a Hidden World"
+            ],
+            "description": "Discover the surreal Mars Panorama of Bozzhyra — landscapes that feel from another planet. Take in the stunning Ridge Panorama, then ascend the Upper Plateau of the Fangs for spectacular views from the heights. Explore the hidden world beneath the fangs, revealing Bozzhyra’s mysterious underbelly."
+          },
+          {
+            "title": "Day 6",
+            "locations": [
+              "Senek – Sand Dunes, a Sea of Golden Waves",
+              "Karagiye – Depression, the Deepest Point in Kazakhstan",
+              "Aktau – The Gateway to the Ustyurt Plateau"
+            ],
+            "description": "Feel the endless waves of golden sand at Senek’s dunes. Venture into Karagiye Depression — the deepest point in Kazakhstan, a natural wonder carved by millennia. (End the tour in Aktau, the vibrant gateway to the Ustyurt Plateau.)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the duration of the tour?",
+        "a": "The tour lasts 6 days and 5 nights"
+      },
+      {
+        "q": "Where is the meeting point?",
+        "a": "The meeting point is Aktau city"
+      },
+      {
+        "q": "What should I bring for a comfortable journey?",
+        "a": "Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"
+      },
+      {
+        "q": "Are there any restrictions for participants?",
+        "a": "Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"
+      },
+      {
+        "q": "What is included in the tour price?",
+        "a": "Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"
+      },
+      {
+        "q": "What is not included in the tour price?",
+        "a": "Flights and accommodation in Aktau Tips for the guide and drivers"
+      }
+    ]
+  },
+  {
+    "days": 5,
+    "slug": "5-day",
+    "url": "/tours/5-day",
+    "title": "5-Day Wild Side Tour",
+    "subtitle": "Discover Mangistau’s top attractions in 5 days.",
+    "duration": "5 Days / 4 Nights",
+    "season": "March – November",
+    "difficulty": "Easy to Moderate",
+    "groupSize": "1–4 guests per 4×4",
+    "cardImage": "/assets/images/tour-5-day.webp",
+    "coverImage": "/assets/images/landmark-tuzbair.webp",
+    "about": "A five-day adventure through canyons and sacred sites. Mangistau will reveal its secrets and impress with its rugged beauty. Discover Mangistau's top attractions: Bozzhyra, Beket-Ata Mosque, Tuzbair salt flats, Sherkala mountain, and sacred necropolises.",
+    "highlights": [
+      "Tuzbair Salt Marsh",
+      "Bozzhyra Valley",
+      "Underground mosques",
+      "Torysh Valley of Stone Balls",
+      "Sherkala Mountain of Legends",
+      "Ayrakty Valley of Castles"
+    ],
+    "pricing": {
+      "basic": {
+        "1": 1300,
+        "2": 774,
+        "3": 561,
+        "4": 501
+      },
+      "plus": {
+        "1": 1892,
+        "2": 1109,
+        "3": 777,
+        "4": 650
+      },
+      "group": 810
+    },
+    "inclusions": {
+      "basic": [],
+      "plus": [],
+      "group": []
+    },
+    "itineraries": [
+      {
+        "label": "Route 1",
+        "days": [
+          {
+            "title": "Day 1",
+            "locations": [
+              "Torysh",
+              "– Valley of Stone Balls, Nature’s Enigma",
+              "Kok-kala",
+              "– Limestone Tract, a White Labyrinth",
+              "Sherkala",
+              "– The Mountain of Legends, a Lone Guardian",
+              "Airakty",
+              "– Valley of Castles, Sandstone Citadels"
+            ],
+            "description": "Begin your adventure in the surreal Valley of Stone Balls , where mysterious spherical formations spark the imagination. Continue to Kok-kala , a bright maze of limestone shaped by water and wind. Stand before Sherkala , the solitary mountain steeped in legend. Conclude the day amid the towering walls of Airakty , a valley that resembles ancient castles turned to stone."
+          },
+          {
+            "title": "Day 2",
+            "locations": [
+              "Karaman-Ata",
+              "– Necropolis and Underground Mosque, A Sacred Resting Place",
+              "Ybykty",
+              "– Porous Gorge, Wind-Carved Wonder",
+              "Kogez Yurt Camp",
+              "– Steppe Serenity, Nomadic Comfort"
+            ],
+            "description": "Step into the sacred silence of Karaman-Ata , where tombs and an underground mosque speak of centuries past. Traverse the narrow paths of Ybykty Gorge , its porous rocks sculpted by wind and time. Spend the evening in Kogez Yurt Camp , embraced by the peaceful steppe and a sky full of stars."
+          },
+          {
+            "title": "Day 3",
+            "locations": [
+              "Tuzbair",
+              "– Salt Marsh and Limestone Cliffs, Nature’s Duality",
+              "Arka",
+              "– Rock Formation, Earth’s Sculpture",
+              "Kyzylkup",
+              "– Tiramisu Desert, Layers of Time"
+            ],
+            "description": "Discover the blinding white beauty of Tuzbair , where salt meets towering limestone. Admire Arka , a sculpted rock formation rising like a monument from the desert. Then marvel at the layered landscapes of Kyzylkup , known as the Tiramisu Desert for its surreal, colorful strata."
+          },
+          {
+            "title": "Day 4",
+            "locations": [
+              "Beket-Ata",
+              "– Underground Mosque, Spiritual Journey",
+              "Bozzhyra",
+              "– Martian Panorama, Land of Fangs"
+            ],
+            "description": "Enter the sacred realm of Beket-Ata , one of the most revered sites in Mangystau. Then venture deep into the otherworldly region of Bozzhyra , where alien-like cliffs and jagged peaks form one of the most dramatic landscapes on Earth."
+          },
+          {
+            "title": "Day 5",
+            "locations": [
+              "Bozzhyra",
+              "– Fangs Viewpoint, Final Gaze into the Abyss",
+              "Zhanaozen",
+              "– Lunch Stop, Local Flavors"
+            ],
+            "description": "Take in a final awe-inspiring view at Bozzhyra’s Fangs , where wind and stone clash in silence. On the return journey, enjoy a hearty lunch in Zhanaozen , before heading back to the Caspian coast."
+          }
+        ]
+      },
+      {
+        "label": "Route 2",
+        "days": [
+          {
+            "title": "DAY 1",
+            "locations": [
+              "Zhigylgan",
+              "– The Fallen Land, a Mysterious Phenomenon",
+              "Kenty-Baba",
+              "– Ancient Necropolis, Echoes of the Past",
+              "Sultan Epe",
+              "– Underground Mosque, a Sacred Refuge",
+              "Kapamsay",
+              "– Canyon, a Natural Masterpiece"
+            ],
+            "description": "Begin your journey exploring Zhigylgan — The Fallen Land , a mysterious natural phenomenon that tells tales of the earth’s ancient forces. Visit Kenty-Baba , an ancient necropolis echoing the whispers of the past. Seek refuge in Sultan Epe’s underground mosque , a sacred sanctuary hidden beneath the surface. End the day in Kapamsay Canyon , a breathtaking natural masterpiece carved by time."
+          },
+          {
+            "title": "DAY 2",
+            "locations": [
+              "Shakpak Ata",
+              "– Underground Mosque, Timeless Spiritual Shelter",
+              "Torysh",
+              "– Valley of Balls, Earth’s Hidden Mystery",
+              "Kok Kala",
+              "– Jurassic Clays, Layers of Prehistoric Time",
+              "Sherkala",
+              "– The Mountain of Legends, Lone Witness of Centuries",
+              "Airakty",
+              "– Valley of Castles, A Stone Kingdom"
+            ],
+            "description": "Step into the depths of Shakpak Ata , a mystical mosque carved inside the rock. Marvel at the round stone formations of Torysh , standing like ancient sentinels. Walk upon Jurassic clay beds at Kok Kala , rich with geological history. Witness Sherkala’s proud silhouette , then end the day amidst the castle-like cliffs of Airakty ."
+          },
+          {
+            "title": "DAY 3",
+            "locations": [
+              "Tuzbair",
+              "– Upper Viewpoint and Salt Marsh, Infinity of White"
+            ],
+            "description": "Climb to the high Tuzbair Viewpoint and look out over endless white plains below. Descend to the salt marsh , where silence and reflection stretch to the horizon — a rare blend of salt, sky, and solitude."
+          },
+          {
+            "title": "DAY 4",
+            "locations": [
+              "Shopan Ata",
+              "– Underground Mosque, Sacred Stillness",
+              "Kyzylkup",
+              "– Tiramisu Desert, Painted by Nature",
+              "Bokty",
+              "– Towering Mountain, Monument of the Desert"
+            ],
+            "description": "Visit Shopan Ata , where spiritual silence seeps from ancient stone. Explore the colorful layers of Kyzylkup , then stand in awe before Bokty , a solitary pyramid-like mountain rising from the barren plain."
+          },
+          {
+            "title": "DAY 5",
+            "locations": [
+              "Bozzhyra",
+              "– Mars and Ridge Panoramas, Alien Beauty",
+              "Senek",
+              "– Sand Dunes, Desert Waves",
+              "Karagiye",
+              "– Depression, One of the Lowest Points on Earth"
+            ],
+            "description": "Witness the twin panoramas of Bozzhyra — views that echo Mars and the Moon. Walk the soft sands of Senek Dunes , then descend into Karagiye Depression , one of the lowest points in Central Asia, before returning to the coast."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the duration of the tour?",
+        "a": "The tour lasts 5 days and 4 nights"
+      },
+      {
+        "q": "Where is the meeting point?",
+        "a": "The meeting point is Aktau city"
+      },
+      {
+        "q": "What should I bring for a comfortable journey?",
+        "a": "Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"
+      },
+      {
+        "q": "Are there any restrictions for participants?",
+        "a": "Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"
+      },
+      {
+        "q": "What is included in the tour price?",
+        "a": "Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"
+      },
+      {
+        "q": "What is not included in the tour price?",
+        "a": "Flights and accommodation in Aktau Tips for the guide and drivers"
+      }
+    ]
+  },
+  {
+    "days": 4,
+    "slug": "4-day",
+    "url": "/tours/4-day",
+    "title": "4-Day Intensive Tour",
+    "subtitle": "Mountains, sand dunes, and sacred places",
+    "duration": "4 Days / 3 Nights",
+    "season": "March – November",
+    "difficulty": "Easy to Moderate",
+    "groupSize": "1–4 guests per 4×4",
+    "cardImage": "/assets/images/tour-4-day.webp",
+    "coverImage": "/assets/images/landmark-kyzylkup.webp",
+    "about": "Four intense days: mountains, sand dunes, and sacred places. Dive into the nature and culture of the nomads. Perfect for those who want to see the best of Mangystau in a shorter timeframe.",
+    "highlights": [
+      "Underground mosques",
+      "Stunning viewpoints",
+      "Bozzhyra Valley",
+      "Sherkala Mountain",
+      "Valley of Castles"
+    ],
+    "pricing": {
+      "basic": {
+        "1": 1037,
+        "2": 617,
+        "3": 447,
+        "4": 397
+      },
+      "plus": {
+        "1": 1524,
+        "2": 893,
+        "3": 640,
+        "4": 500
+      },
+      "group": 645
+    },
+    "inclusions": {
+      "basic": [],
+      "plus": [],
+      "group": []
+    },
+    "itineraries": [
+      {
+        "label": "Day-by-Day Itinerary",
+        "days": [
+          {
+            "title": "Day 1: Geological Marvels and Timeless Landscapes",
+            "locations": [
+              "Torysh",
+              "– Valley of Balls, Nature’s Oddities",
+              "Kok Kala",
+              "– Jurassic Clays, a Journey Through Time",
+              "Sherkala",
+              "– The Mountain of Legends",
+              "Ayrakty",
+              "– Valley of Castles, Nature’s Fortress"
+            ],
+            "description": "Begin your journey in the Valley of Balls (Torysh) , where thousands of stone spheres lie scattered across the steppe like ancient marbles from a forgotten giant's game. These mysterious formations ignite curiosity and set the tone for the surreal world ahead. Next, step into the Jurassic-era clays of Kok-kala , a layered canyon painted in rich reds and ochres — a living textbook of Earth's ancient past. The trail leads you to Sherkala , the majestic lone mountain rising like a fortress out of the flatlands. Legends whisper that it once hid an entire city within its walls. End the day in the Valley of Castles (Ayrakty) , where natural stone spires mimic ancient citadels — nature’s own fortresses shaped by wind and eternity."
+          },
+          {
+            "title": "Day 2: Panoramic Views and Salt Flats",
+            "locations": [
+              "Tuzbair (Upper Viewpoint) – a Sky-High Panorama",
+              "Tuzbair (Salt Marsh) – Bleak and Beautiful"
+            ],
+            "description": "Wake up to the endless horizons of Tuzbair , where the upper viewpoint offers a dramatic, vertigo-inducing panorama over a white abyss. The play of shadow and sunlight across the salt flats makes the landscape feel almost lunar. Descend into the Tuzbair Salt Marsh , a quiet, mirror-like expanse where the sky reflects in the shallow pools, blurring the line between heaven and earth. The stark beauty and silence leave an unforgettable imprint on the soul."
+          },
+          {
+            "title": "Day 3: Mystical Landscapes of Bozzhyra",
+            "locations": [
+              "Bozzhyra (Mars Panorama) – a Surreal Landscape",
+              "Bozzhyra (Ridge Panorama) – a Stunning View",
+              "Bozzhyra (Upper Plateau of the Fangs) – Towering Heights",
+              "Bozzhyra (Under the Ridge) – Hidden Mysteries"
+            ],
+            "description": "Enter the legendary Bozzhyra , where the Earth itself seems to dream. Start with the Mars Panorama , an unworldly viewpoint that looks like a Martian postcard — red rocks, endless ridges, and unearthly silence. Then move to the Ridge Panorama , where the land falls away dramatically beneath your feet, revealing the raw, sculpted bones of the desert. Climb to the Upper Plateau of the Fangs , where two iconic limestone towers pierce the sky like the fossilized teeth of some ancient beast. Finally, explore the shadows beneath the ridge , discovering secret paths and wind-carved alcoves that feel hidden from time itself."
+          },
+          {
+            "title": "Day 4: Mountains and Desert Charms",
+            "locations": [
+              "Baysary Mountain",
+              "Bokty Mountain",
+              "Kyzylkup (“Tiramisu”)",
+              "Aktau"
+            ],
+            "description": "Begin the final day at Baysary Mountain , a quiet and contemplative peak rising above the vast steppe. Its soft contours and open horizons set a reflective tone for the journey’s finale. Continue to Bokty Mountain , a striking flat-topped massif with steep slopes and bold natural stripes. One of Mangystau’s most photogenic landmarks, it feels almost sculpted by design rather than time. Next comes Kyzylkup , affectionately known as “Tiramisu” . Its layered hills in shades of cream, ochre, and brown resemble a perfectly sliced dessert — a surreal and playful contrast to the surrounding desert. Conclude the adventure in Aktau , the Caspian Sea city where the desert meets the coast and the journey gently returns to everyday life — enriched with landscapes that linger long after the road ends."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the duration of the tour?",
+        "a": "The tour lasts 4 days and 3 nights"
+      },
+      {
+        "q": "Where is the meeting point?",
+        "a": "The meeting point is Aktau city"
+      },
+      {
+        "q": "What should I bring for a comfortable journey?",
+        "a": "Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"
+      },
+      {
+        "q": "Are there any restrictions for participants?",
+        "a": "Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"
+      },
+      {
+        "q": "What is included in the tour price?",
+        "a": "Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"
+      },
+      {
+        "q": "What is not included in the tour price?",
+        "a": "Flights and accommodation in Aktau Tips for the guide and drivers"
+      }
+    ]
+  },
+  {
+    "days": 3,
+    "slug": "3-day",
+    "url": "/tours/3-day",
+    "title": "3-Day Desert Tour",
+    "subtitle": "Wonders of Ustyurt",
+    "duration": "3 Days / 2 Nights",
+    "season": "March – November",
+    "difficulty": "Easy",
+    "groupSize": "1–4 guests per 4×4",
+    "cardImage": "/assets/images/tour-3-day.webp",
+    "coverImage": "/assets/images/landmark-sherkala.webp",
+    "about": "From ancient underground mosques to cosmic canyons and iconic landscapes — this route offers the full Ustyurt experience, blending sacred history, geology, and desert grandeur. Three days to explore Mangistau's unique monuments!",
+    "highlights": [
+      "Bozzhyra Valley",
+      "Underground mosques",
+      "Torysh Valley of Balls",
+      "Sherkala Mountain",
+      "Ayrakty Valley of Castles"
+    ],
+    "pricing": {
+      "basic": {
+        "1": 772,
+        "2": 458,
+        "3": 332,
+        "4": 296
+      },
+      "plus": {
+        "1": 1096,
+        "2": 635,
+        "3": 436,
+        "4": 350
+      },
+      "group": 480
+    },
+    "inclusions": {
+      "basic": [],
+      "plus": [],
+      "group": []
+    },
+    "itineraries": [
+      {
+        "label": "Route 1",
+        "days": [
+          {
+            "title": "DAY 1: NATURE’S CURIOSITIES & MOUNTAINS OF LEGEND",
+            "locations": [
+              "• Torysh — Valley of Balls",
+              "• Kok Kala — Jurassic Clays",
+              "• Sherkala — The Mountain of Legends",
+              "• Ayrakty — Valley of Castles"
+            ],
+            "description": "Begin your adventure in Torysh , where countless stone spheres lie scattered like forgotten relics of a giant’s game. Move on to Kok Kala , a colorful canyon of Jurassic clay, where every curve tells a tale from millions of years ago. Marvel at Sherkala , the solitary fortress-like mountain cloaked in legend and mystery. End the day among the surreal towers of Ayrakty , where rock formations mimic castles lost in time."
+          },
+          {
+            "title": "DAY 2: SACRED SITES & SCENIC CANYONS",
+            "locations": [
+              "• Karaman Ata — Underground Mosque",
+              "• Ybyk Sai — Lace Canyon",
+              "• Kyzylkup — Tiramisu Hills",
+              "• Bokty — Towering Mountain"
+            ],
+            "description": "Step into spiritual silence at Karaman Ata , a sacred underground mosque carved into rock, echoing with centuries of prayer. Then descend into Ybyk Sai , a canyon so delicately shaped it looks woven from lace. Climb the photogenic slopes of Kyzylkup , affectionately called “Tiramisu” for its sweet, layered texture. Finally, gaze up at Bokty , a giant rising from the steppe like a desert monument to time."
+          },
+          {
+            "title": "DAY 3: THE MYSTICAL BOZZHYRA & COASTAL RETURN",
+            "locations": [
+              "• Bozzhyra — Mars Panorama",
+              "• Bozzhyra — Ridge Panorama",
+              "• Bozzhyra — Upper Fangs Plateau",
+              "• Aktau — Coastal City"
+            ],
+            "description": "Enter Bozzhyra , the heart of the Ustyurt Plateau, where the surreal landscapes will make you question Earth’s reality. Admire the glowing reds of the Mars Panorama , the vast views from the Ridge , and the wind-sculpted majesty of the Fangs Plateau . After absorbing the quiet power of this otherworldly land, return to Aktau , where the sea meets the steppe — and your journey ends."
+          }
+        ]
+      },
+      {
+        "label": "Route 2",
+        "days": [
+          {
+            "title": "DAY 1: GEOLOGICAL LEGENDS OF THE STEPPE",
+            "locations": [
+              "• Torysh — Valley of Balls",
+              "• Kok Kala — Jurassic Clays",
+              "• Sherkala — The Mountain of Legends",
+              "• Ayrakty — Valley of Castles"
+            ],
+            "description": "Start in the mysterious Valley of Balls , where thousands of stone orbs lie like scattered pearls. Trek through the vividly layered canyons of Kok Kala , a journey into Earth's geological memory. Gaze upon the proud silhouette of Sherkala , rising like a watchtower of ancient myths. Finish the day in Ayrakty , where wind-carved cliffs resemble medieval castles suspended in time."
+          },
+          {
+            "title": "DAY 2: PANORAMAS FROM ANOTHER PLANET",
+            "locations": [
+              "• Tuzbair — Upper Viewpoint",
+              "• Tuzbair — Salt Marsh"
+            ],
+            "description": "Begin high above the white vastness of Tuzbair , where the viewpoint delivers a sweeping panorama across a chalky abyss. Then descend to the salt marsh itself — a glistening white wasteland of cracked earth and reflected skies, where time feels frozen and footsteps echo through silence."
+          },
+          {
+            "title": "DAY 3: DESERT MONUMENTS & STONE FANGS",
+            "locations": [
+              "• Kyzylkup — Tiramisu Hills",
+              "• Bokty — Towering Mountain",
+              "• Bozzhyra — Mars Panorama",
+              "• Bozzhyra — Ridge Panorama",
+              "• Aktau — Coastal City"
+            ],
+            "description": "Climb the rich, layered Tiramisu Hills of Kyzylkup , where the desert turns into dessert. Admire the bold, sculptural form of Bokty , standing proud like a stone guardian. Then enter the breathtaking realm of Bozzhyra , starting with the glowing Mars Panorama and ending at the Ridge , where the desert stretches beyond sight. Return to Aktau , where the steppe meets the sea, bringing your desert tale to a close."
+          }
+        ]
+      },
+      {
+        "label": "Route 3",
+        "days": [
+          {
+            "title": "DAY 1: CASTLES IN THE DUST",
+            "locations": [
+              "• Torysh — Valley of Stone Balls",
+              "• Kok-kala — Limestone Tract",
+              "• Sherkala — The Mountain of Legends",
+              "• Airakty — Valley of Castles"
+            ],
+            "description": "Kick off in Torysh , where thousands of near-perfect stone spheres rest mysteriously on the steppe. Move on to Kok-kala , a rugged limestone tract where colors and contours shift with every step. The powerful Sherkala rises like a myth wrapped in rock — its walls echoing ancient tales. Wrap up in Airakty , a valley sculpted by the wind into towers, spires, and battlements that belong in a dream."
+          },
+          {
+            "title": "DAY 2: WIND, HEIGHTS & SILENCE",
+            "locations": [
+              "• Airakty — Second Visit",
+              "• Bozzhyra — Martian Panorama",
+              "• Bozzhyra — Dragon's Crest"
+            ],
+            "description": "Revisit Airakty at dawn, watching golden light pour over its walls like molten metal. Then, shift gears as you enter Bozzhyra , where the Martian Panorama reveals a rust-colored abyss. Hike up to the mythical Dragon’s Crest , where wind-carved ridges resemble the spines of a sleeping beast — a perfect place to sit, breathe, and feel small under the vast sky."
+          },
+          {
+            "title": "DAY 3: FANGS, PEAKS & THE DESERT’S END",
+            "locations": [
+              "• Bozzhyra — Fangs Formation",
+              "• Bokty — Towering Mountain",
+              "• Kyzylkup — Gorge or Hilltop Views",
+              "• Zhanaozen — Lunch Stop",
+              "• Aktau — Coastal City"
+            ],
+            "description": "Stand beneath the iconic Bozzhyra Fangs , two limestone spires that claw at the sky like prehistoric teeth. Journey on to Bokty , whose layered profile shifts colors with the light. Then explore Kyzylkup , whether from its dramatic gorge or the top of its sweetly layered hills. Pause for a meal in Zhanaozen , then return to Aktau , leaving the stone steppe behind — but not forgotten."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the duration of the tour?",
+        "a": "The tour lasts 3 days and 2 nights"
+      },
+      {
+        "q": "Where is the meeting point?",
+        "a": "The meeting point is Aktau city"
+      },
+      {
+        "q": "What should I bring for a comfortable journey?",
+        "a": "Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"
+      },
+      {
+        "q": "Are there any restrictions for participants?",
+        "a": "Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"
+      },
+      {
+        "q": "What is included in the tour price?",
+        "a": "Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"
+      },
+      {
+        "q": "What is not included in the tour price?",
+        "a": "Flights and accommodation in Aktau Tips for the guide and drivers"
+      }
+    ]
+  },
+  {
+    "days": 2,
+    "slug": "2-day",
+    "url": "/tours/2-day",
+    "title": "2-Day Weekend Tour",
+    "subtitle": "Untamed Beauty of Mangystau",
+    "duration": "2 Days / 1 Night",
+    "season": "March – November",
+    "difficulty": "Easy",
+    "groupSize": "1–4 guests per 4×4",
+    "cardImage": "/assets/images/tour-2-day.webp",
+    "coverImage": "/assets/images/landmark-torysh.webp",
+    "about": "Ready to explore the untamed beauty of Mangistau? Book your adventure now and create memories that last a lifetime! Perfect for a weekend escape into the desert.",
+    "highlights": [
+      "Kyzylkup Tiramisu Canyon",
+      "Overnight under stars",
+      "Bozzhyra Valley",
+      "Stunning viewpoints"
+    ],
+    "pricing": {
+      "basic": {
+        "1": 507,
+        "2": 301,
+        "3": 218,
+        "4": 193
+      },
+      "plus": {
+        "1": 727,
+        "2": 420,
+        "3": 296,
+        "4": 230
+      },
+      "group": 320
+    },
+    "inclusions": {
+      "basic": [],
+      "plus": [],
+      "group": []
+    },
+    "itineraries": [
+      {
+        "label": "Route 1",
+        "days": [
+          {
+            "title": "DAY 1: GEOLOGICAL MARVELS AND MAJESTIC LANDSCAPES",
+            "locations": [
+              "• Torysh – Valley of Balls",
+              "• Kok Kala – Jurassic Clays",
+              "• Sherkala – Mountain of Legends",
+              "• Ayrakty – Valley of Castles"
+            ],
+            "description": "Begin your journey in the mystical Torysh , where stone spheres litter the land like forgotten game pieces of giants. Traverse the colorful ridges of Kok Kala , walking through millions of years of geological history. Next stands Sherkala , solitary and powerful, whispering ancient tales in the wind. End the day in Ayrakty , where sandstone towers rise like a city of natural fortresses."
+          },
+          {
+            "title": "DAY 2: SACRED SITES AND SCENIC CANYONS",
+            "locations": [
+              "• Karaman Ata – Underground Mosque",
+              "• Ybyk Sai – Lace Canyon",
+              "• Aktau – Coastal City"
+            ],
+            "description": "Descend into the tranquility of Karaman Ata , a sacred underground mosque carved into the rock. Walk the delicate edges of Ybyk Sai , where erosion has sculpted stone into lace. Return to Aktau , where the desert meets the sea, and reflect on the ancient silence you’ve witnessed."
+          }
+        ]
+      },
+      {
+        "label": "Route 2",
+        "days": [
+          {
+            "title": "DAY 1: GEOLOGICAL WONDERS AND SCENIC VIEWS",
+            "locations": [
+              "• Karagiye – Depression",
+              "• Tuzbair (Upper Viewpoint)",
+              "• Tuzbair (Salt Marsh)"
+            ],
+            "description": "Descend into Karagiye , one of the lowest points in Central Asia, a massive sunken basin of geological intrigue. From there, soar visually with the panoramic views at Tuzbair , where salt flats stretch endlessly below your feet. Stand on the shimmering, cracked crust of the Tuzbair Salt Marsh , where silence is the loudest sound."
+          },
+          {
+            "title": "DAY 2: VALLEYS, MOUNTAINS AND ANCIENT CLAYS",
+            "locations": [
+              "• Ayrakty – Valley of Castles",
+              "• Sherkala – Mountain of Legends",
+              "• Kok Kala – Jurassic Clays",
+              "• Torysh – Valley of Balls",
+              "• Aktau – Coastal City"
+            ],
+            "description": "A day of geological icons: Ayrakty ’s stone castles, Sherkala’s commanding solitude, Kok Kala’s Jurassic textures, and Torysh’s surreal spheres. With each site, time unravels and the land reveals another layer. The tour wraps up in Aktau , the modern edge of ancient terrain."
+          }
+        ]
+      },
+      {
+        "label": "Route 3",
+        "days": [
+          {
+            "title": "DAY 1: EXPLORING THE MARTIAN PANORAMAS OF BOZZHYRA",
+            "locations": [
+              "• Bozzhyra (Mars Panorama)",
+              "• Bozzhyra (Ridge Panorama)",
+              "• Bozzhyra (Upper Plateau of the Fangs)",
+              "• Bozzhyra (Under the Ridge)"
+            ],
+            "description": "Step into another planet — Bozzhyra is Mangystau’s answer to Mars. From the sweeping Mars Panorama to the wind-beaten Ridge , every stop stuns. Climb to the Upper Plateau of the Fangs for vertigo-inducing views, and descend beneath the ridge to explore the hidden silence below."
+          },
+          {
+            "title": "DAY 2: MAJESTIC MOUNTAINS AND UNIQUE LANDSCAPES",
+            "locations": [
+              "• Baysary – Mountain of Serenity",
+              "• Bokty – Towering Majesty",
+              "• Kyzylkup (Tiramisu Hills)",
+              "• Aktau – Coastal City"
+            ],
+            "description": "Continue your expedition through contrast: the calm strength of Baysary , the iconic outline of Bokty , and the layered delight of Kyzylkup , often dubbed the “Tiramisu Hills.” Return to Aktau — one foot in the city, one still dreaming of the desert."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the duration of the tour?",
+        "a": "The tour lasts 2 days and 1 night"
+      },
+      {
+        "q": "Where is the meeting point?",
+        "a": "The meeting point is Aktau city"
+      },
+      {
+        "q": "What should I bring for a comfortable journey?",
+        "a": "Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"
+      },
+      {
+        "q": "Are there any restrictions for participants?",
+        "a": "Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"
+      },
+      {
+        "q": "What is included in the tour price?",
+        "a": "Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"
+      },
+      {
+        "q": "What is not included in the tour price?",
+        "a": "Flights and accommodation in Aktau Tips for the guide and drivers"
+      }
+    ]
+  },
+  {
+    "days": 1,
+    "slug": "1-day",
+    "url": "/tours/1-day",
+    "title": "1-Day Express Tour",
+    "subtitle": "Quick Desert Escape",
+    "duration": "1 Day",
+    "season": "March – November",
+    "difficulty": "Easy",
+    "groupSize": "1–4 guests per 4×4",
+    "cardImage": "/assets/images/tour-1-day.webp",
+    "coverImage": "/assets/images/landmark-ybykty.webp",
+    "about": "Choose from a variety of routes to explore Mangistau's breathtaking landscapes and cultural treasures in just one day. Perfect for those with limited time.",
+    "highlights": [
+      "Professional guide",
+      "Comfortable transport",
+      "Key attractions in one day",
+      "Flexible route options"
+    ],
+    "pricing": {
+      "basic": {
+        "1": 242,
+        "2": 141,
+        "3": 101,
+        "4": 90
+      },
+      "plus": {
+        "1": 343,
+        "2": 193,
+        "3": 132,
+        "4": 110
+      },
+      "group": 160
+    },
+    "inclusions": {
+      "basic": [],
+      "plus": [],
+      "group": []
+    },
+    "itineraries": [
+      {
+        "label": "9 Route Options",
+        "days": [
+          {
+            "title": "Route 1: Canyons, Sacred Sites, and Mystical Landmarks",
+            "locations": [
+              "Tamshaly – Canyon, Nature’s Sculpted Wonder",
+              "Zhigylgan – The Fallen Land, a Mysterious Phenomenon",
+              "Kenty-Baba – Ancient Necropolis, Echoes of the Past",
+              "Sultan Epe – Underground Mosque, a Sacred Refuge",
+              "Kapamsay – Canyon, Nature's Masterpiece",
+              "Shakpak Ata – Underground Mosque, a Hidden Sanctuary"
+            ],
+            "description": "Embark on a day of spiritual depth and natural beauty. Start in Tamshaly Canyon , carved by wind and time into a sculpted oasis. Visit Zhigylgan , where the land itself seems to have collapsed under ancient secrets. Pay respects at Kenty-Baba and Sultan Epe , where history and faith intertwine. Marvel at Kapamsay Canyon , a hidden gem of natural architecture, and descend into the mystical silence of Shakpak Ata , an underground mosque nestled in stone."
+          },
+          {
+            "title": "Route 2: Geological Marvels and Majestic Peaks",
+            "locations": [
+              "Torysh – Valley of Balls, Nature’s Oddities",
+              "Kok Kala – Jurassic Clays, Walk Through Time",
+              "Sherkala – The Mountain of Legends",
+              "Ayrakty – Valley of Castles, Nature’s Fortress",
+              "Karagiye – Depression, the Deepest Point in Kazakhstan"
+            ],
+            "description": "Travel through time and terrain. Start in Torysh , where giant stone spheres scatter across the steppe. Continue to the layered landscapes of Kok Kala , a colorful geologic canvas. Stand beneath Sherkala , a lonely mountain steeped in folklore, and explore the castle-like formations of Ayrakty . Cap your journey with a descent into Karagiye , one of Earth’s lowest continental depressions."
+          },
+          {
+            "title": "Route 3: Panoramas and Salt Flats",
+            "locations": [
+              "Karagiye – Depression, the Deepest Point in Kazakhstan",
+              "Tuzbair – Upper Viewpoint, a Sky-High Panorama",
+              "Tuzbair – Salt Marsh, a Bleak Beauty"
+            ],
+            "description": "Experience Kazakhstan’s dramatic contrasts. Begin at Karagiye , plunging deep below sea level. Then rise to the sweeping heights of the Tuzbair Viewpoint for surreal vistas of shimmering salt plains. Descend to the Tuzbair Salt Marsh , where white crusted earth stretches to the horizon in an alien expanse of silence and light."
+          },
+          {
+            "title": "Route 4: Spiritual Retreats and Desert Wonders",
+            "locations": [
+              "Shopan Ata – Underground Mosque, a Place of Peace",
+              "Beket Ata – Underground Mosque, a Sacred Haven",
+              "Bozzhyra – Ridge Panorama, a Stunning View",
+              "Bozzhyra – Mars Panorama, a Surreal Landscape",
+              "Kyzylkup – Tiramisu, a Sweet Desert Landmark"
+            ],
+            "description": "Start your day in spiritual reverence at Shopan Ata and Beket Ata , sacred underground mosques carved from stone and silence. Then travel into the ethereal world of Bozzhyra , with its dizzying ridges and Martian landscape. Finish with a stop at Kyzylkup , where striped desert hills rise like layers of sweet tiramisu."
+          },
+          {
+            "title": "Route 5: Desert Landscapes and Surreal Views",
+            "locations": [
+              "Karagiye – Depression, the Deepest Point in Kazakhstan",
+              "Kyzylkup – Tiramisu, a Sweet Desert Landmark",
+              "Bozzhyra – Mars Panorama, a Surreal Landscape",
+              "Bozzhyra – Ridge Panorama, a Stunning View",
+              "Senek – Sand Dunes, a Sea of Golden Waves"
+            ],
+            "description": "Venture into Kazakhstan’s vast desert beauty. Gaze into the depths of Karagiye , then explore the softly striped hills of Kyzylkup . Lose yourself in the Mars-like panoramas of Bozzhyra before strolling the wind-sculpted dunes of Senek , a golden sea under open skies."
+          },
+          {
+            "title": "Route 6: Exploring Bozzhyra’s Mystical Beauty",
+            "locations": [
+              "Kyzylkup – Tiramisu, a Sweet Desert Landmark",
+              "Bozzhyra – Mars Panorama, a Surreal Landscape",
+              "Bozzhyra – Ridge Panorama, a Stunning View",
+              "Bozzhyra – Upper Plateau of the Fangs, a View from the Heights"
+            ],
+            "description": "A tour dedicated to Bozzhyra’s raw magic. Begin with the soft, dessert-like hills of Kyzylkup , then dive into Bozzhyra’s alien beauty — from the surreal Mars Panorama to the razor-like ridges and dizzying height of the Fangs Plateau . A day of silence, vast skies, and unimaginable views."
+          },
+          {
+            "title": "Route 7: Jurassic Clays and Majestic Canyons",
+            "locations": [
+              "Torysh – Valley of Balls, Nature’s Oddities",
+              "Kok Kala – Jurassic Clays, Walk Through Time",
+              "Sherkala – The Mountain of Legends",
+              "Ybyk Sai – Lace Canyon, a Natural Marvel"
+            ],
+            "description": "Walk through Mangystau’s geologic history. Begin in Torysh , surrounded by enigmatic stone spheres. Continue to Kok Kala , a playground of prehistoric clays, then stand before mighty Sherkala , a solitary stone sentinel. Conclude in Ybyk Sai , where wind and water have woven rock into a canyon of delicate lace."
+          },
+          {
+            "title": "Route 8: Sacred Retreats and Canyon Adventures",
+            "locations": [
+              "Ybyk Sai – Lace Canyon, a Natural Marvel",
+              "Karaman Ata – Underground Mosque, a Sacred Retreat"
+            ],
+            "description": "A short yet powerful journey through mystery and reverence. Discover the graceful beauty of Ybyk Sai , a natural canyon of intricate stonework. Then descend into the peaceful depths of Karaman Ata , an underground mosque where time stands still and silence speaks."
+          },
+          {
+            "title": "Route 9: One-Day Bozzhyra Tour",
+            "locations": [
+              "Bozzhyra – Martian Panorama",
+              "Bozzhyra – Dragon's Crest",
+              "Bozzhyra – Fangs Formation"
+            ],
+            "description": "Journey into the heart of Mangystau’s alien terrain with a one-day adventure to Bozzhyra. Marvel at the Martian Panorama , hike along the spiny Dragon’s Crest , and stand in awe beneath the towering Fangs Formation ."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the duration of the tour?",
+        "a": "The tour lasts 1 day"
+      },
+      {
+        "q": "Where is the meeting point?",
+        "a": "The meeting point is Aktau city"
+      },
+      {
+        "q": "What should I bring for a comfortable journey?",
+        "a": "Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"
+      },
+      {
+        "q": "Are there any restrictions for participants?",
+        "a": "Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"
+      },
+      {
+        "q": "What is included in the tour price?",
+        "a": "Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"
+      },
+      {
+        "q": "What is not included in the tour price?",
+        "a": "Flights and accommodation in Aktau Tips for the guide and drivers"
+      }
+    ]
+  }
+]

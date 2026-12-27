@@ -10,7 +10,8 @@ import {
   TOUR_PRICING,
   LANDMARKS,
   STATIC_REVIEWS,
-} from './data.js?v=5';
+} from './data.js?v=10';
+import { initTripPlanner } from './planner.js?v=10';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -643,127 +644,7 @@ function initMobileNav() {
   });
 }
 
-/* 10. Trip Configurator Modal (Supports Both Ready Tours 1-8d AND Custom Tailor-Made Route) */
-function initTripPlanner() {
-  const dialog = document.getElementById('expedition-dialog');
-  const closeBtn = document.getElementById('close-planner-dialog');
-  const cancelBtn = document.getElementById('cancel-planner-dialog');
-  const form = document.getElementById('expedition-planner-form');
-  const daysSelect = document.getElementById('planner-days');
-  const customFieldWrap = document.getElementById('planner-custom-wrap');
-  const customNotesInput = document.getElementById('planner-custom-notes');
-  const dateInput = document.getElementById('planner-date');
-  const nameInput = document.getElementById('planner-name');
-  const estimateEl = document.getElementById('planner-estimate');
-  const emailBtn = document.getElementById('planner-email-btn');
-  const tierBtns = document.querySelectorAll('[data-tier-choice]');
-  const travelerBtns = document.querySelectorAll('[data-traveler-choice]');
-
-  if (!dialog || !form) return () => {};
-
-  let selectedTier = 'basic';
-  let selectedTravelers = 2;
-
-  const TIER_LABELS = {
-    basic: 'Basic 4×4',
-    plus: 'Plus 4×4 (+Starlink & Shower)',
-    group: 'Group Tour',
-  };
-
-  const syncButtons = () => {
-    tierBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-tier-choice') === selectedTier)));
-    travelerBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-traveler-choice')) === selectedTravelers)));
-  };
-
-  const updateEstimate = () => {
-    const val = daysSelect.value;
-    const isCustom = val === 'custom';
-    if (customFieldWrap) customFieldWrap.hidden = !isCustom;
-
-    if (isCustom) {
-      estimateEl.textContent = 'Custom Quote';
-      return;
-    }
-
-    const days = Number(val);
-    const tour = TOUR_PRICING[days];
-    if (!tour) return;
-
-    const price = selectedTier === 'group' ? tour.group : tour[selectedTier][selectedTravelers];
-    estimateEl.textContent = `$${price.toLocaleString('en-US')} / person`;
-  };
-
-  tierBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      selectedTier = btn.getAttribute('data-tier-choice') || 'basic';
-      syncButtons();
-      updateEstimate();
-    });
-  });
-
-  travelerBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      selectedTravelers = Number(btn.getAttribute('data-traveler-choice')) || 2;
-      syncButtons();
-      updateEstimate();
-    });
-  });
-
-  daysSelect?.addEventListener('change', updateEstimate);
-  updateEstimate();
-
-  const buildMessage = () => {
-    const val = daysSelect.value;
-    const isCustom = val === 'custom';
-    const tourName = isCustom ? 'Tailor-Made Custom Expedition' : TOUR_PRICING[Number(val)]?.name || `${val}-Day Tour`;
-    const date = dateInput.value || 'Flexible dates';
-    const name = nameInput.value.trim() || 'Explorer';
-    const customNotes = customNotesInput?.value.trim();
-
-    return (
-      `Hello Eduard! My name is ${name}.\n` +
-      `Route: ${tourName} (${TIER_LABELS[selectedTier]})\n` +
-      `Travelers: ${selectedTravelers}\n` +
-      `Start date: ${date}\n` +
-      `Estimated price: ${estimateEl.textContent}` +
-      (customNotes ? `\nWishes & places: ${customNotes}` : '')
-    );
-  };
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`, '_blank', 'noopener,noreferrer');
-  });
-
-  emailBtn?.addEventListener('click', () => {
-    const subject = encodeURIComponent(`Mangystau Expedition Inquiry — ${daysSelect.value === 'custom' ? 'Custom Route' : `${daysSelect.value}-Day`}`);
-    window.location.href = `mailto:traveltomangistau@gmail.com?subject=${subject}&body=${encodeURIComponent(buildMessage())}`;
-  });
-
-  const openPlannerWith = ({ days, tier, travelers, notes } = {}) => {
-    if (days && daysSelect) daysSelect.value = days;
-    if (tier) selectedTier = tier;
-    if (travelers) selectedTravelers = travelers;
-    if (notes && customNotesInput) customNotesInput.value = notes;
-    syncButtons();
-    updateEstimate();
-    const mobileNav = document.getElementById('mobile-nav-dialog');
-    if (mobileNav?.open) mobileNav.close();
-    dialog.showModal();
-  };
-
-  document.querySelectorAll('[data-open-planner]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      openPlannerWith({ days: btn.getAttribute('data-preset-days') || undefined });
-    });
-  });
-
-  closeBtn?.addEventListener('click', () => dialog.close());
-  cancelBtn?.addEventListener('click', () => dialog.close());
-  bindBackdropDismiss(dialog);
-
-  return openPlannerWith;
-}
+/* 10. Trip Configurator Modal — imported from ./planner.js */
 
 /* 11. Film Lightbox */
 function initFilmDialog() {

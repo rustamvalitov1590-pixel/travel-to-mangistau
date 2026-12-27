@@ -1857,6 +1857,7 @@
     background: var(--surface-black);
     color: #ffffff;
     font-size: 1rem;
+    color-scheme: dark;
   }
 
   .field textarea {
@@ -1908,6 +1909,173 @@
     color: #ffffff;
   }
 
+  /* Tactile +/- Traveler Stepper */
+  .stepper {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-dark-strong);
+    background: var(--surface-black);
+  }
+
+  .stepper__btn {
+    width: 3rem;
+    height: 2.75rem;
+    border-radius: calc(var(--radius-sm) - 3px);
+    border: 1px solid var(--line-dark-strong);
+    background: var(--surface-basalt);
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+  }
+
+  .stepper__btn:hover:not(:disabled) {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+  }
+
+  .stepper__btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .stepper__btn:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+  }
+
+  .stepper__readout {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    line-height: 1.15;
+    padding-inline: 0.25rem;
+  }
+
+  .stepper__value {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .stepper__meta {
+    font-size: 0.74rem;
+    color: var(--ink-light-muted);
+  }
+
+  /* Click-to-open Native Date Picker + Season Feedback */
+  .date-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-dark-strong);
+    background: var(--surface-black);
+    cursor: pointer;
+    transition: border-color 0.18s ease;
+  }
+
+  .date-field:focus-within {
+    border-color: var(--accent-orange);
+  }
+
+  .date-field.is-invalid {
+    border-color: #f87171;
+  }
+
+  .date-field input[type='date'] {
+    border: 0;
+    background: transparent;
+    padding-right: 2.75rem;
+    cursor: pointer;
+    color-scheme: dark;
+  }
+
+  .date-field input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .date-field__btn {
+    position: absolute;
+    right: 0.35rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    border: 0;
+    border-radius: calc(var(--radius-sm) - 3px);
+    background: transparent;
+    color: var(--accent-orange);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .date-field__btn:hover {
+    background: rgba(228, 87, 46, 0.16);
+    color: #ffffff;
+  }
+
+  .field__hint {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--ink-light-muted);
+  }
+
+  .field__hint.is-good {
+    color: #86efac;
+  }
+
+  .date-alert {
+    padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: rgba(248, 113, 113, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.48);
+    color: #fecaca;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .date-alert__picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .date-pick-chip {
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(228, 87, 46, 0.65);
+    background: rgba(228, 87, 46, 0.18);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .date-pick-chip:hover {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+  }
+
   .estimate-box {
     padding: 1rem 1.15rem;
     border-radius: var(--radius-sm);
@@ -1915,7 +2083,7 @@
     border: 1px solid rgba(228, 87, 46, 0.38);
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.35rem 1rem;
   }
@@ -1926,6 +2094,14 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--ink-light-muted);
+    display: block;
+  }
+
+  .estimate-box__sub {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-light-muted);
+    margin-top: 0.15rem;
   }
 
   .estimate-box__price {
@@ -2079,6 +2255,12 @@
 
   .floating-dock > * {
     pointer-events: auto;
+  }
+
+  .floating-dock:has(.quick-contact.is-open) .back-to-top {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px) scale(0.88);
   }
 
   /* Back-to-Top Button */

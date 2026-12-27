@@ -26,9 +26,10 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
-/* 1. Native Scroll-Timeline Fallbacks */
+/* 1. Hero-Aware Solid Header + Scroll-Timeline Fallbacks */
 function initScrollFallbacks() {
   const header = document.getElementById('site-header');
+  const hero = document.querySelector('.hero, .tour-hero');
   const progress = document.getElementById('scroll-progress');
   const heroMedia = document.getElementById('hero-media-wrap');
 
@@ -36,35 +37,43 @@ function initScrollFallbacks() {
     typeof CSS !== 'undefined' &&
     CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
 
-  if (supportsScrollTimeline) return;
-
   let ticking = false;
   const update = () => {
     ticking = false;
     const y = window.scrollY;
-    if (header) header.classList.toggle('is-scrolled', y > 36);
 
-    if (progress) {
-      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      progress.style.transform = `scaleX(${Math.min(1, y / scrollable)})`;
+    if (header) {
+      if (!hero) {
+        header.classList.add('is-scrolled');
+      } else {
+        const headerH = header.offsetHeight || 72;
+        const pastHero = hero.getBoundingClientRect().bottom <= headerH + 16;
+        header.classList.toggle('is-scrolled', pastHero);
+      }
     }
 
-    if (heroMedia && !REDUCED_MOTION && y < window.innerHeight * 1.2) {
-      const ratio = y / window.innerHeight;
-      heroMedia.style.transform = `translateY(${ratio * 16}%) scale(${1 + ratio * 0.08})`;
+    if (!supportsScrollTimeline) {
+      if (progress) {
+        const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progress.style.transform = `scaleX(${Math.min(1, y / scrollable)})`;
+      }
+
+      if (heroMedia && !REDUCED_MOTION && y < window.innerHeight * 1.2) {
+        const ratio = y / window.innerHeight;
+        heroMedia.style.transform = `translateY(${ratio * 16}%) scale(${1 + ratio * 0.08})`;
+      }
     }
   };
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    },
-    { passive: true }
-  );
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   update();
 }
 

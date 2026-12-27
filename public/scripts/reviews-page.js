@@ -14,34 +14,39 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 
 function initScrollFallbacks() {
   const header = document.getElementById('site-header');
+  const hero = document.querySelector('.hero, .tour-hero');
   const progress = document.getElementById('scroll-progress');
   const supportsScrollTimeline =
     typeof CSS !== 'undefined' &&
     CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
 
-  if (supportsScrollTimeline) return;
-
   let ticking = false;
   const update = () => {
     ticking = false;
     const y = window.scrollY;
-    if (header) header.classList.toggle('is-scrolled', y > 36);
-    if (progress) {
+    if (header) {
+      if (!hero) {
+        header.classList.add('is-scrolled');
+      } else {
+        const headerH = header.offsetHeight || 72;
+        header.classList.toggle('is-scrolled', hero.getBoundingClientRect().bottom <= headerH + 16);
+      }
+    }
+    if (!supportsScrollTimeline && progress) {
       const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       progress.style.transform = `scaleX(${Math.min(1, y / scrollable)})`;
     }
   };
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    },
-    { passive: true }
-  );
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   update();
 }
 

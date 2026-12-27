@@ -116,7 +116,7 @@ function renderSharedHead({ title, description, keywords, canonical, ogImage, og
   />
 
   <link rel="stylesheet" href="/styles/tokens.css?v=${ASSET_V}" />
-  <link rel="stylesheet" href="/styles/main.css?v=13" />
+  <link rel="stylesheet" href="/styles/main.css?v=14" />
   <link rel="stylesheet" href="/styles/tours.css?v=${ASSET_V}" />
 
   <script defer src="/scripts/analytics.js?v=${ASSET_V}"></script>
@@ -363,7 +363,7 @@ function renderSharedChrome(defaultDays = '4') {
     </div>
   </div>
 
-  <script type="module" src="/scripts/tour-page.js?v=${ASSET_V}"></script>
+  <script type="module" src="/scripts/tour-page.js?v=14"></script>
 </body>
 </html>`;
 

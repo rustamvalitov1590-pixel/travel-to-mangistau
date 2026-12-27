@@ -786,6 +786,44 @@ function initFilmDialog() {
   bindBackdropDismiss(dialog);
 }
 
+/* 12. Global Back-to-Top Button */
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  const ring = btn?.querySelector('.back-to-top__progress');
+  if (!btn) return;
+
+  const CIRCUMFERENCE = 132;
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY;
+    btn.classList.toggle('is-visible', y > 420);
+
+    if (ring) {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(1, Math.max(0, y / scrollable));
+      ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+    }
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  update();
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+  });
+}
+
 /* Boot */
 initScrollFallbacks();
 initScrollReveals();
@@ -798,3 +836,4 @@ initHeroVideo();
 initRouteFilters();
 initMobileNav();
 initFilmDialog();
+initBackToTop();

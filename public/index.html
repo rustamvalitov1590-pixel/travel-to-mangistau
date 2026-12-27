@@ -49,8 +49,8 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="/styles/tokens.css?v=6" />
-  <link rel="stylesheet" href="/styles/main.css?v=6" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=7" />
+  <link rel="stylesheet" href="/styles/main.css?v=7" />
 
   <!-- Structured Data (Schema.org) -->
   <script type="application/ld+json">
@@ -917,6 +917,24 @@
     <div id="film-iframe-slot" class="film-dialog__frame"></div>
   </dialog>
 
-  <script type="module" src="/scripts/main.js?v=5"></script>
+  <!-- Global Back-to-Top Navigation Control -->
+  <button
+    type="button"
+    id="back-to-top"
+    class="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <svg class="back-to-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="back-to-top__track" cx="24" cy="24" r="21" />
+      <circle class="back-to-top__progress" cx="24" cy="24" r="21" />
+    </svg>
+    <svg class="back-to-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
+  <script type="module" src="/scripts/main.js?v=7"></script>
 </body>
 </html>

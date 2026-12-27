@@ -2062,3 +2062,89 @@
     border: 0;
   }
 }
+
+@layer components {
+  /* Global Back-to-Top Button (shared across all site pages) */
+  .back-to-top {
+    position: fixed;
+    right: clamp(1rem, 2.5vw, 2rem);
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    z-index: 90;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(16, 18, 15, 0.86);
+    color: #ffffff;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+    pointer-events: none;
+    transition:
+      opacity 0.28s var(--ease-quint),
+      transform 0.35s var(--ease-expo),
+      background-color 0.22s ease;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .back-to-top:hover {
+    background: var(--accent-orange);
+    transform: translateY(-3px) scale(1.04);
+  }
+
+  .back-to-top:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .back-to-top__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+
+  .back-to-top__track {
+    fill: none;
+    stroke: rgba(246, 243, 236, 0.2);
+    stroke-width: 2;
+  }
+
+  .back-to-top__progress {
+    fill: none;
+    stroke: var(--accent-orange);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-dasharray: 132;
+    stroke-dashoffset: 132;
+    transition: stroke 0.22s ease;
+  }
+
+  .back-to-top:hover .back-to-top__progress {
+    stroke: #ffffff;
+  }
+
+  .back-to-top__arrow {
+    position: relative;
+    width: 1.15rem;
+    height: 1.15rem;
+    transition: transform 0.25s var(--ease-expo);
+  }
+
+  .back-to-top:hover .back-to-top__arrow {
+    transform: translateY(-2px);
+  }
+}
+

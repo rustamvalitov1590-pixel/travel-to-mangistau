@@ -4,6 +4,7 @@
 
 import { initTripPlanner } from './planner.js?v=18';
 import { initPrado3D } from './prado-3d.js?v=24';
+import { initAktauLiveBar } from './expedition-widgets.js?v=23';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -127,6 +128,7 @@ function initQuickContact() {
 }
 
 initScrollFallbacks();
+initAktauLiveBar();
 initPrado3D('prado-3d-stage');
 initTripPlanner();
 initMobileNav();

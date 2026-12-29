@@ -1,0 +1,84 @@
+# ==========================================================================
+# Travel to Mangistau — Apache / PS.KZ Production Configuration
+# - HTTPS enforcement + non-www canonical redirect
+# - 301 SEO redirects from legacy Tilda URLs
+# - Clean URLs (no .html extension)
+# - Custom 404 page
+# - Proper MIME types for 3D GLB, WebP, MP3, WASM
+# - Gzip compression, long-term static caching & security headers
+# ==========================================================================
+
+Options -Indexes +FollowSymLinks
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Modern MIME types (3D Prado GLB, WebP, audio, fonts)
+<IfModule mod_mime.c>
+  AddType model/gltf-binary .glb
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType audio/mpeg .mp3
+  AddType application/wasm .wasm
+  AddType font/woff2 .woff2
+  AddType text/javascript .js .mjs
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Enforce HTTPS & non-www canonical domain (uncomment when DNS points to ps.kz)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.traveltomangistau\.kz$ [NC]
+  RewriteRule ^ https://traveltomangistau.kz%{REQUEST_URI} [R=301,L]
+
+  # 2. Legacy Tilda URL 301 Redirects (preserves Google search rankings)
+  RewriteRule ^8-day/?$ /tours/8-day [R=301,L]
+  RewriteRule ^7-day/?$ /tours/7-day [R=301,L]
+  RewriteRule ^6-day/?$ /tours/6-day [R=301,L]
+  RewriteRule ^5-day/?$ /tours/5-day [R=301,L]
+  RewriteRule ^4-day/?$ /tours/4-day [R=301,L]
+  RewriteRule ^3-day/?$ /tours/3-day [R=301,L]
+  RewriteRule ^2-day/?$ /tours/2-day [R=301,L]
+  RewriteRule ^1-day/?$ /tours/1-day [R=301,L]
+  RewriteRule ^our_team/?$ /about [R=301,L]
+  RewriteRule ^review/?$ /reviews [R=301,L]
+  RewriteRule ^thank_you/?$ / [R=301,L]
+
+  # 3. Redirect explicit .html requests to clean URLs (canonical SEO)
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteCond %{REQUEST_URI} !^/404\.html$ [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Redirect /index or /tours/index to directory root
+  RewriteRule ^index$ / [R=301,L]
+  RewriteRule ^tours/index$ /tours [R=301,L]
+
+  # 4. Serve clean URLs from matching .html files internally
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+# Gzip compression for text, SVG, JS, CSS, JSON & 3D GLB
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml model/gltf-binary
+</IfModule>
+
+# Cache Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # 1-year immutable cache for static media, 3D model, audio, vendor libs
+  <FilesMatch "\.(webp|avif|jpg|jpeg|png|svg|ico|woff2|mp3|mp4|webm|glb|wasm)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Fast revalidation for HTML, CSS, JS
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

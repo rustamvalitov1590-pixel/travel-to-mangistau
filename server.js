@@ -63,8 +63,13 @@ const server = http.createServer((req, res) => {
 
   const filePath = resolveStaticPath(req.url || '/');
   if (!filePath) {
+    const custom404 = path.join(PUBLIC_DIR, '404.html');
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>404 — Travel to Mangistau</title></head><body style="font-family:sans-serif;background:#121412;color:#f6f2eb;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center"><h1>404 — Off the Map</h1><p>This trail is still being charted.</p><p><a href="/" style="color:#d8a24a">Return to Base Camp</a></p></main></body></html>');
+    if (fs.existsSync(custom404)) {
+      fs.createReadStream(custom404).pipe(res);
+    } else {
+      res.end('404 — Off the Map');
+    }
     return;
   }
 

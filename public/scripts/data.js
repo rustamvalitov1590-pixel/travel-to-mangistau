@@ -321,3 +321,172 @@ export const STATIC_REVIEWS = [
     { author: "Анна", route_rating: 5, guide_rating: 5, food_rating: 5, text: "Добрый день.\nРазрешите выразить благодарность команде Travel to Mangistau, во главе с Эдуардом, за супер организацию тура. Проведены не забываемые 8 дней. Внимательное отношение к туристам. Все мероприятия проходили строго по плану. Благодаря грамотной корректировке маршрута, в зависимости от погодных условий, избегали дождей. Безопасность передвижения обеспечил водитель - профессионал Ермек. Локации превзошли все ожидания. Восторг. Увиденное - чудо! Рекомендую всем, организовать тур с помощью Travel to Mangistau- это гарантия, проведения отличного отпуска.\nЭдуард, Вам и Вашей Команде большое спасибо, всех благ и процветания, продолжайте дарить туристам радость." },
     { author: "Natacha Decoppet", route_rating: 5, guide_rating: 5, food_rating: 5, text: "Mangystau is simply breathtaking — an extraordinary region unlike anything I have ever seen, with its surreal landscapes, ancient rock formations and vast wild spaces that leave you speechless at every turn.\n\nBut what truly made this trip unforgettable was the exceptional service provided by the team. From the very first exchange with Eduard to the last kilometre on the road with my guide Igor, everything was organised with professionalism, care and genuine human warmth. Even when the weather threw some surprises our way, every challenge was handled with calm, solidarity and a smile.\n\nIf you are looking for an authentic adventure in one of Kazakhstan's most remote and stunning regions, this is the team to trust. Highest recommendation — I will definitely be back! ⭐⭐⭐⭐⭐" }
   ];
+
+/* ==========================================================================
+   Upcoming Open Group 4x4 Departures (Single Source of Truth — Easy to Edit)
+   ========================================================================== */
+export const GROUP_DEPARTURES = [
+  {
+    id: '2027-04-09-4d',
+    season: 'spring',
+    dates: 'Apr 9 – Apr 12, 2027',
+    days: 4,
+    route: '4-Day Intensive Tour',
+    href: '/tours/4-day',
+    highlights: 'Torysh · Sherkala · Tuzbair · Bozzhyra · Kyzylkup',
+    price: 645,
+    seatsLeft: 2,
+    status: '2 seats left',
+    urgent: true,
+  },
+  {
+    id: '2027-04-23-5d',
+    season: 'spring',
+    dates: 'Apr 23 – Apr 27, 2027',
+    days: 5,
+    route: '5-Day Wild Side Tour',
+    href: '/tours/5-day',
+    highlights: 'Zhigylgan · Kapamsay · Sherkala · Tuzbair · Bozzhyra · Senek',
+    price: 810,
+    seatsLeft: 3,
+    status: '3 seats left',
+    urgent: false,
+  },
+  {
+    id: '2027-05-08-3d',
+    season: 'spring',
+    dates: 'May 8 – May 10, 2027',
+    days: 3,
+    route: '3-Day Desert Tour',
+    href: '/tours/3-day',
+    highlights: 'Valley of Balls · Ayrakty · Kyzylkup · Bokty · Bozzhyra Fangs',
+    price: 480,
+    seatsLeft: 2,
+    status: '2 seats left',
+    urgent: true,
+  },
+  {
+    id: '2027-06-04-6d',
+    season: 'summer',
+    dates: 'Jun 4 – Jun 9, 2027',
+    days: 6,
+    route: '6-Day Adventure Tour',
+    href: '/tours/6-day',
+    highlights: 'Caspian Cliffs · Shakpak Ata · Tuzbair · Bozzhyra · Karagiye',
+    price: 980,
+    seatsLeft: 4,
+    status: 'Open · 4 seats',
+    urgent: false,
+  },
+  {
+    id: '2027-09-17-4d',
+    season: 'autumn',
+    dates: 'Sep 17 – Sep 20, 2027',
+    days: 4,
+    route: '4-Day Intensive Tour',
+    href: '/tours/4-day',
+    highlights: 'Sherkala · Ayrakty · Tuzbair Salt Flats · Bozzhyra Fangs',
+    price: 645,
+    seatsLeft: 3,
+    status: '3 seats left',
+    urgent: false,
+  },
+  {
+    id: '2027-10-08-8d',
+    season: 'autumn',
+    dates: 'Oct 8 – Oct 15, 2027',
+    days: 8,
+    route: '8-Day Hidden Gem Expedition',
+    href: '/tours/8-day',
+    highlights: 'Full Grand Loop: Karynzharyk · Beket Ata · Bozzhyra · Tuzbair · Zhigylgan',
+    price: 1350,
+    seatsLeft: 2,
+    status: '2 seats left',
+    urgent: true,
+  },
+];
+
+/* ==========================================================================
+   Mangystau Climate by Month & Desert Packing Checklist (/faq#season-packing)
+   ========================================================================== */
+export const MANGYSTAU_CLIMATE_MONTHS = [
+  { m: 'Jan', day: 1, night: -5, tier: 'cold', note: 'Crisp winter skies' },
+  { m: 'Feb', day: 3, night: -4, tier: 'cold', note: 'Quiet steppe' },
+  { m: 'Mar', day: 10, night: 2, tier: 'shoulder', note: 'Early spring blooms' },
+  { m: 'Apr', day: 18, night: 8, tier: 'prime', note: 'Wildflowers & mild nights' },
+  { m: 'May', day: 25, night: 14, tier: 'prime', note: 'Peak expedition weather' },
+  { m: 'Jun', day: 31, night: 20, tier: 'hot', note: 'Long golden evenings' },
+  { m: 'Jul', day: 35, night: 23, tier: 'hot', note: 'Hot midday, warm Caspian' },
+  { m: 'Aug', day: 34, night: 22, tier: 'hot', note: 'Dry desert heat' },
+  { m: 'Sep', day: 26, night: 15, tier: 'prime', note: 'Peak golden light' },
+  { m: 'Oct', day: 18, night: 9, tier: 'prime', note: 'Cool & crystal clear' },
+  { m: 'Nov', day: 10, night: 3, tier: 'shoulder', note: 'Quiet canyons' },
+  { m: 'Dec', day: 4, night: -2, tier: 'cold', note: 'Private winter 4×4' },
+];
+
+export const MANGYSTAU_SEASONS = [
+  {
+    name: 'Spring (Apr – May)',
+    badge: 'Peak Season',
+    temps: '16–26°C day · 7–14°C night',
+    desc: 'The #1 window for Mangystau: mild desert daytime, green steppe wildflowers, comfortable tent nights, and dramatic sunlit skies over Bozzhyra.',
+  },
+  {
+    name: 'Autumn (Sep – Oct)',
+    badge: 'Peak Season',
+    temps: '15–26°C day · 8–15°C night',
+    desc: 'Dry tracks, warm Caspian Sea water in September, low golden-hour sun on Kyzylkup and Sherkala, and almost zero rain.',
+  },
+  {
+    name: 'Summer (Jun – Aug)',
+    badge: 'Early Starts + AC 4×4',
+    temps: '30–37°C day · 20–23°C night',
+    desc: 'We start early for sunrise viewpoints, ride in air-conditioned Land Cruisers, take shaded lunches under our 2.4m awning, and camp under Milky Way skies.',
+  },
+  {
+    name: 'Shoulder & Winter (Nov – Mar)',
+    badge: 'Private Custom Only',
+    temps: '-4–12°C day · -6–4°C night',
+    desc: 'Zero crowds and surreal frosted chalk cliffs — ideal for photographers and adventurers with warm thermal layers and heated camp gear.',
+  },
+];
+
+export const PACKING_CHECKLIST = [
+  {
+    category: 'Clothing & Layers',
+    items: [
+      { id: 'windbreaker', text: 'Windproof shell jacket (Bozzhyra plateau winds pick up at sunset)' },
+      { id: 'fleece', text: 'Warm fleece or light down jacket for desert evenings' },
+      { id: 'breathable', text: 'Breathable long-sleeve shirts & trekking pants for sun protection' },
+      { id: 'modest', text: 'Scarf / covered shoulders & knees for sacred underground mosques' },
+    ],
+  },
+  {
+    category: 'Footwear & Sun',
+    items: [
+      { id: 'boots', text: 'Sturdy closed-toe trail shoes or light hiking boots (chalk dust & scree)' },
+      { id: 'sandals', text: 'Camp slip-ons / sandals for relaxing around the tent & Caspian beach' },
+      { id: 'sun', text: 'UV sunglasses, wide-brim hat & SPF 50+ sunscreen + lip balm' },
+      { id: 'buff', text: 'Lightweight neck gaiter / buff against steppe dust' },
+    ],
+  },
+  {
+    category: 'Documents & Money',
+    items: [
+      { id: 'passport', text: 'Passport (visa-free 30 days for EU, UK, US, JP, KR & 80+ countries)' },
+      { id: 'cash', text: 'Small KZT cash or USD/EUR bills for Aktau airport exchange & local cafes' },
+      { id: 'insurance', text: 'Personal travel info (basic tour insurance is already included by us)' },
+      { id: 'offline', text: 'Offline Kazakh/Russian phrasebook or downloaded Spotify playlists' },
+    ],
+  },
+  {
+    category: 'Gear & Camp Comfort',
+    items: [
+      { id: 'headlamp', text: 'Compact headlamp or small flashlight for starry desert camp nights' },
+      { id: 'powerbank', text: 'Phone cable & power bank (220V & USB charging is inside our Prado)' },
+      { id: 'camera', text: 'Camera / drone batteries + dust-proof pouch for lenses' },
+      { id: 'toiletries', text: 'Personal toiletries, wet wipes & reusable 1L bottle (water provided)' },
+    ],
+  },
+];
+

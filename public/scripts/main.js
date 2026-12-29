@@ -14,6 +14,7 @@ import {
   initReviewsShowcase,
   initReviewModal,
 } from './reviews-ui.js?v=12';
+import { initGroupDepartures, initAktauLiveBar } from './expedition-widgets.js?v=23';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -573,6 +574,8 @@ initReviewsShowcase({ batchSize: 6 });
 initReviewModal();
 initHeroVideo();
 initRouteFilters();
+initGroupDepartures();
+initAktauLiveBar();
 initMobileNav();
 initVideoLightbox();
 initBackToTop();

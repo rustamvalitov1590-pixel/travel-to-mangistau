@@ -42,7 +42,7 @@
   />
 
   <link rel="stylesheet" href="/styles/tokens.css?v=12" />
-  <link rel="stylesheet" href="/styles/main.css?v=19" />
+  <link rel="stylesheet" href="/styles/main.css?v=20" />
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="/styles/tours.css?v=22" />
 
@@ -92,6 +92,7 @@
         </nav>
         <h1 class="tour-hero__title">Mangystau <span>4×4 Expeditions</span></h1>
         <p class="tour-hero__sub">Eight curated off-road routes from Aktau — from single-day canyon escapes to complete eight-day crossings of the Ustyurt Plateau, plus 100% custom itineraries.</p>
+        <div class="aktau-live" data-aktau-live aria-live="polite" style="margin-top:0.5rem;"></div>
       </div>
     </section>
 
@@ -267,6 +268,18 @@
           </div>
           <button type="button" class="btn btn--primary" data-open-planner data-preset-days="custom">Build Custom Tour</button>
         </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Open Group 4x4 Departures -->
+    <section id="departures" class="section section--black" aria-label="Upcoming open group 4x4 departures">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Open Group Dates · Join Any Seat</p>
+          <h2 class="display-title">Upcoming <span>group departures</span></h2>
+          <p class="section-lead">Join a confirmed small-group 4×4 Land Cruiser departing Aktau, or check our <a href="/faq#season-packing" style="color:var(--accent-orange);text-decoration:underline;">weather by month &amp; packing checklist</a> before picking your dates.</p>
+        </header>
+        <div id="group-departures-root"></div>
       </div>
     </section>
 
@@ -521,6 +534,6 @@
   </div>
 
   <script defer src="/vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="/scripts/tour-page.js?v=22"></script>
+  <script type="module" src="/scripts/tour-page.js?v=23"></script>
 </body>
 </html>

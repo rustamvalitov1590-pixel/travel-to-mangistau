@@ -1,35 +1,48 @@
 /* ==========================================================================
-   Travel to Mangistau — Sculpted 3D Toyota Land Cruiser Prado 120 (J120)
-   - Smooth beveled ExtrudeGeometry + curved fenders + PMREM studio reflections
-   - Outward-opening 4 Doors, Lifted Hood (V6 + spinning fan), Swing-Out Tailgate
-   - Deployable 2.4m Side Awning, Thule-style Roof Box, Starlink, Red Sand Tracks
-   - Direct Touch/Click Raycasting on every part (Doors, Hood, Trunk, Awning, Lights)
-   - Synthesized 4.0L V6 Engine Start / Idle / Rev (Web Audio API) + Exhaust Puffs
+   Travel to Mangistau — Real 3D Toyota Land Cruiser Prado 120 (J120)
+   - Real Prado J120 GLB (meshopt-compressed, CC-BY-4.0 by DEMON_SCARY1235)
+   - Creased showroom PBR paint + PMREM studio reflections + clear headlights
+   - 4 Matched Prado 6-Spoke Alloy Wheels with sculpted All-Terrain tires
+   - Outward-opening 4 Real Doors (+ glass & mirrors), Lifted Hood, Side-Hinged Tailgate
+   - Expedition Kit: Steel Bullbar + Amber Fogs, Safari Snorkel, Roof Box,
+     Red Recovery Boards, Starlink, Roof LED Bar, Deployable 2.4m Side Awning, KZ Plates
+   - Real Recorded 4×4 Engine Audio (Start, Seamless Idle Loop, Dynamic Rev, Shut-Off)
+   - Direct Touch/Click Raycasting on every interactive part
    ========================================================================== */
 
 import * as THREE from '../vendor/three.module.min.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
+import { GLTFLoader } from '../vendor/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
+import { toCreasedNormals } from '../vendor/BufferGeometryUtils.js';
+
+const MODEL_URL = '/assets/models/prado-120.glb';
+const AUDIO_URLS = {
+  start: '/assets/audio/engine-start.mp3',
+  idle: '/assets/audio/engine-idle.mp3',
+  stop: '/assets/audio/engine-stop.mp3',
+};
 
 const FEATURE_INFO = {
   overview: {
     tag: 'Toyota Land Cruiser Prado 120 · 4×4',
     title: 'Built for the Ustyurt Plateau',
-    text: 'Drag to orbit 360° or tap directly on the doors, hood, trunk, awning, or headlights to interact. Start the 4.0L V6 engine to hear it idle and rev.',
+    text: 'Drag to orbit 360° or tap directly on the doors, hood, tailgate, awning, or headlights to inspect. Start the engine to hear real 4×4 ignition, idle, and throttle rev.',
   },
   doors: {
     tag: 'Cabin · Max 4 Guests',
     title: 'Air-Conditioned Comfort for Four',
-    text: 'All four doors open outward to reveal a spacious 4-guest cabin with contoured seats, AC vents, USB/220V power, and window views for every traveler.',
+    text: 'All four doors swing open outward to reveal a spacious 4-guest cabin with contoured seats, AC vents, USB/220V power, and panoramic window views for every traveler.',
   },
   hood: {
     tag: '4.0L V6 · Off-Road Prep',
-    title: '1GR-FE V6 Engine & Safari Snorkel',
-    text: 'Reliable 4.0L V6 engine breathing clean air through a raised Safari snorkel, paired with an expedition battery, radiator shroud, and heavy steel skid plate.',
+    title: '1GR-FE Engine Bay & Safari Snorkel',
+    text: 'Expedition-prepped Land Cruiser breathing clean steppe air through a raised Safari snorkel, backed by an auxiliary battery, radiator shroud, and heavy steel bullbar.',
   },
   trunk: {
     tag: 'Field Camp & Kitchen',
     title: 'Self-Contained Desert Base',
-    text: 'Side-hinged Prado tailgate swings open with the full-size spare to reveal dual camp drawers, 12V fridge, wind-sheltered tents, warm sleeping bags, 220V station & fresh water.',
+    text: 'Side-hinged Prado tailgate swings open with the full-size rear spare to reveal dual camp drawers, 12V fridge, wind-sheltered tents, warm sleeping bags & fresh water.',
   },
   awning: {
     tag: 'Desert Shade · Camp Setup',
@@ -39,34 +52,38 @@ const FEATURE_INFO = {
   roof: {
     tag: 'Plus Package · Connectivity',
     title: 'Roof Box, Sand Tracks & Starlink',
-    text: 'Aerodynamic roof cargo box, canyon-red recovery sand tracks, full-width LED trail bar, and high-speed Starlink satellite internet on Plus 4×4 tours.',
+    text: 'Aerodynamic roof cargo box, canyon-red recovery sand tracks, full-width LED trail bar, and high-speed Starlink satellite internet mounted on factory Prado rails.',
   },
   lights: {
     tag: 'Dusk & Night Trail',
-    title: 'Amber Fog Lamps & Roof LED Bar',
-    text: 'Dual amber bullbar fog lamps cut cleanly through steppe dust, backed by a high-output roof LED bar for setting up wild desert camps after sunset.',
+    title: 'Headlights, Amber Fogs & Roof LED Bar',
+    text: 'Factory Prado headlamps and dual amber bullbar fog lamps cut cleanly through steppe dust, backed by a high-output roof LED bar for wild desert camps after sunset.',
   },
   engine: {
-    tag: '4.0L V6 Running · 720 RPM',
+    tag: '4×4 Engine Running · 720 RPM',
     title: 'Engine Started — Ready for the Track',
-    text: 'Listen to the V6 idle, watch the cooling fan spin under the hood and exhaust wisps rise from the tailpipe. Hit “Rev Gas” to hear it roar.',
+    text: 'Listen to the real recorded Toyota 4×4 ignition and idle, watch the cooling fan spin under the hood and exhaust rise from the tailpipe. Hit “Rev Gas” to hear it roar.',
   },
 };
 
 /* ==========================================================================
-   Procedural Web Audio 4.0L V6 Engine Synthesizer (Zero External Audio Files)
+   Real Sample-Based 4×4 Engine Audio (Start -> Seamless Idle Loop -> Rev -> Stop)
    ========================================================================== */
-class V6EngineAudio {
+class RealEngineAudio {
   constructor() {
     this.ctx = null;
+    this.buffers = null;
+    this.loadPromise = null;
     this.running = false;
     this.rpm = 0;
     this.targetRpm = 0;
-    this.osc1 = null;
-    this.osc2 = null;
-    this.sub = null;
+    this.startSrc = null;
+    this.idleSrc = null;
+    this.startGain = null;
+    this.idleGain = null;
     this.filter = null;
     this.master = null;
+    this.startToken = 0;
   }
 
   ensureCtx() {
@@ -81,420 +98,415 @@ class V6EngineAudio {
     return this.ctx;
   }
 
-  start() {
+  preload() {
+    if (this.loadPromise) return this.loadPromise;
+    this.loadPromise = (async () => {
+      const entries = await Promise.all(
+        Object.entries(AUDIO_URLS).map(async ([k, url]) => {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`Audio HTTP ${res.status}`);
+          return [k, await res.arrayBuffer()];
+        })
+      );
+      this.rawArrays = Object.fromEntries(entries);
+    })().catch(() => {
+      this.loadPromise = null;
+    });
+    return this.loadPromise;
+  }
+
+  async ensureBuffers(ctx) {
+    if (this.buffers) return this.buffers;
+    await this.preload();
+    if (!this.rawArrays) return null;
+    const decoded = {};
+    for (const [k, arr] of Object.entries(this.rawArrays)) {
+      decoded[k] = await ctx.decodeAudioData(arr.slice(0));
+    }
+    this.buffers = decoded;
+    return decoded;
+  }
+
+  async start() {
     const ctx = this.ensureCtx();
     if (!ctx || this.running) return;
     this.running = true;
+    const token = ++this.startToken;
+    this.rpm = 1450;
+    this.targetRpm = 720;
+
+    const buffers = await this.ensureBuffers(ctx);
+    if (!buffers || !this.running || token !== this.startToken) return;
+    if (ctx.state === 'suspended') await ctx.resume().catch(() => {});
 
     const now = ctx.currentTime;
     const master = ctx.createGain();
-    master.gain.setValueAtTime(0.001, now);
+    master.gain.setValueAtTime(0.88, now);
     master.connect(ctx.destination);
 
-    // Warm low-pass filter giving a deep throaty V6 muffler character
+    // Dynamic lowpass lets revving open up high-frequency exhaust bark naturally
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(140, now);
-    filter.Q.setValueAtTime(2.6, now);
+    filter.frequency.setValueAtTime(2400, now);
+    filter.Q.setValueAtTime(0.9, now);
     filter.connect(master);
 
-    // Subtle waveshaper saturation for authentic combustion rumble
-    const shaper = ctx.createWaveShaper();
-    const curve = new Float32Array(256);
-    for (let i = 0; i < 256; i++) {
-      const x = (i * 2) / 256 - 1;
-      curve[i] = Math.tanh(x * 2.2);
-    }
-    shaper.curve = curve;
-    shaper.connect(filter);
+    // 1. Real crank + ignition clip
+    const startSrc = ctx.createBufferSource();
+    startSrc.buffer = buffers.start;
+    const startGain = ctx.createGain();
+    startGain.gain.setValueAtTime(0.95, now);
+    // Crossfade out smoothly into the seamless idle loop at t = 3.15s..3.95s
+    const fadeStart = now + Math.max(0.5, buffers.start.duration - 0.95);
+    const fadeEnd = now + Math.max(1.1, buffers.start.duration - 0.15);
+    startGain.gain.setValueAtTime(0.95, fadeStart);
+    startGain.gain.linearRampToValueAtTime(0.0001, fadeEnd);
+    startSrc.connect(startGain).connect(filter);
+    startSrc.start(now);
 
-    // 3 layered oscillators: V6 firing order fundamental + 1.5x harmonic + sub rumble
-    const osc1 = ctx.createOscillator();
-    osc1.type = 'sawtooth';
-    osc1.frequency.setValueAtTime(28, now);
+    // 2. Seamless looping real idle (loopStart=0.3s, loopEnd=7.3s)
+    const idleSrc = ctx.createBufferSource();
+    idleSrc.buffer = buffers.idle;
+    idleSrc.loop = true;
+    idleSrc.loopStart = 0.3;
+    idleSrc.loopEnd = Math.min(7.3, buffers.idle.duration - 0.25);
+    idleSrc.playbackRate.setValueAtTime(1.0, now);
 
-    const osc2 = ctx.createOscillator();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(42, now);
+    const idleGain = ctx.createGain();
+    idleGain.gain.setValueAtTime(0.0001, now);
+    idleGain.gain.setValueAtTime(0.0001, fadeStart);
+    idleGain.gain.linearRampToValueAtTime(0.82, fadeEnd);
+    idleSrc.connect(idleGain).connect(filter);
+    idleSrc.start(fadeStart, 0.3);
 
-    const sub = ctx.createOscillator();
-    sub.type = 'sine';
-    sub.frequency.setValueAtTime(21, now);
-
-    const g1 = ctx.createGain();
-    g1.gain.value = 0.24;
-    const g2 = ctx.createGain();
-    g2.gain.value = 0.2;
-    const gSub = ctx.createGain();
-    gSub.gain.value = 0.32;
-
-    osc1.connect(g1).connect(shaper);
-    osc2.connect(g2).connect(shaper);
-    sub.connect(gSub).connect(filter);
-
-    osc1.start(now);
-    osc2.start(now);
-    sub.start(now);
-
-    // Starter crank burst (3 crisp pulses -> ignition flare -> smooth 720 RPM idle)
-    const crankOsc = ctx.createOscillator();
-    crankOsc.type = 'square';
-    crankOsc.frequency.setValueAtTime(115, now);
-    const crankGain = ctx.createGain();
-    crankGain.gain.setValueAtTime(0.001, now);
-    for (let c = 0; c < 3; c++) {
-      const t0 = now + c * 0.14;
-      crankGain.gain.linearRampToValueAtTime(0.08, t0 + 0.03);
-      crankGain.gain.linearRampToValueAtTime(0.015, t0 + 0.11);
-    }
-    crankGain.gain.linearRampToValueAtTime(0.0001, now + 0.48);
-    const crankFilter = ctx.createBiquadFilter();
-    crankFilter.type = 'bandpass';
-    crankFilter.frequency.value = 260;
-    crankOsc.connect(crankFilter).connect(crankGain).connect(ctx.destination);
-    crankOsc.start(now);
-    crankOsc.stop(now + 0.52);
-
-    // Engine catches at +0.42s, flares up, settles into warm idle
-    master.gain.setValueAtTime(0.001, now);
-    master.gain.linearRampToValueAtTime(0.06, now + 0.36);
-    master.gain.linearRampToValueAtTime(0.28, now + 0.56);
-    master.gain.exponentialRampToValueAtTime(0.16, now + 1.25);
-
-    this.osc1 = osc1;
-    this.osc2 = osc2;
-    this.sub = sub;
+    this.startSrc = startSrc;
+    this.idleSrc = idleSrc;
+    this.startGain = startGain;
+    this.idleGain = idleGain;
     this.filter = filter;
     this.master = master;
-    this.rpm = 1650;
-    this.targetRpm = 720;
   }
 
   rev() {
     if (!this.running || !this.ctx) return;
-    this.rpm = Math.min(3400, this.rpm + 1900);
+    this.rpm = Math.min(3400, Math.max(1500, this.rpm) + 1650);
     this.targetRpm = 720;
-    if (this.master) {
-      const now = this.ctx.currentTime;
-      this.master.gain.cancelScheduledValues(now);
-      this.master.gain.setValueAtTime(this.master.gain.value, now);
-      this.master.gain.linearRampToValueAtTime(0.32, now + 0.14);
-      this.master.gain.exponentialRampToValueAtTime(0.16, now + 1.05);
+    const now = this.ctx.currentTime;
+
+    if (this.idleSrc && this.idleGain) {
+      // Ensure idle layer is audible if user revs right after ignition
+      this.idleGain.gain.cancelScheduledValues(now);
+      this.idleGain.gain.setValueAtTime(Math.max(0.55, this.idleGain.gain.value), now);
+      this.idleGain.gain.linearRampToValueAtTime(1.08, now + 0.18);
+      this.idleGain.gain.exponentialRampToValueAtTime(0.82, now + 1.35);
+
+      this.idleSrc.playbackRate.cancelScheduledValues(now);
+      this.idleSrc.playbackRate.setValueAtTime(this.idleSrc.playbackRate.value, now);
+      this.idleSrc.playbackRate.linearRampToValueAtTime(1.78, now + 0.26);
+      this.idleSrc.playbackRate.exponentialRampToValueAtTime(1.0, now + 1.45);
+    }
+    if (this.filter) {
+      this.filter.frequency.cancelScheduledValues(now);
+      this.filter.frequency.setValueAtTime(this.filter.frequency.value, now);
+      this.filter.frequency.linearRampToValueAtTime(5200, now + 0.22);
+      this.filter.frequency.exponentialRampToValueAtTime(2200, now + 1.35);
     }
   }
 
   update(dt) {
-    if (!this.running || !this.ctx || !this.osc1) return;
-    this.rpm += (this.targetRpm - this.rpm) * Math.min(1, dt * 3.4);
-    // V6 firing frequency = (RPM / 60) * 3 cylinders per rev
-    const baseHz = Math.max(24, (this.rpm / 60) * 3);
-    const jitter = Math.sin(this.ctx.currentTime * 27) * 0.65;
-    const now = this.ctx.currentTime;
-    this.osc1.frequency.setTargetAtTime(baseHz + jitter, now, 0.04);
-    this.osc2.frequency.setTargetAtTime(baseHz * 1.505, now, 0.04);
-    this.sub.frequency.setTargetAtTime(baseHz * 0.5, now, 0.04);
-    if (this.filter) {
-      this.filter.frequency.setTargetAtTime(110 + (this.rpm / 3400) * 520, now, 0.05);
-    }
+    if (!this.running) return;
+    this.rpm += (this.targetRpm - this.rpm) * Math.min(1, dt * 2.8);
   }
 
   stop() {
-    if (!this.running || !this.ctx) return;
+    if (!this.running) return;
     this.running = false;
-    const now = this.ctx.currentTime;
-    try {
-      this.master?.gain.cancelScheduledValues(now);
-      this.master?.gain.setValueAtTime(this.master.gain.value, now);
-      this.master?.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
-      this.osc1?.frequency.exponentialRampToValueAtTime(14, now + 0.3);
-      const o1 = this.osc1;
-      const o2 = this.osc2;
-      const sb = this.sub;
-      setTimeout(() => {
-        try {
-          o1?.stop();
-          o2?.stop();
-          sb?.stop();
-        } catch {}
-      }, 360);
-    } catch {}
-    this.osc1 = null;
-    this.osc2 = null;
-    this.sub = null;
+    this.startToken++;
     this.rpm = 0;
     this.targetRpm = 0;
+
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const oldStart = this.startSrc;
+    const oldIdle = this.idleSrc;
+    const oldMaster = this.master;
+
+    try {
+      if (oldMaster) {
+        oldMaster.gain.cancelScheduledValues(now);
+        oldMaster.gain.setValueAtTime(Math.max(0.001, oldMaster.gain.value), now);
+        oldMaster.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+      }
+      setTimeout(() => {
+        try {
+          oldStart?.stop();
+          oldIdle?.stop();
+        } catch {}
+      }, 260);
+
+      // Play real mechanical engine shut-off clip
+      if (this.buffers?.stop) {
+        const stopSrc = ctx.createBufferSource();
+        stopSrc.buffer = this.buffers.stop;
+        const stopGain = ctx.createGain();
+        stopGain.gain.setValueAtTime(0.82, now);
+        stopSrc.connect(stopGain).connect(ctx.destination);
+        stopSrc.start(now);
+      }
+    } catch {}
+
+    this.startSrc = null;
+    this.idleSrc = null;
+    this.startGain = null;
+    this.idleGain = null;
+    this.filter = null;
+    this.master = null;
   }
 }
 
 /* ==========================================================================
-   Procedural Studio PMREM Environment Map (Real Glossy Car Paint Reflections!)
+   Procedural Studio PMREM Environment Map (Showroom Paint Reflections)
    ========================================================================== */
 function createStudioEnvironment(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x161412);
+  envScene.background = new THREE.Color(0x1a1714);
 
-  // Soft studio overhead softbox strip
   const topBox = new THREE.Mesh(
-    new THREE.PlaneGeometry(14, 6),
+    new THREE.PlaneGeometry(16, 7),
     new THREE.MeshBasicMaterial({ color: 0xfff8ee, side: THREE.DoubleSide })
   );
-  topBox.position.set(0, 7, 0);
+  topBox.position.set(0, 7.5, 0);
   topBox.rotation.x = Math.PI / 2;
   envScene.add(topBox);
 
-  // Warm Mangystau sunset horizon reflection strip
   const warmStrip = new THREE.Mesh(
-    new THREE.PlaneGeometry(18, 3.5),
-    new THREE.MeshBasicMaterial({ color: 0xffb67a, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(20, 4),
+    new THREE.MeshBasicMaterial({ color: 0xffc082, side: THREE.DoubleSide })
   );
-  warmStrip.position.set(8, 2.2, 5);
+  warmStrip.position.set(8.5, 2.5, 5);
   warmStrip.lookAt(0, 1, 0);
   envScene.add(warmStrip);
 
-  // Cool desert sky opposite reflection strip
   const coolStrip = new THREE.Mesh(
-    new THREE.PlaneGeometry(16, 4),
-    new THREE.MeshBasicMaterial({ color: 0x89b4d8, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(18, 4.5),
+    new THREE.MeshBasicMaterial({ color: 0x99c2e4, side: THREE.DoubleSide })
   );
-  coolStrip.position.set(-8, 3.5, -5);
+  coolStrip.position.set(-8.5, 3.6, -5);
   coolStrip.lookAt(0, 1, 0);
   envScene.add(coolStrip);
 
-  // Subtle warm sand ground bounce
-  const floorBounce = new THREE.Mesh(
-    new THREE.PlaneGeometry(20, 20),
-    new THREE.MeshBasicMaterial({ color: 0x3b3126, side: THREE.DoubleSide })
+  const groundRefl = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 24),
+    new THREE.MeshBasicMaterial({ color: 0x3b2c1d, side: THREE.DoubleSide })
   );
-  floorBounce.position.set(0, -3, 0);
-  floorBounce.rotation.x = -Math.PI / 2;
-  envScene.add(floorBounce);
+  groundRefl.position.set(0, -1.5, 0);
+  groundRefl.rotation.x = -Math.PI / 2;
+  envScene.add(groundRefl);
 
-  const envRT = pmrem.fromScene(envScene, 0.04);
+  const tex = pmrem.fromScene(envScene, 0.04).texture;
   pmrem.dispose();
-  return envRT.texture;
+  return tex;
 }
 
 /* ==========================================================================
-   Procedural Textures (KZ License Plate + Desert Plinth)
+   Textures & Geometry Helpers
    ========================================================================== */
-function makeLicensePlateTexture() {
+function makePlateTexture() {
   const c = document.createElement('canvas');
   c.width = 512;
   c.height = 128;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#f6f6f6';
-  ctx.fillRect(0, 0, 512, 128);
-  ctx.strokeStyle = '#141414';
-  ctx.lineWidth = 8;
-  ctx.strokeRect(4, 4, 504, 120);
-  ctx.fillStyle = '#00a8c8';
-  ctx.fillRect(10, 10, 62, 108);
-  ctx.fillStyle = '#facc15';
-  ctx.beginPath();
-  ctx.arc(41, 46, 15, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 26px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('KZ', 41, 102);
-  ctx.fillStyle = '#111111';
-  ctx.font = 'bold 66px monospace';
-  ctx.textAlign = 'left';
-  ctx.fillText('543 KBA', 90, 86);
-  ctx.fillStyle = '#222222';
-  ctx.font = 'bold 54px monospace';
-  ctx.fillText('12', 416, 84);
+  const g = c.getContext('2d');
+  g.fillStyle = '#f8f9fa';
+  g.fillRect(0, 0, 512, 128);
+  g.strokeStyle = '#111214';
+  g.lineWidth = 8;
+  g.strokeRect(4, 4, 504, 120);
+  g.fillStyle = '#00a1de';
+  g.fillRect(14, 16, 44, 26);
+  g.fillStyle = '#f5c71a';
+  g.beginPath();
+  g.arc(36, 29, 7, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#111214';
+  g.font = 'bold 28px sans-serif';
+  g.fillText('KZ', 16, 98);
+  g.font = 'bold 72px sans-serif';
+  g.fillText('543 KBA', 78, 92);
+  g.fillRect(398, 12, 5, 104);
+  g.font = 'bold 68px sans-serif';
+  g.fillText('12', 416, 92);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
-function makeDesertGroundTexture() {
+function makeEngineLabelTexture() {
   const c = document.createElement('canvas');
   c.width = 512;
-  c.height = 512;
-  const ctx = c.getContext('2d');
-  const grad = ctx.createRadialGradient(256, 256, 30, 256, 256, 256);
-  grad.addColorStop(0, '#41372c');
-  grad.addColorStop(0.58, '#2b241d');
-  grad.addColorStop(1, '#141210');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 4500; i++) {
-    const x = Math.random() * 512;
-    const y = Math.random() * 512;
-    const r = Math.random() * 1.8 + 0.4;
-    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(226,184,107,0.09)' : 'rgba(0,0,0,0.16)';
-    ctx.fillRect(x, y, r, r);
-  }
-  ctx.strokeStyle = 'rgba(228,87,46,0.22)';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.arc(256, 256, 238, 0, Math.PI * 2);
-  ctx.stroke();
+  c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1d1f23';
+  g.fillRect(0, 0, 512, 256);
+  g.strokeStyle = '#525760';
+  g.lineWidth = 6;
+  g.strokeRect(10, 10, 492, 236);
+  g.fillStyle = '#e5e7eb';
+  g.font = 'bold 58px sans-serif';
+  g.textAlign = 'center';
+  g.fillText('V6 4.0L', 256, 118);
+  g.fillStyle = '#e4572e';
+  g.font = 'bold 34px sans-serif';
+  g.fillText('TOYOTA · 1GR-FE', 256, 182);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
-/* ==========================================================================
-   Smooth Beveled Geometry Helpers (Anti-Minecraft Sculpted Automotive Shapes!)
-   ========================================================================== */
-function roundedBox(w, h, d, radius = 0.04, segments = 3) {
-  const r = Math.min(radius, w * 0.45, h * 0.45, d * 0.45);
+function roundedBox(w, h, d, r = 0.04, bevel = 0.015) {
   const shape = new THREE.Shape();
-  const hw = w / 2 - r;
-  const hh = h / 2 - r;
-  shape.moveTo(-hw, -hh - r);
-  shape.lineTo(hw, -hh - r);
-  shape.quadraticCurveTo(hw + r, -hh - r, hw + r, -hh);
-  shape.lineTo(hw + r, hh);
-  shape.quadraticCurveTo(hw + r, hh + r, hw, hh + r);
-  shape.lineTo(-hw, hh + r);
-  shape.quadraticCurveTo(-hw - r, hh + r, -hw - r, hh);
-  shape.lineTo(-hw - r, -hh);
-  shape.quadraticCurveTo(-hw - r, -hh - r, -hw, -hh - r);
-
-  const depth = Math.max(0.01, d - r * 2);
+  const hw = Math.max(0.01, w / 2 - bevel);
+  const hh = Math.max(0.01, h / 2 - bevel);
+  const rr = Math.min(r, hw * 0.45, hh * 0.45);
+  shape.moveTo(-hw + rr, -hh);
+  shape.lineTo(hw - rr, -hh);
+  shape.quadraticCurveTo(hw, -hh, hw, -hh + rr);
+  shape.lineTo(hw, hh - rr);
+  shape.quadraticCurveTo(hw, hh, hw - rr, hh);
+  shape.lineTo(-hw + rr, hh);
+  shape.quadraticCurveTo(-hw, hh, -hw, hh - rr);
+  shape.lineTo(-hw, -hh + rr);
+  shape.quadraticCurveTo(-hw, -hh, -hw + rr, -hh);
   const geo = new THREE.ExtrudeGeometry(shape, {
-    depth,
+    depth: Math.max(0.005, d - bevel * 2),
     bevelEnabled: true,
-    bevelThickness: r,
-    bevelSize: r,
-    bevelSegments: segments,
+    bevelSegments: 3,
+    steps: 1,
+    bevelSize: bevel,
+    bevelThickness: bevel,
     curveSegments: 8,
   });
   geo.center();
+  geo.computeVertexNormals();
   return geo;
 }
 
-function createSculptedWheel(mats) {
-  const wheel = new THREE.Group();
-
-  // Smooth rounded tire cross-section via LatheGeometry (no flat cylinder edges!)
-  const pts = [
-    new THREE.Vector2(0.245, -0.11),
-    new THREE.Vector2(0.32, -0.135),
-    new THREE.Vector2(0.385, -0.13),
-    new THREE.Vector2(0.415, -0.095),
-    new THREE.Vector2(0.422, 0),
-    new THREE.Vector2(0.415, 0.095),
-    new THREE.Vector2(0.385, 0.13),
-    new THREE.Vector2(0.32, 0.135),
-    new THREE.Vector2(0.245, 0.11),
-  ];
-  const tireGeo = new THREE.LatheGeometry(pts, 36);
-  tireGeo.rotateZ(Math.PI / 2);
-  const tire = new THREE.Mesh(tireGeo, mats.rubber);
-  tire.castShadow = true;
-  tire.receiveShadow = true;
-  wheel.add(tire);
-
-  // Sculpted shoulder A/T tread blocks
-  const lugGeo = roundedBox(0.23, 0.026, 0.052, 0.008, 2);
-  const lugCount = 26;
-  for (let i = 0; i < lugCount; i++) {
-    const a = (i / lugCount) * Math.PI * 2;
-    const lug = new THREE.Mesh(lugGeo, mats.rubberDark);
-    lug.position.set(0, Math.cos(a) * 0.42, Math.sin(a) * 0.42);
-    lug.rotation.x = a;
-    wheel.add(lug);
-  }
-
-  // Deep machined 6-spoke Prado alloy rim + visible ventilated brake disc & caliper
-  const outerLip = new THREE.Mesh(new THREE.TorusGeometry(0.245, 0.022, 12, 32), mats.chrome);
-  outerLip.rotation.y = Math.PI / 2;
-  outerLip.position.x = 0.115;
-  wheel.add(outerLip);
-
-  const rimDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.245, 0.22, 28), mats.alloy);
-  rimDrum.rotation.z = Math.PI / 2;
-  wheel.add(rimDrum);
-
-  const innerWell = new THREE.Mesh(new THREE.CylinderGeometry(0.215, 0.215, 0.228, 24), mats.matteBlack);
-  innerWell.rotation.z = Math.PI / 2;
-  wheel.add(innerWell);
-
-  // Brake rotor & red brake caliper behind spokes
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.022, 24), mats.engineMetal);
-  disc.rotation.z = Math.PI / 2;
-  disc.position.x = 0.04;
-  wheel.add(disc);
-  const caliper = new THREE.Mesh(roundedBox(0.05, 0.11, 0.07, 0.015, 2), mats.redAccent);
-  caliper.position.set(0.05, 0.04, 0.13);
-  wheel.add(caliper);
-
-  // 6 Sculpted tapered alloy spokes
-  const spokeGeo = roundedBox(0.036, 0.42, 0.05, 0.01, 2);
-  for (let s = 0; s < 3; s++) {
-    const spoke = new THREE.Mesh(spokeGeo, mats.alloy);
-    spoke.position.x = 0.105;
-    spoke.rotation.x = (s * Math.PI) / 3;
-    wheel.add(spoke);
-  }
-
-  // Center hub & 6 chrome lug nuts
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.075, 0.055, 20), mats.chrome);
-  hub.rotation.z = Math.PI / 2;
-  hub.position.x = 0.115;
-  wheel.add(hub);
-
-  return wheel;
+function addRounded(parent, w, h, d, r, mat, x, y, z, rx = 0, ry = 0, rz = 0) {
+  const m = new THREE.Mesh(roundedBox(w, h, d, r, Math.min(r * 0.45, 0.02)), mat);
+  m.position.set(x, y, z);
+  m.rotation.set(rx, ry, rz);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
 }
 
-function createWheelArchFlare(mat) {
-  // Smooth half-torus wheel arch overfender framing each wheel cleanly
-  const archGeo = new THREE.TorusGeometry(0.49, 0.065, 14, 28, Math.PI);
-  archGeo.rotateY(Math.PI / 2);
-  const arch = new THREE.Mesh(archGeo, mat);
-  arch.castShadow = true;
-  arch.receiveShadow = true;
-  return arch;
+function addTube(parent, pts, radius, mat) {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
+  const geo = new THREE.TubeGeometry(curve, 24, radius, 10, false);
+  const m = new THREE.Mesh(geo, mat);
+  m.castShadow = true;
+  parent.add(m);
+  return m;
+}
+
+function createAllTerrainTireGeometry(outerR = 0.393, innerR = 0.224, width = 0.265) {
+  const hw = width / 2;
+  const pts = [
+    new THREE.Vector2(innerR, -hw + 0.018),
+    new THREE.Vector2(innerR + 0.03, -hw),
+    new THREE.Vector2(outerR - 0.055, -hw - 0.012),
+    new THREE.Vector2(outerR - 0.015, -hw + 0.01),
+    new THREE.Vector2(outerR, -hw + 0.038),
+    new THREE.Vector2(outerR, hw - 0.038),
+    new THREE.Vector2(outerR - 0.015, hw - 0.01),
+    new THREE.Vector2(outerR - 0.055, hw + 0.012),
+    new THREE.Vector2(innerR + 0.03, hw),
+    new THREE.Vector2(innerR, hw - 0.018),
+  ];
+  const geo = new THREE.LatheGeometry(pts, 40);
+  geo.rotateZ(Math.PI / 2);
+  return geo;
 }
 
 function tagInteractive(obj, action) {
+  if (!obj) return;
+  obj.userData.action = action;
   obj.traverse((child) => {
-    if (child.isMesh) {
-      child.userData.action = action;
-    }
+    child.userData.action = action;
   });
 }
 
+/**
+ * Reparents one or more scene objects into a new hinge pivot placed at (px, py, pz)
+ * inside `parentGroup`, preserving exact world transforms without drift.
+ */
+function createHingePivot(parentGroup, px, py, pz, nodes) {
+  const pivot = new THREE.Group();
+  pivot.position.set(px, py, pz);
+  parentGroup.add(pivot);
+  parentGroup.updateMatrixWorld(true);
+  for (const n of nodes) {
+    if (n) pivot.attach(n);
+  }
+  return pivot;
+}
+
 /* ==========================================================================
-   Main Initializer
+   Main 3D Inspector Entrypoint
    ========================================================================== */
-export function initPrado3D(containerId = 'prado-3d-stage') {
-  const container = document.getElementById(containerId);
-  if (!container) return;
+export function initPrado3D(containerOrId) {
+  const container =
+    typeof containerOrId === 'string' ? document.getElementById(containerOrId) : containerOrId;
+  if (!container || container.dataset.pradoInit === '1') return;
+  container.dataset.pradoInit = '1';
+
+  const width = container.clientWidth || 720;
+  const height = container.clientHeight || 460;
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+    });
   } catch {
     container.innerHTML =
-      '<div class="rig-fallback"><p>WebGL 3D preview is unavailable on this browser. Your expedition rides in Eduard’s white 4×4 Toyota Land Cruiser Prado 120 equipped with snorkel, recovery gear, heated camp kit, and Starlink.</p></div>';
+      '<div class="rig-fallback">3D preview requires WebGL. Use a modern browser to explore our Land Cruiser Prado 120.</div>';
     return;
   }
 
-  const scene = new THREE.Scene();
-  const width = container.clientWidth || 720;
-  const height = container.clientHeight || 480;
-
-  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 60);
-  camera.position.set(4.4, 2.15, 5.1);
-
-  renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(width, height);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  container.appendChild(renderer.domElement);
+  renderer.toneMappingExposure = 1.14;
+  renderer.domElement.style.display = 'block';
+  renderer.domElement.style.width = '100%';
+  renderer.domElement.style.height = '100%';
+  renderer.domElement.style.touchAction = 'none';
+  renderer.domElement.style.cursor = 'grab';
+  container.prepend(renderer.domElement);
 
-  // Apply real studio reflections so curved car paint gleams!
+  // Sleek loading progress badge while real Prado GLB streams in
+  const loaderEl = document.createElement('div');
+  loaderEl.className = 'rig-loader';
+  loaderEl.setAttribute('role', 'status');
+  loaderEl.innerHTML =
+    '<span class="rig-loader__dot"></span><span class="rig-loader__text">Loading Prado 120 3D…</span>';
+  container.appendChild(loaderEl);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x11100e);
+  scene.fog = new THREE.Fog(0x11100e, 14, 28);
   scene.environment = createStudioEnvironment(renderer);
+
+  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 60);
+  camera.position.set(3.95, 1.82, 4.45);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -504,686 +516,474 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
   controls.maxDistance = 10.5;
   controls.minPolarAngle = 0.2;
   controls.maxPolarAngle = Math.PI / 2 - 0.04;
-  controls.target.set(0, 1.05, 0);
+  controls.target.set(0, 1.0, 0);
   controls.autoRotate = true;
-  controls.autoRotateSpeed = 0.55;
+  controls.autoRotateSpeed = 0.42;
 
   let cameraTween = null;
   controls.addEventListener('start', () => {
-    cameraTween = null;
     controls.autoRotate = false;
+    cameraTween = null;
   });
 
-  /* Studio Sunset Lighting */
-  const hemi = new THREE.HemisphereLight(0xfff5e8, 0x2c241d, 0.9);
-  scene.add(hemi);
+  /* Lighting: Mangystau Golden-Hour Studio */
+  scene.add(new THREE.HemisphereLight(0xfff5e4, 0x3b2c1d, 0.85));
 
-  const sunKey = new THREE.DirectionalLight(0xffebd4, 2.2);
-  sunKey.position.set(7.5, 9.5, 6.5);
+  const sunKey = new THREE.DirectionalLight(0xfff1d6, 2.25);
+  sunKey.position.set(6.5, 9.5, 6.0);
   sunKey.castShadow = true;
-  sunKey.shadow.mapSize.set(1024, 1024);
+  sunKey.shadow.mapSize.set(2048, 2048);
   sunKey.shadow.camera.near = 2;
   sunKey.shadow.camera.far = 24;
-  const d = 4.6;
-  sunKey.shadow.camera.left = -d;
-  sunKey.shadow.camera.right = d;
-  sunKey.shadow.camera.top = d;
-  sunKey.shadow.camera.bottom = -d;
+  sunKey.shadow.camera.left = -4.5;
+  sunKey.shadow.camera.right = 4.5;
+  sunKey.shadow.camera.top = 4.5;
+  sunKey.shadow.camera.bottom = -4.5;
   sunKey.shadow.bias = -0.0005;
   scene.add(sunKey);
 
-  const skyFill = new THREE.DirectionalLight(0x9ec8eb, 0.75);
-  skyFill.position.set(-7, 5.5, -5);
-  scene.add(skyFill);
-
-  const canyonRim = new THREE.DirectionalLight(0xe4572e, 0.85);
-  canyonRim.position.set(-4.5, 2.2, 6.5);
+  const canyonRim = new THREE.DirectionalLight(0xe4572e, 0.82);
+  canyonRim.position.set(-6.5, 3.2, -5.0);
   scene.add(canyonRim);
 
-  /* Glossy Automotive PBR Materials */
+  const skyFill = new THREE.DirectionalLight(0x9bc4e8, 0.55);
+  skyFill.position.set(-5.0, 6.0, 4.5);
+  scene.add(skyFill);
+
+  /* Desert Turntable Plinth */
+  const plinth = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.4, 4.65, 0.14, 64),
+    new THREE.MeshStandardMaterial({ color: 0x262018, roughness: 0.94, metalness: 0.02 })
+  );
+  plinth.position.y = -0.07;
+  plinth.receiveShadow = true;
+  scene.add(plinth);
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(4.32, 4.4, 64),
+    new THREE.MeshBasicMaterial({ color: 0xe4572e, transparent: true, opacity: 0.42 })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.004;
+  scene.add(ring);
+
+  const groundPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(46, 46),
+    new THREE.MeshStandardMaterial({ color: 0x11100e, roughness: 1 })
+  );
+  groundPlane.rotation.x = -Math.PI / 2;
+  groundPlane.position.y = -0.14;
+  scene.add(groundPlane);
+
+  /* Shared Automotive Materials */
   const mats = {
-    bodyWhite: new THREE.MeshPhysicalMaterial({
-      color: 0xf6f4ef,
-      metalness: 0.14,
-      roughness: 0.2,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.1,
-      envMapIntensity: 1.15,
-    }),
-    silverCladding: new THREE.MeshPhysicalMaterial({
-      color: 0xc9c6be,
-      metalness: 0.42,
-      roughness: 0.3,
-      clearcoat: 0.65,
-      envMapIntensity: 1.0,
-    }),
-    matteBlack: new THREE.MeshStandardMaterial({ color: 0x1a1c19, metalness: 0.28, roughness: 0.68 }),
-    steelBumper: new THREE.MeshStandardMaterial({
-      color: 0x202220,
-      metalness: 0.68,
-      roughness: 0.36,
-      envMapIntensity: 1.1,
-    }),
-    chrome: new THREE.MeshStandardMaterial({
-      color: 0xf0f2f5,
-      metalness: 0.96,
-      roughness: 0.1,
-      envMapIntensity: 1.4,
-    }),
-    alloy: new THREE.MeshStandardMaterial({
-      color: 0xd9dde2,
-      metalness: 0.84,
-      roughness: 0.2,
+    paint: new THREE.MeshPhysicalMaterial({
+      color: 0xf4f3ee,
+      roughness: 0.21,
+      metalness: 0.09,
+      clearcoat: 0.95,
+      clearcoatRoughness: 0.08,
       envMapIntensity: 1.25,
-    }),
-    rubber: new THREE.MeshStandardMaterial({ color: 0x181918, metalness: 0.04, roughness: 0.88 }),
-    rubberDark: new THREE.MeshStandardMaterial({ color: 0x111211, metalness: 0.04, roughness: 0.94 }),
-    glassTint: new THREE.MeshPhysicalMaterial({
-      color: 0x0d1519,
-      metalness: 0.12,
-      roughness: 0.05,
-      transparent: true,
-      opacity: 0.86,
-      clearcoat: 1.0,
-      envMapIntensity: 1.5,
-    }),
-    glassClear: new THREE.MeshPhysicalMaterial({
-      color: 0xd6e8f2,
-      metalness: 0.06,
-      roughness: 0.04,
-      transparent: true,
-      opacity: 0.34,
-      clearcoat: 1.0,
-      envMapIntensity: 1.4,
-    }),
-    seatLeather: new THREE.MeshStandardMaterial({ color: 0x9b866d, metalness: 0.05, roughness: 0.65 }),
-    dashDark: new THREE.MeshStandardMaterial({ color: 0x242522, metalness: 0.12, roughness: 0.72 }),
-    engineMetal: new THREE.MeshStandardMaterial({ color: 0x868c94, metalness: 0.8, roughness: 0.28 }),
-    redAccent: new THREE.MeshPhysicalMaterial({
-      color: 0xdc321a,
-      metalness: 0.18,
-      roughness: 0.32,
-      clearcoat: 0.6,
-    }),
-    orangeAccent: new THREE.MeshStandardMaterial({ color: 0xe4572e, metalness: 0.18, roughness: 0.4 }),
-    sandTent: new THREE.MeshStandardMaterial({ color: 0xcab68f, metalness: 0.02, roughness: 0.86 }),
-    awningCanvas: new THREE.MeshStandardMaterial({
-      color: 0xe2d8c4,
-      metalness: 0.02,
-      roughness: 0.88,
       side: THREE.DoubleSide,
     }),
-    waterBlue: new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.1, roughness: 0.38 }),
-    fridgeSilver: new THREE.MeshStandardMaterial({ color: 0xa4adb8, metalness: 0.56, roughness: 0.3 }),
-    woodDrawer: new THREE.MeshStandardMaterial({ color: 0x7c5c3e, metalness: 0.05, roughness: 0.78 }),
-    headlight: new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      emissive: 0xfff5db,
-      emissiveIntensity: 0.35,
-      roughness: 0.06,
-      clearcoat: 1,
+    roofBoxWhite: new THREE.MeshPhysicalMaterial({
+      color: 0xf0eee8,
+      roughness: 0.18,
+      metalness: 0.06,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.1,
     }),
-    amberFog: new THREE.MeshPhysicalMaterial({
+    bullbarBlack: new THREE.MeshStandardMaterial({
+      color: 0x16171a,
+      roughness: 0.56,
+      metalness: 0.35,
+      side: THREE.DoubleSide,
+    }),
+    trimBlack: new THREE.MeshStandardMaterial({
+      color: 0x1b1d20,
+      roughness: 0.78,
+      metalness: 0.08,
+      side: THREE.DoubleSide,
+    }),
+    interiorDark: new THREE.MeshStandardMaterial({
+      color: 0x202226,
+      roughness: 0.85,
+      metalness: 0.04,
+      side: THREE.DoubleSide,
+    }),
+    chrome: new THREE.MeshStandardMaterial({
+      color: 0xdce1e7,
+      roughness: 0.13,
+      metalness: 0.92,
+      envMapIntensity: 1.35,
+      side: THREE.DoubleSide,
+    }),
+    alloy: new THREE.MeshStandardMaterial({
+      color: 0xcbd0d6,
+      roughness: 0.25,
+      metalness: 0.82,
+      envMapIntensity: 1.15,
+      side: THREE.DoubleSide,
+    }),
+    stepAlu: new THREE.MeshStandardMaterial({
+      color: 0x8a8f96,
+      roughness: 0.38,
+      metalness: 0.62,
+      side: THREE.DoubleSide,
+    }),
+    rubber: new THREE.MeshStandardMaterial({
+      color: 0x18191b,
+      roughness: 0.92,
+      metalness: 0.03,
+    }),
+    glass: new THREE.MeshPhysicalMaterial({
+      color: 0x0c1419,
+      roughness: 0.06,
+      metalness: 0.12,
+      transparent: true,
+      opacity: 0.78,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      envMapIntensity: 1.45,
+      side: THREE.DoubleSide,
+    }),
+    clearLens: new THREE.MeshPhysicalMaterial({
+      color: 0xf4f9ff,
+      roughness: 0.04,
+      metalness: 0.06,
+      transparent: true,
+      opacity: 0.22,
+      clearcoat: 1.0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    }),
+    headlightEmissive: new THREE.MeshStandardMaterial({
+      color: 0xf4f6f9,
+      emissive: 0xfff0cc,
+      emissiveIntensity: 0.2,
+      roughness: 0.14,
+      metalness: 0.85,
+      side: THREE.DoubleSide,
+    }),
+    tailRed: new THREE.MeshStandardMaterial({
+      color: 0xb81818,
+      emissive: 0xdc2626,
+      emissiveIntensity: 0.28,
+      roughness: 0.16,
+      metalness: 0.08,
+      side: THREE.DoubleSide,
+    }),
+    tailAmber: new THREE.MeshStandardMaterial({
+      color: 0xd98a1e,
+      emissive: 0xd97706,
+      emissiveIntensity: 0.15,
+      roughness: 0.18,
+      metalness: 0.08,
+      side: THREE.DoubleSide,
+    }),
+    amberFog: new THREE.MeshStandardMaterial({
       color: 0xf59e0b,
       emissive: 0xf59e0b,
       emissiveIntensity: 0.45,
-      roughness: 0.1,
-      clearcoat: 1,
+      roughness: 0.2,
     }),
     ledBar: new THREE.MeshStandardMaterial({
-      color: 0xf0f8ff,
-      emissive: 0xffffff,
+      color: 0xf8fafc,
+      emissive: 0xeef6ff,
       emissiveIntensity: 0.18,
-      roughness: 0.1,
+      roughness: 0.18,
     }),
-    tailRed: new THREE.MeshPhysicalMaterial({
-      color: 0xc81e1e,
-      emissive: 0xdc2626,
-      emissiveIntensity: 0.3,
-      roughness: 0.14,
-      clearcoat: 0.9,
+    redGear: new THREE.MeshStandardMaterial({
+      color: 0xd9381e,
+      roughness: 0.42,
+      metalness: 0.08,
     }),
-    plate: new THREE.MeshStandardMaterial({ map: makeLicensePlateTexture(), roughness: 0.4 }),
+    sandCanvas: new THREE.MeshStandardMaterial({
+      color: 0xcab087,
+      roughness: 0.88,
+      side: THREE.DoubleSide,
+    }),
+    fridgeWhite: new THREE.MeshStandardMaterial({
+      color: 0xd6d3cd,
+      roughness: 0.48,
+      metalness: 0.15,
+    }),
+    waterCan: new THREE.MeshStandardMaterial({
+      color: 0xe09f2d,
+      roughness: 0.48,
+    }),
+    drawerWood: new THREE.MeshStandardMaterial({
+      color: 0x2c2825,
+      roughness: 0.82,
+    }),
+    plate: new THREE.MeshStandardMaterial({
+      map: makePlateTexture(),
+      roughness: 0.35,
+      metalness: 0.1,
+    }),
+    engineLabel: new THREE.MeshStandardMaterial({
+      map: makeEngineLabelTexture(),
+      roughness: 0.42,
+      metalness: 0.22,
+    }),
   };
 
-  /* Mangystau Desert Plinth */
-  const plinthGroup = new THREE.Group();
-  const ground = new THREE.Mesh(
-    new THREE.CylinderGeometry(3.45, 3.68, 0.22, 64),
-    new THREE.MeshStandardMaterial({ map: makeDesertGroundTexture(), roughness: 0.92, metalness: 0.04 })
-  );
-  ground.position.y = -0.11;
-  ground.receiveShadow = true;
-  plinthGroup.add(ground);
-
-  const rockMat = new THREE.MeshStandardMaterial({ color: 0x6f6354, roughness: 0.94, flatShading: true });
-  [
-    [-2.5, 0.08, -1.6, 0.34],
-    [-2.8, 0.05, -1.2, 0.2],
-    [2.55, 0.09, -1.5, 0.3],
-    [2.2, 0.05, 1.9, 0.24],
-    [-2.35, 0.06, 1.75, 0.26],
-  ].forEach(([x, y, z, s], i) => {
-    const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 1), rockMat);
-    rock.position.set(x, y, z);
-    rock.scale.set(1.25, 0.52, 0.9);
-    rock.rotation.set(i * 0.4, i * 1.1, 0);
-    rock.castShadow = true;
-    rock.receiveShadow = true;
-    plinthGroup.add(rock);
-  });
-  scene.add(plinthGroup);
-
-  /* ========================================================================
-     CAR ROOT (Chassis + Vibrating Body Group for V6 Engine Idle/Rev!)
-     Orientation: Front = +Z, Rear = -Z, Left (Driver KZ) = +X, Right = -X
-     ======================================================================== */
+  /* Root Hierarchy */
   const carRoot = new THREE.Group();
   scene.add(carRoot);
 
-  // Chassis + Wheels stay planted on ground while `body` vibrates subtly when V6 runs!
-  const wheelsGroup = new THREE.Group();
-  carRoot.add(wheelsGroup);
+  // `body` vibrates subtly when engine runs; wheels stay planted on plinth
   const body = new THREE.Group();
   carRoot.add(body);
 
-  const addSmooth = (parent, w, h, d, r, mat, x, y, z, cast = true) => {
-    const m = new THREE.Mesh(roundedBox(w, h, d, r, 3), mat);
-    m.position.set(x, y, z);
-    m.castShadow = cast;
-    m.receiveShadow = true;
-    parent.add(m);
-    return m;
-  };
+  const wheelsGroup = new THREE.Group();
+  carRoot.add(wheelsGroup);
 
-  /* 1. LADDER CHASSIS, SUSPENSION & 4 SCULPTED OFF-ROAD WHEELS */
-  addSmooth(wheelsGroup, 0.13, 0.13, 3.85, 0.025, mats.matteBlack, -0.46, 0.44, 0);
-  addSmooth(wheelsGroup, 0.13, 0.13, 3.85, 0.025, mats.matteBlack, 0.46, 0.44, 0);
-  const skid = addSmooth(body, 0.88, 0.05, 0.66, 0.015, mats.alloy, 0, 0.43, 1.88);
-  skid.rotation.x = -0.36;
-
-  // Axles & orange off-road shocks
-  const axleGeo = new THREE.CylinderGeometry(0.048, 0.048, 1.62, 16);
-  axleGeo.rotateZ(Math.PI / 2);
-  [1.42, -1.32].forEach((zPos) => {
-    const axle = new THREE.Mesh(axleGeo, mats.matteBlack);
-    axle.position.set(0, 0.42, zPos);
-    wheelsGroup.add(axle);
-    [-0.58, 0.58].forEach((xPos) => {
-      const shock = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.34, 14), mats.orangeAccent);
-      shock.position.set(xPos, 0.58, zPos);
-      wheelsGroup.add(shock);
-    });
-  });
-
-  [
-    [0.87, 0.42, 1.42],
-    [-0.87, 0.42, 1.42],
-    [0.87, 0.42, -1.32],
-    [-0.87, 0.42, -1.32],
-  ].forEach(([x, y, z]) => {
-    const w = createSculptedWheel(mats);
-    w.position.set(x, y, z);
-    if (x < 0) w.rotation.y = Math.PI;
-    wheelsGroup.add(w);
-  });
-
-  // Floorpan
-  addSmooth(body, 1.58, 0.09, 3.28, 0.02, mats.matteBlack, 0, 0.54, -0.06);
-
-  /* 2. SCULPTED SMOOTH PRADO 120 BODY SHELL + ROUNDED WHEEL ARCHES */
-  // Sculpted tapered Prado 120 front fender profile (slopes gently toward crystal headlights!)
-  const fenderProfile = new THREE.Shape();
-  fenderProfile.moveTo(0.96, 0.72);
-  fenderProfile.lineTo(2.08, 0.72);
-  fenderProfile.quadraticCurveTo(2.14, 0.94, 2.08, 1.09);
-  fenderProfile.quadraticCurveTo(1.62, 1.18, 0.96, 1.21);
-  fenderProfile.closePath();
-  const fenderGeo = new THREE.ExtrudeGeometry(fenderProfile, {
-    depth: 0.24,
-    bevelEnabled: true,
-    bevelThickness: 0.055,
-    bevelSize: 0.045,
-    bevelSegments: 4,
-    curveSegments: 14,
-  });
-  fenderGeo.translate(0, 0, -0.12);
-  fenderGeo.rotateY(-Math.PI / 2);
-
-  [-1, 1].forEach((side) => {
-    // Sculpted Tapered Front Fender (tap -> opens hood!)
-    const fender = new THREE.Mesh(fenderGeo, mats.bodyWhite);
-    fender.position.set(side * 0.77, 0, 0);
-    fender.castShadow = true;
-    fender.receiveShadow = true;
-    tagInteractive(fender, 'hood');
-    body.add(fender);
-
-    // Smooth curved Prado 120 overfender wheel arches (front & rear!)
-    const fArch = createWheelArchFlare(mats.silverCladding);
-    fArch.position.set(side * 0.92, 0.48, 1.42);
-    tagInteractive(fArch, 'hood');
-    body.add(fArch);
-    const rArch = createWheelArchFlare(mats.silverCladding);
-    rArch.position.set(side * 0.92, 0.48, -1.32);
-    tagInteractive(rArch, 'trunk');
-    body.add(rArch);
-
-    // Tubular matte-black side running board / rock slider (tap -> doors!)
-    const step = addSmooth(body, 0.22, 0.065, 1.88, 0.025, mats.matteBlack, side * 0.93, 0.52, 0.06);
-    tagInteractive(step, 'doors');
-
-    // Sculpted rear quarter panel & lower silver Prado cladding
-    const rearQ = addSmooth(body, 0.24, 0.62, 1.4, 0.065, mats.bodyWhite, side * 0.82, 0.94, -1.36);
-    tagInteractive(rearQ, 'trunk');
-    const sill = addSmooth(body, 0.16, 0.14, 1.86, 0.035, mats.silverCladding, side * 0.85, 0.62, 0.06);
-    tagInteractive(sill, 'doors');
-
-    // Tinted rear cargo window + smooth C & D pillars
-    const cargoWin = addSmooth(body, 0.06, 0.48, 1.04, 0.015, mats.glassTint, side * 0.87, 1.47, -1.32, false);
-    tagInteractive(cargoWin, 'trunk');
-    addSmooth(body, 0.11, 0.58, 0.16, 0.035, mats.bodyWhite, side * 0.84, 1.48, -0.76);
-    const dPillar = addSmooth(body, 0.11, 0.58, 0.18, 0.035, mats.bodyWhite, side * 0.84, 1.48, -1.94);
-    dPillar.rotation.x = 0.08;
-
-    // B pillar & raked A pillar
-    const bPillar = addSmooth(body, 0.09, 0.6, 0.11, 0.025, mats.matteBlack, side * 0.85, 1.47, 0.08);
-    tagInteractive(bPillar, 'doors');
-    const aPillar = addSmooth(body, 0.095, 0.68, 0.095, 0.032, mats.bodyWhite, side * 0.84, 1.45, 0.86);
-    aPillar.rotation.x = -0.46;
-  });
-
-  // Smooth Rounded Prado Roof Shell (beveled edges catch softbox reflections!)
-  const roofShell = addSmooth(body, 1.74, 0.11, 2.74, 0.05, mats.bodyWhite, 0, 1.78, -0.64);
-  tagInteractive(roofShell, 'roof');
-  // Subtle roof lip spoiler at rear
-  addSmooth(body, 1.66, 0.08, 0.2, 0.035, mats.bodyWhite, 0, 1.79, -2.01);
-
-  // Raked glossy front windshield
-  const windshield = addSmooth(body, 1.6, 0.66, 0.04, 0.012, mats.glassClear, 0, 1.46, 0.86, false);
-  windshield.rotation.x = -0.46;
-
-  /* 3. SCULPTED PRADO 120 FRONT FACE, GRILLE, CRYSTAL HEADLIGHTS & TUBULAR BULLBAR */
-  const frontLightsGroup = new THREE.Group();
-  body.add(frontLightsGroup);
-
-  addSmooth(frontLightsGroup, 1.56, 0.44, 0.12, 0.03, mats.matteBlack, 0, 0.92, 2.09);
-  // Rounded chrome Prado grille frame + 5 signature vertical chrome slats + Toyota oval emblem
-  addSmooth(frontLightsGroup, 0.88, 0.31, 0.07, 0.025, mats.chrome, 0, 0.99, 2.15);
-  addSmooth(frontLightsGroup, 0.78, 0.23, 0.08, 0.018, mats.matteBlack, 0, 0.99, 2.165);
-  for (let g = -2; g <= 2; g++) {
-    addSmooth(frontLightsGroup, 0.034, 0.22, 0.085, 0.01, mats.chrome, g * 0.145, 0.99, 2.18);
-  }
-  const emblem = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.012, 10, 24), mats.chrome);
-  emblem.scale.set(1.35, 0.9, 1);
-  emblem.position.set(0, 0.99, 2.225);
-  frontLightsGroup.add(emblem);
-
-  // Sculpted wrapped crystal headlights with internal projector lenses
-  [-1, 1].forEach((side) => {
-    addSmooth(frontLightsGroup, 0.36, 0.23, 0.13, 0.045, mats.headlight, side * 0.64, 1.0, 2.13);
-    addSmooth(frontLightsGroup, 0.13, 0.21, 0.15, 0.04, mats.amberFog, side * 0.85, 1.0, 2.08);
-  });
-
-  // Heavy-Duty Matte-Black Steel ARB Bullbar with REAL Curved Tubular Hoops!
-  addSmooth(frontLightsGroup, 1.94, 0.26, 0.28, 0.045, mats.steelBumper, 0, 0.68, 2.22);
-  addSmooth(frontLightsGroup, 0.96, 0.14, 0.28, 0.03, mats.steelBumper, 0, 0.56, 2.23);
-
-  // Curved Center Bullbar Hoop (TubeGeometry!)
-  const centerHoopCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-0.46, 0.76, 2.28),
-    new THREE.Vector3(-0.42, 1.12, 2.3),
-    new THREE.Vector3(0, 1.17, 2.31),
-    new THREE.Vector3(0.42, 1.12, 2.3),
-    new THREE.Vector3(0.46, 0.76, 2.28),
-  ]);
-  const centerHoop = new THREE.Mesh(new THREE.TubeGeometry(centerHoopCurve, 28, 0.03, 12, false), mats.steelBumper);
-  centerHoop.castShadow = true;
-  frontLightsGroup.add(centerHoop);
-
-  // Curved Side Headlight Guard Hoops
-  [-1, 1].forEach((side) => {
-    const wingCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(side * 0.44, 1.04, 2.29),
-      new THREE.Vector3(side * 0.86, 1.02, 2.26),
-      new THREE.Vector3(side * 0.96, 0.95, 2.14),
-      new THREE.Vector3(side * 0.95, 0.74, 2.12),
-    ]);
-    const wing = new THREE.Mesh(new THREE.TubeGeometry(wingCurve, 20, 0.024, 10, false), mats.steelBumper);
-    wing.castShadow = true;
-    frontLightsGroup.add(wing);
-
-    // Iconic Round Amber Fog Lamps with Chrome Bezel
-    const fogBody = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.085, 0.09, 24), mats.matteBlack);
-    fogBody.rotation.x = Math.PI / 2;
-    fogBody.position.set(side * 0.24, 0.89, 2.27);
-    frontLightsGroup.add(fogBody);
-    const fogRing = new THREE.Mesh(new THREE.TorusGeometry(0.102, 0.012, 10, 24), mats.chrome);
-    fogRing.position.set(side * 0.24, 0.89, 2.315);
-    frontLightsGroup.add(fogRing);
-    const fogLens = new THREE.Mesh(new THREE.CylinderGeometry(0.094, 0.094, 0.025, 24), mats.amberFog);
-    fogLens.rotation.x = Math.PI / 2;
-    fogLens.position.set(side * 0.24, 0.89, 2.315);
-    frontLightsGroup.add(fogLens);
-
-    // Red recovery shackles
-    addSmooth(frontLightsGroup, 0.055, 0.085, 0.085, 0.015, mats.redAccent, side * 0.52, 0.56, 2.34);
-  });
-
-  // Kazakhstan Plate on Front Bumper (BoxGeometry for crisp 0..1 UVs!)
-  const frontPlate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.11, 0.02), mats.plate);
-  frontPlate.position.set(0, 0.67, 2.37);
-  frontLightsGroup.add(frontPlate);
-  tagInteractive(frontLightsGroup, 'lights');
-
-  // Sculpted Rear Bumper, Chrome Tailpipe & Vertical Prado Tail Lights
-  const rearBumper = addSmooth(body, 1.9, 0.23, 0.24, 0.055, mats.silverCladding, 0, 0.65, -2.14);
-  tagInteractive(rearBumper, 'trunk');
-  [-1, 1].forEach((side) => {
-    const tl = addSmooth(body, 0.17, 0.44, 0.1, 0.035, mats.tailRed, side * 0.82, 1.03, -2.07);
-    const ti = addSmooth(body, 0.15, 0.1, 0.11, 0.025, mats.amberFog, side * 0.82, 1.09, -2.08);
-    tagInteractive(tl, 'lights');
-    tagInteractive(ti, 'lights');
-  });
-
-  // Chrome Exhaust Tailpipe under rear-right (-X) bumper
-  const exhaustCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-0.56, 0.47, -1.75),
-    new THREE.Vector3(-0.62, 0.44, -2.12),
-    new THREE.Vector3(-0.64, 0.42, -2.26),
-  ]);
-  const tailpipe = new THREE.Mesh(new THREE.TubeGeometry(exhaustCurve, 14, 0.038, 14, false), mats.chrome);
-  body.add(tailpipe);
-
-  /* 4. DETAILED 4-GUEST EXPEDITION CABIN */
-  const cabin = new THREE.Group();
-  body.add(cabin);
-  addSmooth(cabin, 1.54, 0.32, 0.44, 0.06, mats.dashDark, 0, 1.02, 0.78);
-  addSmooth(cabin, 0.28, 0.26, 0.96, 0.05, mats.dashDark, 0, 0.78, 0.34);
-  // Instrument cluster hood + center screen
-  addSmooth(cabin, 0.42, 0.12, 0.24, 0.04, mats.dashDark, 0.42, 1.18, 0.78);
-  addSmooth(cabin, 0.24, 0.14, 0.04, 0.01, mats.glassTint, 0, 1.08, 0.56);
-  // Steering wheel (KZ Left-Hand Drive = +X)
-  const sw = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.022, 12, 28), mats.matteBlack);
-  sw.position.set(0.42, 1.12, 0.55);
-  sw.rotation.x = 0.38;
-  cabin.add(sw);
-  // 4 Contoured Leather/Tan Expedition Seats
-  [
-    [0.42, 0.18],
-    [-0.42, 0.18],
-    [0.42, -0.58],
-    [-0.42, -0.58],
-  ].forEach(([sx, sz]) => {
-    addSmooth(cabin, 0.48, 0.14, 0.48, 0.045, mats.seatLeather, sx, 0.74, sz);
-    const back = addSmooth(cabin, 0.46, 0.54, 0.13, 0.045, mats.seatLeather, sx, 1.05, sz - 0.2);
-    back.rotation.x = -0.14;
-    addSmooth(cabin, 0.24, 0.17, 0.095, 0.035, mats.seatLeather, sx, 1.39, sz - 0.25);
-  });
-
-  /* 5. DETAILED 4.0L V6 ENGINE BAY + SPINNING RADIATOR FAN! */
-  const engineBay = new THREE.Group();
-  engineBay.position.y = 0.08;
-  body.add(engineBay);
-  addSmooth(engineBay, 1.24, 0.06, 1.0, 0.015, mats.matteBlack, 0, 0.62, 1.56);
-  // V6 Block + Sculpted Valve Covers
-  addSmooth(engineBay, 0.6, 0.34, 0.64, 0.05, mats.engineMetal, 0, 0.84, 1.52);
-  addSmooth(engineBay, 0.48, 0.09, 0.52, 0.035, mats.dashDark, 0, 1.04, 1.52);
-  addSmooth(engineBay, 0.32, 0.025, 0.09, 0.008, mats.orangeAccent, 0, 1.09, 1.52);
-  [-0.23, 0.23].forEach((ix) => {
-    const bank = addSmooth(engineBay, 0.13, 0.16, 0.52, 0.03, mats.alloy, ix, 0.94, 1.52);
-    bank.rotation.z = Math.sign(ix) * -0.35;
-  });
-  // Expedition Red-Top Battery
-  addSmooth(engineBay, 0.25, 0.2, 0.19, 0.02, mats.matteBlack, 0.44, 0.78, 1.72);
-  addSmooth(engineBay, 0.25, 0.045, 0.19, 0.015, mats.redAccent, 0.44, 0.89, 1.72);
-  // Air filter box + intake pipe to Safari Snorkel
-  addSmooth(engineBay, 0.25, 0.22, 0.28, 0.03, mats.matteBlack, -0.44, 0.82, 1.62);
-  // Radiator & Spinning Cooling Fan
-  addSmooth(engineBay, 1.05, 0.36, 0.07, 0.02, mats.alloy, 0, 0.82, 1.98);
+  // Articulated pivot references (populated once GLB loads)
+  let doorFL = null;
+  let doorRL = null;
+  let doorFR = null;
+  let doorRR = null;
+  let hoodPivot = null;
+  let trunkPivot = null;
   const fanGroup = new THREE.Group();
-  fanGroup.position.set(0, 0.84, 1.9);
-  const fanHub = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 14), mats.matteBlack);
+
+  /* ==========================================================================
+     Expedition Accessories + Under-Hood Fan + Camp Drawers (Attached to `body`)
+     ========================================================================== */
+
+  // 1. Dark Undercarriage & Inner Wheel-Arch Tubs (encloses rear/front arches cleanly)
+  const underChassis = new THREE.Mesh(
+    new THREE.BoxGeometry(1.52, 0.12, 3.85),
+    mats.bullbarBlack
+  );
+  underChassis.position.set(0, 0.36, 0.02);
+  underChassis.castShadow = true;
+  body.add(underChassis);
+
+  const archTubGeo = new THREE.CylinderGeometry(0.47, 0.47, 0.36, 24, 1, false, 0, Math.PI);
+  archTubGeo.rotateZ(Math.PI / 2);
+  [
+    [0.72, 0.41, 1.545],
+    [-0.72, 0.41, 1.545],
+    [0.72, 0.41, -1.239],
+    [-0.72, 0.41, -1.239],
+  ].forEach(([x, y, z]) => {
+    const tub = new THREE.Mesh(archTubGeo, mats.trimBlack);
+    tub.position.set(x, y, z);
+    body.add(tub);
+  });
+
+  // 2. Matte-Black Steel Expedition Bullbar + Amber Fog Lamps + Recovery Shackles + Front Plate
+  const bullbarGroup = new THREE.Group();
+  body.add(bullbarGroup);
+  // Central low steel bumper bar (hugs below the chrome Toyota grille)
+  addRounded(bullbarGroup, 1.66, 0.18, 0.14, 0.04, mats.bullbarBlack, 0, 0.56, 2.41);
+  addRounded(bullbarGroup, 1.12, 0.1, 0.12, 0.03, mats.bullbarBlack, 0, 0.44, 2.38);
+  // Subtle lower skid plate
+  const skid = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.035, 0.42), mats.stepAlu);
+  skid.position.set(0, 0.38, 2.22);
+  skid.rotation.x = 0.32;
+  bullbarGroup.add(skid);
+  // Tubular A-bar loop in front of grille (kept clean so Toyota badge shines through!)
+  addTube(
+    bullbarGroup,
+    [
+      [-0.44, 0.62, 2.45],
+      [-0.36, 0.94, 2.45],
+      [0, 0.97, 2.46],
+      [0.36, 0.94, 2.45],
+      [0.44, 0.62, 2.45],
+    ],
+    0.028,
+    mats.bullbarBlack
+  );
+  // Wing protection loops
+  [-1, 1].forEach((side) => {
+    addTube(
+      bullbarGroup,
+      [
+        [side * 0.44, 0.62, 2.45],
+        [side * 0.78, 0.62, 2.39],
+        [side * 0.87, 0.61, 2.18],
+      ],
+      0.022,
+      mats.bullbarBlack
+    );
+    // Red steel recovery shackles
+    addRounded(bullbarGroup, 0.055, 0.095, 0.055, 0.014, mats.redGear, side * 0.36, 0.47, 2.46);
+    // Dual Amber Round Off-Road Fog Lamps
+    const housing = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.088, 0.088, 0.065, 22),
+      mats.bullbarBlack
+    );
+    housing.rotation.x = Math.PI / 2;
+    housing.position.set(side * 0.25, 0.75, 2.46);
+    bullbarGroup.add(housing);
+    const lens = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.074, 0.074, 0.02, 22),
+      mats.amberFog
+    );
+    lens.rotation.x = Math.PI / 2;
+    lens.position.set(side * 0.25, 0.75, 2.495);
+    bullbarGroup.add(lens);
+  });
+  // Front Kazakhstan Plate (KZ 543 KBA 12)
+  const frontPlate = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.115, 0.012), mats.plate);
+  frontPlate.position.set(0, 0.56, 2.485);
+  bullbarGroup.add(frontPlate);
+  tagInteractive(bullbarGroup, 'lights');
+
+  // 3. Raised Black Safari Snorkel along Passenger (-X) Fender & A-Pillar
+  const snorkelGroup = new THREE.Group();
+  body.add(snorkelGroup);
+  addTube(
+    snorkelGroup,
+    [
+      [-0.935, 1.07, 1.38],
+      [-0.945, 1.15, 1.02],
+      [-0.92, 1.24, 0.82],
+      [-0.84, 1.52, 0.62],
+      [-0.78, 1.78, 0.48],
+    ],
+    0.044,
+    mats.bullbarBlack
+  );
+  addRounded(snorkelGroup, 0.105, 0.125, 0.15, 0.025, mats.bullbarBlack, -0.78, 1.82, 0.52);
+  tagInteractive(snorkelGroup, 'hood');
+
+  // 4. Under-Hood V6 4.0L Engine Cover + Spinning Cooling Fan + Battery (augments real engine_bay)
+  const engineAug = new THREE.Group();
+  body.add(engineAug);
+  const engCover = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.05, 0.48), mats.engineLabel);
+  engCover.position.set(0.03, 1.11, 1.54);
+  engineAug.add(engCover);
+  // Expedition battery & air intake box
+  addRounded(engineAug, 0.22, 0.18, 0.28, 0.02, mats.trimBlack, 0.48, 1.02, 1.62);
+  addRounded(engineAug, 0.05, 0.03, 0.05, 0.008, mats.redGear, 0.53, 1.12, 1.54);
+  addRounded(engineAug, 0.24, 0.17, 0.28, 0.02, mats.bullbarBlack, -0.46, 1.02, 1.52);
+  // Spinning cooling fan behind radiator
+  fanGroup.position.set(0, 0.94, 1.94);
+  engineAug.add(fanGroup);
+  const fanHub = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.048, 0.048, 0.045, 16),
+    mats.alloy
+  );
   fanHub.rotation.x = Math.PI / 2;
   fanGroup.add(fanHub);
-  for (let b = 0; b < 6; b++) {
-    const blade = new THREE.Mesh(roundedBox(0.045, 0.28, 0.015, 0.005, 1), mats.orangeAccent);
-    blade.rotation.z = (b * Math.PI) / 3;
+  for (let i = 0; i < 6; i++) {
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.18, 0.012), mats.bullbarBlack);
+    const ang = (i / 6) * Math.PI * 2;
+    blade.position.set(Math.cos(ang) * 0.105, Math.sin(ang) * 0.105, 0);
+    blade.rotation.z = ang + 0.35;
     fanGroup.add(blade);
   }
-  engineBay.add(fanGroup);
-  tagInteractive(engineBay, 'engine');
+  tagInteractive(engineAug, 'engine');
 
-  /* 6. DETAILED TRUNK CAMPING GEAR & FIELD KITCHEN */
-  const cargo = new THREE.Group();
-  body.add(cargo);
-  addSmooth(cargo, 1.38, 0.24, 0.96, 0.03, mats.woodDrawer, 0, 0.72, -1.42);
-  addSmooth(cargo, 0.64, 0.18, 0.04, 0.012, mats.matteBlack, -0.34, 0.72, -1.91);
-  addSmooth(cargo, 0.64, 0.18, 0.04, 0.012, mats.matteBlack, 0.34, 0.72, -1.91);
-  addSmooth(cargo, 0.18, 0.03, 0.05, 0.01, mats.chrome, -0.34, 0.74, -1.93);
-  addSmooth(cargo, 0.18, 0.03, 0.05, 0.01, mats.chrome, 0.34, 0.74, -1.93);
+  // 5. Rear Cargo Bay Camp Setup (revealed when real side-hinged tailgate opens!)
+  const campCargo = new THREE.Group();
+  body.add(campCargo);
+  // Dual heavy-duty expedition drawers
+  addRounded(campCargo, 1.18, 0.25, 0.82, 0.02, mats.drawerWood, 0, 0.86, -1.42);
+  addRounded(campCargo, 0.54, 0.19, 0.04, 0.01, mats.trimBlack, -0.29, 0.86, -1.84);
+  addRounded(campCargo, 0.54, 0.19, 0.04, 0.01, mats.trimBlack, 0.29, 0.86, -1.84);
+  addRounded(campCargo, 0.14, 0.026, 0.03, 0.006, mats.alloy, -0.29, 0.88, -1.87);
+  addRounded(campCargo, 0.14, 0.026, 0.03, 0.006, mats.alloy, 0.29, 0.88, -1.87);
+  // 12V Expedition Fridge on left drawer
+  addRounded(campCargo, 0.44, 0.36, 0.62, 0.03, mats.fridgeWhite, -0.32, 1.17, -1.44);
+  addRounded(campCargo, 0.45, 0.045, 0.63, 0.015, mats.bullbarBlack, -0.32, 1.35, -1.44);
+  // Rolled desert tents + 20L water jerrycan on right drawer
+  const tentRoll = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.11, 0.11, 0.54, 16),
+    mats.sandCanvas
+  );
+  tentRoll.rotation.x = Math.PI / 2;
+  tentRoll.position.set(0.24, 1.09, -1.46);
+  campCargo.add(tentRoll);
+  const tentRoll2 = tentRoll.clone();
+  tentRoll2.position.set(0.45, 1.09, -1.46);
+  campCargo.add(tentRoll2);
+  addRounded(campCargo, 0.16, 0.28, 0.26, 0.025, mats.waterCan, 0.32, 1.31, -1.45);
+  tagInteractive(campCargo, 'trunk');
 
-  // 12V Expedition Fridge
-  addSmooth(cargo, 0.46, 0.42, 0.64, 0.04, mats.fridgeSilver, 0.4, 1.05, -1.42);
-  addSmooth(cargo, 0.48, 0.06, 0.66, 0.025, mats.matteBlack, 0.4, 1.27, -1.42);
-
-  // Rolled Desert Tents & Warm Sleeping Bags
-  const tentGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.66, 20);
-  tentGeo.rotateX(Math.PI / 2);
-  [
-    [-0.18, 0.96, mats.sandTent],
-    [-0.42, 0.96, mats.orangeAccent],
-    [-0.3, 1.15, mats.sandTent],
-  ].forEach(([tx, ty, m]) => {
-    const t = new THREE.Mesh(tentGeo, m);
-    t.position.set(tx, ty, -1.42);
-    t.castShadow = true;
-    cargo.add(t);
+  // 6. Roof Expedition Rack Crossbars, White Roof Box, Red Sand Tracks, Starlink & LED Bar
+  // Mounted directly onto the Prado 120's real factory roof rails (y ≈ 1.80)
+  const roofGear = new THREE.Group();
+  body.add(roofGear);
+  [-1.38, -0.68, 0.02, 0.48].forEach((zPos) => {
+    addRounded(roofGear, 1.24, 0.032, 0.055, 0.01, mats.bullbarBlack, 0, 1.815, zPos);
   });
 
-  // 20L Water Jerrycan & 220V Power Station
-  addSmooth(cargo, 0.22, 0.34, 0.3, 0.035, mats.waterBlue, -0.52, 1.01, -1.72);
-  addSmooth(cargo, 0.24, 0.22, 0.24, 0.03, mats.orangeAccent, 0.02, 0.95, -1.74);
+  // Aerodynamic White Thule-Style Roof Cargo Box (left/center-left)
+  addRounded(roofGear, 0.72, 0.27, 1.72, 0.09, mats.roofBoxWhite, -0.18, 1.96, -0.58);
+  addRounded(roofGear, 0.73, 0.035, 1.66, 0.015, mats.bullbarBlack, -0.18, 1.87, -0.58);
 
-  /* 7. CURVED SAFARI SNORKEL + EXPEDITION ROOF RACK + AERODYNAMIC BOX + STARLINK + RED BOARDS */
-  const snorkelCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-0.95, 1.12, 1.52),
-    new THREE.Vector3(-0.97, 1.17, 1.08),
-    new THREE.Vector3(-0.95, 1.48, 0.85),
-    new THREE.Vector3(-0.94, 1.82, 0.72),
-  ]);
-  const snorkelTube = new THREE.Mesh(new THREE.TubeGeometry(snorkelCurve, 24, 0.042, 12, false), mats.matteBlack);
-  snorkelTube.castShadow = true;
-  body.add(snorkelTube);
-  addSmooth(body, 0.13, 0.14, 0.2, 0.035, mats.matteBlack, -0.94, 1.84, 0.72);
+  // Dual Canyon-Red Maxtrax Recovery Boards (right side of roof)
+  addRounded(roofGear, 0.3, 0.045, 1.06, 0.015, mats.redGear, 0.37, 1.855, -0.82);
+  addRounded(roofGear, 0.3, 0.045, 1.06, 0.015, mats.redGear, 0.37, 1.902, -0.82);
 
-  // Roof Rack & Expedition Gear Group (clickable -> Roof & Starlink)
-  const roofGroup = new THREE.Group();
-  body.add(roofGroup);
-  [-0.74, 0.74].forEach((rx) => {
-    addSmooth(roofGroup, 0.05, 0.055, 2.38, 0.018, mats.matteBlack, rx, 1.87, -0.66);
-  });
-  for (let rz = -1.8; rz <= 0.5; rz += 0.46) {
-    addSmooth(roofGroup, 1.52, 0.035, 0.045, 0.012, mats.matteBlack, 0, 1.86, rz);
-  }
-  // Full-width Curved LED Light Bar
-  addSmooth(roofGroup, 1.28, 0.075, 0.085, 0.025, mats.matteBlack, 0, 1.9, 0.54);
-  addSmooth(roofGroup, 1.2, 0.045, 0.025, 0.01, mats.ledBar, 0, 1.9, 0.585, false);
+  // Starlink Satellite Dish (rear roof corner)
+  const starlinkMount = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.022, 0.028, 0.09, 12),
+    mats.alloy
+  );
+  starlinkMount.position.set(0.36, 1.86, -1.56);
+  roofGear.add(starlinkMount);
+  addRounded(roofGear, 0.34, 0.025, 0.44, 0.02, mats.roofBoxWhite, 0.36, 1.92, -1.56, 0.08, 0, 0);
 
-  // Aerodynamic Sculpted Thule-Style Roof Cargo Box (curved profile!)
-  const boxShape = new THREE.Shape();
-  boxShape.moveTo(-0.84, 0);
-  boxShape.lineTo(0.84, 0);
-  boxShape.quadraticCurveTo(0.86, 0.14, 0.62, 0.23);
-  boxShape.quadraticCurveTo(0.1, 0.31, -0.62, 0.26);
-  boxShape.quadraticCurveTo(-0.86, 0.2, -0.84, 0);
-  const roofBoxGeo = new THREE.ExtrudeGeometry(boxShape, {
-    depth: 0.68,
-    bevelEnabled: true,
-    bevelThickness: 0.06,
-    bevelSize: 0.055,
-    bevelSegments: 4,
-    curveSegments: 14,
-  });
-  roofBoxGeo.center();
-  roofBoxGeo.rotateY(Math.PI / 2);
-  const roofBox = new THREE.Mesh(roofBoxGeo, mats.bodyWhite);
-  roofBox.position.set(0.24, 2.04, -0.58);
-  roofBox.castShadow = true;
-  roofBox.receiveShadow = true;
-  roofGroup.add(roofBox);
-  addSmooth(roofGroup, 0.78, 0.045, 1.66, 0.02, mats.matteBlack, 0.24, 1.92, -0.58);
+  // Full-Width Roof LED Trail Light Bar
+  const ledGroup = new THREE.Group();
+  body.add(ledGroup);
+  addRounded(ledGroup, 1.08, 0.068, 0.078, 0.018, mats.bullbarBlack, 0, 1.86, 0.56);
+  const ledStrip = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.038, 0.016), mats.ledBar);
+  ledStrip.position.set(0, 1.86, 0.602);
+  ledGroup.add(ledStrip);
+  tagInteractive(ledGroup, 'lights');
+  tagInteractive(roofGear, 'roof');
 
-  // Starlink Satellite Dish on Roof Rack
-  const starlinkGroup = new THREE.Group();
-  starlinkGroup.position.set(-0.38, 1.9, -1.32);
-  const slPole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.22, 12), mats.matteBlack);
-  slPole.position.y = 0.11;
-  starlinkGroup.add(slPole);
-  const dish = addSmooth(starlinkGroup, 0.44, 0.032, 0.34, 0.014, mats.bodyWhite, 0, 0.25, 0);
-  dish.rotation.x = 0.28;
-  dish.rotation.z = -0.12;
-  roofGroup.add(starlinkGroup);
-
-  // Red Maxtrax Recovery Sand Tracks on Right (-X) Side
-  addSmooth(roofGroup, 0.055, 0.32, 1.02, 0.02, mats.redAccent, -0.95, 1.46, -1.32);
-  for (let t = -0.38; t <= 0.38; t += 0.19) {
-    addSmooth(roofGroup, 0.068, 0.24, 0.05, 0.012, mats.matteBlack, -0.955, 1.46, -1.32 + t);
-  }
-  tagInteractive(roofGroup, 'roof');
-
-  /* 8. HINGED INTERACTIVE MECHANISMS (FIXED OUTWARD DOORS + TAP RAYCAST!) */
-  // 8A. Sculpted Sloped Hood Pivot (hinged at windshield cowl z = 0.98, y = 1.22)
-  const hoodPivot = new THREE.Group();
-  hoodPivot.position.set(0, 1.22, 0.98);
-  body.add(hoodPivot);
-
-  const hoodShape = new THREE.Shape();
-  hoodShape.moveTo(0, 0);
-  hoodShape.lineTo(1.12, -0.05);
-  hoodShape.quadraticCurveTo(1.18, -0.09, 1.15, -0.13);
-  hoodShape.lineTo(0, -0.07);
-  hoodShape.closePath();
-  const hoodGeo = new THREE.ExtrudeGeometry(hoodShape, {
-    depth: 1.22,
-    bevelEnabled: true,
-    bevelThickness: 0.05,
-    bevelSize: 0.035,
-    bevelSegments: 4,
-  });
-  hoodGeo.translate(0, 0, -0.61);
-  hoodGeo.rotateY(-Math.PI / 2);
-  const hoodMesh = new THREE.Mesh(hoodGeo, mats.bodyWhite);
-  hoodMesh.castShadow = true;
-  hoodMesh.receiveShadow = true;
-  hoodPivot.add(hoodMesh);
-  // Signature Prado 120 sculpted hood center power dome
-  const dome = addSmooth(hoodPivot, 0.64, 0.055, 0.94, 0.025, mats.bodyWhite, 0, 0.02, 0.5);
-  dome.rotation.x = 0.045;
-  tagInteractive(hoodPivot, 'hood');
-
-  // 8B. 4 Sculpted Outward-Opening Doors (FIXED ROTATION SIGN!)
-  function makeDoor(side, isFront) {
-    const doorLen = isFront ? 0.94 : 0.86;
-    const hingeZ = isFront ? 0.96 : 0.03;
-    const pivot = new THREE.Group();
-    pivot.position.set(side * 0.87, 0.96, hingeZ);
-    body.add(pivot);
-
-    // Sculpted lower white painted door panel
-    addSmooth(pivot, 0.085, 0.62, doorLen, 0.03, mats.bodyWhite, 0, 0, -doorLen / 2);
-    // Silver lower body cladding
-    addSmooth(pivot, 0.105, 0.18, doorLen - 0.02, 0.025, mats.silverCladding, side * 0.015, -0.2, -doorLen / 2);
-    // Glass window
-    addSmooth(
-      pivot,
-      0.04,
-      0.5,
-      doorLen - 0.08,
-      0.01,
-      isFront ? mats.glassClear : mats.glassTint,
-      0,
-      0.52,
-      -doorLen / 2,
-      false
-    );
-    // Smooth window frame rails
-    addSmooth(pivot, 0.065, 0.055, doorLen, 0.022, mats.bodyWhite, 0, 0.79, -doorLen / 2);
-    addSmooth(pivot, 0.06, 0.52, 0.055, 0.018, mats.matteBlack, 0, 0.52, -doorLen + 0.028);
-    // Chrome exterior door handle
-    addSmooth(pivot, 0.045, 0.045, 0.15, 0.016, mats.chrome, side * 0.045, 0.18, -doorLen + 0.16);
-    // Sculpted rounded side wing mirror
-    if (isFront) {
-      addSmooth(pivot, 0.2, 0.145, 0.11, 0.045, mats.bodyWhite, side * 0.14, 0.34, -0.14);
-    }
-    tagInteractive(pivot, 'doors');
-    return pivot;
-  }
-
-  const doorFL = makeDoor(1, true);
-  const doorFR = makeDoor(-1, true);
-  const doorRL = makeDoor(1, false);
-  const doorRR = makeDoor(-1, false);
-
-  // 8C. Authentic Side-Hinged Prado Swing-Out Tailgate + Full-Size Spare Wheel
-  const trunkPivot = new THREE.Group();
-  trunkPivot.position.set(-0.78, 1.15, -2.06);
-  body.add(trunkPivot);
-  addSmooth(trunkPivot, 1.56, 0.62, 0.11, 0.04, mats.bodyWhite, 0.78, -0.22, 0);
-  addSmooth(trunkPivot, 1.42, 0.52, 0.05, 0.015, mats.glassTint, 0.78, 0.34, 0.01, false);
-  addSmooth(trunkPivot, 1.56, 0.085, 0.1, 0.03, mats.bodyWhite, 0.78, 0.62, 0);
-  const rearPlate = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.1, 0.02), mats.plate);
-  rearPlate.position.set(0.44, -0.24, -0.065);
-  trunkPivot.add(rearPlate);
-  const spare = createSculptedWheel(mats);
-  spare.rotation.y = Math.PI / 2;
-  spare.position.set(1.06, -0.04, -0.22);
-  trunkPivot.add(spare);
-  tagInteractive(trunkPivot, 'trunk');
-
-  // 8D. Deployable Left-Side Awning (+X roof rail)
-  const awningCase = addSmooth(body, 0.11, 0.11, 2.15, 0.03, mats.matteBlack, 0.85, 1.87, -0.66);
+  // 7. Side Awning Casing (+X side) & Deployable 2.4m Desert Canopy + Telescopic Legs
+  const awningCase = addRounded(body, 0.1, 0.11, 2.08, 0.02, mats.bullbarBlack, 0.67, 1.83, -0.45);
   tagInteractive(awningCase, 'awning');
 
   const awningGroup = new THREE.Group();
-  awningGroup.position.set(0.89, 1.87, -0.66);
+  awningGroup.position.set(0.71, 1.83, -0.45);
   body.add(awningGroup);
-  const awningCanopy = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.025, 2.08), mats.awningCanvas);
+  const awningCanopy = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.024, 2.06), mats.sandCanvas);
   awningCanopy.position.set(0.975, 0, 0);
   awningCanopy.castShadow = true;
   awningGroup.add(awningCanopy);
-  const awningBar = addSmooth(awningGroup, 0.055, 0.06, 2.12, 0.018, mats.alloy, 1.95, 0, 0);
-  const pole1 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.87, 10), mats.alloy);
-  pole1.position.set(1.94, -0.94, 0.98);
+  const awningBar = addRounded(awningGroup, 0.055, 0.058, 2.1, 0.016, mats.alloy, 1.95, 0, 0);
+  const pole1 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.83, 10), mats.alloy);
+  pole1.position.set(1.94, -0.915, 0.96);
   awningGroup.add(pole1);
-  const pole2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.87, 10), mats.alloy);
-  pole2.position.set(1.94, -0.94, -0.98);
+  const pole2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.83, 10), mats.alloy);
+  pole2.position.set(1.94, -0.915, -0.96);
   awningGroup.add(pole2);
   tagInteractive(awningGroup, 'awning');
   awningGroup.visible = false;
 
-  // Warm real camp lights illuminating the desert ground
+  // 8. Camp Lights Glow (Real Dynamic Lights on Desert Plinth)
   const campLights = new THREE.Group();
-  const frontGlow = new THREE.PointLight(0xffe1a8, 4.4, 6.5, 1.5);
-  frontGlow.position.set(0, 0.95, 2.85);
+  const frontGlow = new THREE.PointLight(0xffe1a8, 4.4, 6.8, 1.5);
+  frontGlow.position.set(0, 0.95, 2.95);
   campLights.add(frontGlow);
-  const fogGlow = new THREE.PointLight(0xf59e0b, 3.4, 4.8, 1.6);
-  fogGlow.position.set(0, 0.78, 2.55);
+  const fogGlow = new THREE.PointLight(0xf59e0b, 3.6, 5.0, 1.6);
+  fogGlow.position.set(0, 0.78, 2.65);
   campLights.add(fogGlow);
-  const roofGlow = new THREE.PointLight(0xeef6ff, 3.0, 7.0, 1.5);
-  roofGlow.position.set(0, 2.05, 1.15);
+  const roofGlow = new THREE.PointLight(0xeef6ff, 3.2, 7.2, 1.5);
+  roofGlow.position.set(0, 2.02, 1.15);
   campLights.add(roofGlow);
-  const rearGlow = new THREE.PointLight(0xef4444, 1.8, 3.2, 1.6);
-  rearGlow.position.set(0, 1.0, -2.45);
+  const rearGlow = new THREE.PointLight(0xef4444, 1.9, 3.4, 1.6);
+  rearGlow.position.set(0, 1.0, -2.55);
   campLights.add(rearGlow);
   campLights.visible = false;
   body.add(campLights);
 
-  /* 9. SUBTLE EXHAUST PUFF PARTICLES WHEN V6 ENGINE IS RUNNING */
+  // 9. Exhaust Puff Particles Emerging from Real Prado Tailpipe (-0.55, 0.36, -2.16)
   const exhaustGroup = new THREE.Group();
   scene.add(exhaustGroup);
   const puffs = [];
-  const puffGeo = new THREE.SphereGeometry(0.065, 10, 10);
+  const puffGeo = new THREE.SphereGeometry(0.06, 10, 10);
 
   function spawnExhaustPuff(intensity = 1) {
     const mat = new THREE.MeshBasicMaterial({
@@ -1193,12 +993,12 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
       depthWrite: false,
     });
     const m = new THREE.Mesh(puffGeo, mat);
-    m.position.set(-0.64 + (Math.random() - 0.5) * 0.04, 0.42, -2.32);
+    m.position.set(-0.55 + (Math.random() - 0.5) * 0.03, 0.36, -2.22);
     exhaustGroup.add(m);
     puffs.push({
       mesh: m,
       vx: (Math.random() - 0.5) * 0.14,
-      vy: 0.22 + Math.random() * 0.16,
+      vy: 0.2 + Math.random() * 0.15,
       vz: -(0.65 + Math.random() * 0.55) * intensity,
       life: 0,
       maxLife: 0.95 + Math.random() * 0.45,
@@ -1206,10 +1006,209 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
     });
   }
 
-  /* ========================================================================
-     Interactive State, Engine Audio & Direct Touch/Click Raycasting
-     ======================================================================== */
-  const engineAudio = new V6EngineAudio();
+  /* ==========================================================================
+     Build 4 Real Prado 120 All-Terrain Wheels (Real 6-Spoke Rim + A/T Tire)
+     ========================================================================== */
+  function mountRealWheels(rimPrototype) {
+    const tireGeo = createAllTerrainTireGeometry(0.393, 0.224, 0.265);
+    const treadGeo = new THREE.BoxGeometry(0.24, 0.022, 0.052);
+    const discGeo = new THREE.CylinderGeometry(0.17, 0.17, 0.028, 22);
+    discGeo.rotateZ(Math.PI / 2);
+
+    // Center the real 6-spoke Prado alloy rim at local (0, 0, 0)
+    let centeredRim = null;
+    if (rimPrototype) {
+      rimPrototype.updateMatrixWorld(true);
+      const rimBox = new THREE.Box3().setFromObject(rimPrototype);
+      const rimCenter = rimBox.getCenter(new THREE.Vector3());
+      const rimSize = rimBox.getSize(new THREE.Vector3());
+
+      centeredRim = new THREE.Group();
+      const rimCopy = rimPrototype.clone(true);
+      // Convert to clean world-baked coordinates centered at origin
+      rimCopy.traverse((o) => {
+        if (!o.isMesh) return;
+        o.geometry = o.geometry.clone();
+        o.updateMatrixWorld(true);
+      });
+      // Apply the world offset cleanly via wrapper
+      const inner = new THREE.Group();
+      inner.position.copy(rimCenter).negate();
+      // Attach cloned world-transformed meshes
+      rimPrototype.traverse((o) => {
+        if (!o.isMesh) return;
+        const g = o.geometry.clone();
+        g.applyMatrix4(o.matrixWorld);
+        const m = new THREE.Mesh(g, o.material);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        inner.add(m);
+      });
+      // Scale rim slightly if needed so diameter matches 17" inner bead (~0.465m)
+      const targetRimDia = 0.465;
+      const curDia = Math.max(rimSize.y, rimSize.z) || targetRimDia;
+      const rimFixScale = targetRimDia / curDia;
+      centeredRim.add(inner);
+      centeredRim.scale.setScalar(rimFixScale);
+    }
+
+    const wheelCoords = [
+      { x: 0.815, y: 0.393, z: 1.545, side: 1 },
+      { x: -0.815, y: 0.393, z: 1.545, side: -1 },
+      { x: 0.815, y: 0.393, z: -1.239, side: 1 },
+      { x: -0.815, y: 0.393, z: -1.239, side: -1 },
+    ];
+
+    wheelCoords.forEach(({ x, y, z, side }) => {
+      const wg = new THREE.Group();
+      wg.position.set(x, y, z);
+
+      const tire = new THREE.Mesh(tireGeo, mats.rubber);
+      tire.castShadow = true;
+      tire.receiveShadow = true;
+      wg.add(tire);
+
+      // 24 rugged all-terrain tread blocks around tire circumference
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        const lug = new THREE.Mesh(treadGeo, mats.rubber);
+        lug.position.set(0, Math.sin(a) * 0.394, Math.cos(a) * 0.394);
+        lug.rotation.x = -a;
+        wg.add(lug);
+      }
+
+      // Brake disc backing behind the alloy spokes
+      const disc = new THREE.Mesh(discGeo, mats.stepAlu);
+      disc.position.x = -side * 0.04;
+      wg.add(disc);
+
+      // Real 6-spoke Toyota Prado 120 alloy rim
+      if (centeredRim) {
+        const r = centeredRim.clone(true);
+        r.position.x = side * 0.02;
+        if (side < 0) r.rotation.y = Math.PI;
+        wg.add(r);
+      }
+
+      wheelsGroup.add(wg);
+    });
+  }
+
+  /* ==========================================================================
+     Load Real Toyota Land Cruiser Prado J120 GLB
+     ========================================================================== */
+  const gltfLoader = new GLTFLoader();
+  gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+
+  gltfLoader.load(
+    MODEL_URL,
+    (gltf) => {
+      const model = gltf.scene;
+      // Scale to exact real-world Prado J120 dimensions (4.79m long, 1.89m wide, 1.80m roof)
+      const SCALE = 9.35;
+      model.scale.setScalar(SCALE);
+      model.position.set(0, 0.098 * SCALE, -0.256 * SCALE);
+      body.add(model);
+      body.updateMatrixWorld(true);
+
+      // Identify front headlight & taillight subtrees for custom optical materials
+      const lightsFrontNode = model.getObjectByName('lights_front');
+      const lightsRearNode = model.getObjectByName('lights_rear');
+      const frontLightSet = new Set();
+      const rearLightSet = new Set();
+      lightsFrontNode?.traverse((n) => frontLightSet.add(n));
+      lightsRearNode?.traverse((n) => rearLightSet.add(n));
+
+      // Upgrade every mesh to showroom PBR + creased normals on painted body panels
+      model.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        const mName = obj.material?.name || '';
+
+        if (mName === 'mat_paint' || mName === 'mat_body_shell') {
+          obj.geometry = toCreasedNormals(obj.geometry, Math.PI * 0.25);
+          obj.material = mats.paint;
+        } else if (mName === 'mat_glass') {
+          obj.material = frontLightSet.has(obj) ? mats.clearLens : mats.glass;
+          obj.castShadow = false;
+        } else if (mName === 'mat_chrome') {
+          obj.material = frontLightSet.has(obj) ? mats.headlightEmissive : mats.chrome;
+        } else if (mName === 'mat_alloy' || mName === 'mat_silver_trim') {
+          obj.material = mats.alloy;
+        } else if (mName === 'mat_step_alu') {
+          obj.material = mats.stepAlu;
+        } else if (mName === 'mat_taillight_red') {
+          obj.material = mats.tailRed;
+        } else if (mName === 'mat_taillight_clear' || mName === 'mat_amber_signal') {
+          obj.material = mats.tailAmber;
+        } else if (mName === 'mat_interior') {
+          obj.material = mats.interiorDark;
+        } else if (mName === 'mat_trim_black') {
+          obj.material = mats.trimBlack;
+        }
+      });
+
+      // Extract real 6-spoke Prado rim prototype, build 4 matched wheels, and hide prototype
+      const rimProto = model.getObjectByName('rim_proto');
+      mountRealWheels(rimProto);
+      if (rimProto) rimProto.visible = false;
+
+      // Wire all 6 articulated real body panels onto exact world-space hinge pivots
+      const nDoorFL = model.getObjectByName('door_fl');
+      const nDoorRL = model.getObjectByName('door_rl');
+      const nDoorFR = model.getObjectByName('door_fr');
+      const nDoorRR = model.getObjectByName('door_rr');
+      const nHood = model.getObjectByName('hood');
+      const nTailgate = model.getObjectByName('tailgate');
+      const nEngine = model.getObjectByName('engine_bay');
+
+      doorFL = createHingePivot(body, 0.879, 0.92, 0.954, [nDoorFL]);
+      doorRL = createHingePivot(body, 0.879, 0.92, -0.112, [nDoorRL]);
+      doorFR = createHingePivot(body, -0.879, 0.92, 0.954, [nDoorFR]);
+      doorRR = createHingePivot(body, -0.879, 0.92, -0.112, [nDoorRR]);
+      hoodPivot = createHingePivot(body, 0, 1.206, 1.122, [nHood]);
+      trunkPivot = createHingePivot(body, -0.7, 1.05, -2.0, [nTailgate]);
+
+      // Attach rear KZ license plate to the real swinging tailgate (left of spare wheel)
+      const rearPlate = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.1, 0.012), mats.plate);
+      rearPlate.position.set(1.12, -0.25, -0.13);
+      rearPlate.rotation.y = Math.PI;
+      trunkPivot.add(rearPlate);
+
+      // Tag interactive zones for direct touch/click raycasting
+      tagInteractive(doorFL, 'doors');
+      tagInteractive(doorRL, 'doors');
+      tagInteractive(doorFR, 'doors');
+      tagInteractive(doorRR, 'doors');
+      tagInteractive(hoodPivot, 'hood');
+      tagInteractive(trunkPivot, 'trunk');
+      tagInteractive(nEngine, 'engine');
+      tagInteractive(lightsFrontNode, 'lights');
+      tagInteractive(lightsRearNode, 'lights');
+
+      // Fade out loading badge & quietly prefetch real engine audio clips
+      loaderEl.classList.add('is-hidden');
+      setTimeout(() => loaderEl.remove(), 350);
+      engineAudio.preload();
+    },
+    (xhr) => {
+      if (xhr.total > 0) {
+        const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+        const txt = loaderEl.querySelector('.rig-loader__text');
+        if (txt) txt.textContent = `Loading Prado 120 3D… ${pct}%`;
+      }
+    },
+    () => {
+      const txt = loaderEl.querySelector('.rig-loader__text');
+      if (txt) txt.textContent = 'Unable to load 3D model. Refresh to retry.';
+    }
+  );
+
+  /* ==========================================================================
+     Interactive State, Real Engine Audio & Direct Touch/Click Raycasting
+     ========================================================================== */
+  const engineAudio = new RealEngineAudio();
 
   const state = {
     doors: false,
@@ -1229,19 +1228,20 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
   };
 
   const CAMERA_PRESETS = {
-    overview: { pos: [4.4, 2.15, 5.1], target: [0, 1.05, 0] },
-    doors: { pos: [4.85, 1.75, 1.6], target: [0.1, 1.05, 0.05] },
-    hood: { pos: [2.35, 2.25, 4.75], target: [0, 1.0, 1.55] },
-    trunk: { pos: [2.55, 1.85, -4.95], target: [0, 1.0, -1.5] },
-    awning: { pos: [5.5, 2.4, 2.2], target: [1.05, 1.15, -0.5] },
-    roof: { pos: [-3.9, 3.2, -3.2], target: [0, 1.75, -0.7] },
-    lights: { pos: [2.8, 1.65, 5.2], target: [0, 0.95, 1.4] },
-    engine: { pos: [3.6, 1.9, 4.5], target: [0, 1.0, 0.8] },
+    overview: { pos: [3.95, 1.82, 4.45], target: [0, 0.96, 0] },
+    doors: { pos: [4.75, 1.7, 1.55], target: [0.1, 1.0, 0.05] },
+    hood: { pos: [2.35, 2.15, 4.45], target: [0, 1.05, 1.5] },
+    trunk: { pos: [2.55, 1.8, -4.75], target: [0, 1.0, -1.5] },
+    awning: { pos: [5.4, 2.3, 2.15], target: [1.05, 1.15, -0.45] },
+    roof: { pos: [-3.75, 3.15, -3.1], target: [0, 1.8, -0.6] },
+    lights: { pos: [2.75, 1.58, 4.9], target: [0, 0.92, 1.4] },
+    engine: { pos: [3.45, 1.8, 4.3], target: [0, 1.0, 0.8] },
   };
 
-  const getCamScale = () => ((container.clientWidth || 720) < 560 ? 1.42 : 1);
+  const getCamScale = () => ((container.clientWidth || 720) < 560 ? 1.62 : 1);
   if (getCamScale() > 1) {
-    camera.position.multiplyScalar(getCamScale());
+    const t = controls.target;
+    camera.position.sub(t).multiplyScalar(getCamScale()).add(t);
   }
 
   const tagEl = document.getElementById('rig-info-tag');
@@ -1286,13 +1286,14 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
 
   const applyLights = () => {
     const on = state.lights;
-    mats.headlight.emissiveIntensity = on ? 2.8 : 0.35;
-    mats.amberFog.emissiveIntensity = on ? 2.6 : 0.45;
-    mats.ledBar.emissiveIntensity = on ? 3.0 : 0.18;
-    mats.tailRed.emissiveIntensity = on ? 2.0 : 0.3;
+    mats.headlightEmissive.emissiveIntensity = on ? 2.6 : 0.2;
+    mats.amberFog.emissiveIntensity = on ? 2.8 : 0.45;
+    mats.ledBar.emissiveIntensity = on ? 3.1 : 0.18;
+    mats.tailRed.emissiveIntensity = on ? 2.2 : 0.28;
+    mats.tailAmber.emissiveIntensity = on ? 1.2 : 0.15;
     campLights.visible = on;
-    sunKey.intensity = on ? 0.95 : 2.2;
-    canyonRim.intensity = on ? 1.65 : 0.85;
+    sunKey.intensity = on ? 1.0 : 2.25;
+    canyonRim.intensity = on ? 1.6 : 0.82;
   };
 
   const triggerAction = (key, glideCamera = true) => {
@@ -1320,7 +1321,7 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
     if (glideCamera && state[key]) moveCameraTo(key);
   };
 
-  /* Direct Touch / Click Raycasting on the 3D Prado 120! */
+  /* Direct Touch / Click Raycasting on the Real Prado 120 */
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let downPos = null;
@@ -1370,14 +1371,11 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
       const dx = e.clientX - downPos.x;
       const dy = e.clientY - downPos.y;
       downPos = null;
-
-      // Only treat as a clean tap/click if pointer barely moved (not a 360° drag!)
       if (Math.hypot(dx, dy) > 16) return;
 
       const hitAction = pickInteractiveAction(e.clientX, e.clientY);
       if (!hitAction) return;
 
-      // If V6 is already running and user taps the engine bay, rev the gas!
       if (hitAction === 'engine' && state.engine) {
         engineAudio.rev();
         anim.revKick = 1.25;
@@ -1385,7 +1383,6 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
         return;
       }
 
-      // On direct tap, toggle the touched part immediately without jarring camera jump
       triggerAction(hitAction, false);
     },
     { capture: true }
@@ -1444,7 +1441,7 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
     }, 1100);
   });
 
-  /* Offscreen Pause + Cleanup on Page Unload */
+  /* Offscreen Pause + Cleanup */
   let isVisible = true;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(
@@ -1469,9 +1466,9 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
     new ResizeObserver(handleResize).observe(container);
   }
 
-  /* ========================================================================
-     Render & Physics Loop
-     ======================================================================== */
+  /* ==========================================================================
+     Render & Animation Loop
+     ========================================================================== */
   const lerp = (a, b, t) => a + (b - a) * t;
   const clock = new THREE.Clock();
   let puffTimer = 0;
@@ -1482,21 +1479,20 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
     const elapsed = clock.elapsedTime;
     if (!isVisible) return;
 
-    // Smooth mechanical openings
     anim.doors = lerp(anim.doors, state.doors ? 1 : 0, 0.11);
     anim.hood = lerp(anim.hood, state.hood ? 1 : 0, 0.11);
     anim.trunk = lerp(anim.trunk, state.trunk ? 1 : 0, 0.11);
     anim.awning = lerp(anim.awning, state.awning ? 1 : 0, 0.11);
 
-    // FIXED: Doors swing cleanly OUTWARD away from cabin!
-    const doorAng = anim.doors * 1.05;
-    doorFL.rotation.y = -doorAng;
-    doorRL.rotation.y = -doorAng;
-    doorFR.rotation.y = doorAng;
-    doorRR.rotation.y = doorAng;
+    // Doors swing cleanly OUTWARD away from cabin!
+    const doorAng = anim.doors * 1.02;
+    if (doorFL) doorFL.rotation.y = -doorAng;
+    if (doorRL) doorRL.rotation.y = -doorAng;
+    if (doorFR) doorFR.rotation.y = doorAng;
+    if (doorRR) doorRR.rotation.y = doorAng;
 
-    hoodPivot.rotation.x = -anim.hood * 0.84;
-    trunkPivot.rotation.y = anim.trunk * 1.52;
+    if (hoodPivot) hoodPivot.rotation.x = -anim.hood * 0.72;
+    if (trunkPivot) trunkPivot.rotation.y = anim.trunk * 1.38;
 
     // Awning unfurl + legs extend
     const a = anim.awning;
@@ -1512,18 +1508,18 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
       pole2.position.x = 1.94 * a;
       pole1.scale.y = legScale;
       pole2.scale.y = legScale;
-      pole1.position.y = -0.94 * legScale;
-      pole2.position.y = -0.94 * legScale;
+      pole1.position.y = -0.915 * legScale;
+      pole2.position.y = -0.915 * legScale;
     }
 
-    // V6 Engine Running Effects: audio sync, spinning cooling fan, chassis rumble & exhaust puffs!
+    // Engine Running Effects: audio sync, spinning cooling fan, vibration & exhaust puffs
     if (state.engine) {
       engineAudio.update(dt);
-      anim.revKick = lerp(anim.revKick, 0, dt * 3.8);
+      anim.revKick = lerp(anim.revKick, 0, dt * 3.4);
       const rpmNorm = Math.max(0.25, (engineAudio.rpm || 720) / 1400);
       fanGroup.rotation.z += dt * 26 * rpmNorm;
-      body.position.y = Math.sin(elapsed * 52) * (0.004 + anim.revKick * 0.007);
-      body.rotation.z = Math.sin(elapsed * 26) * 0.003 + anim.revKick * 0.022;
+      body.position.y = Math.sin(elapsed * 52) * (0.0035 + anim.revKick * 0.0065);
+      body.rotation.z = Math.sin(elapsed * 26) * 0.0025 + anim.revKick * 0.02;
 
       puffTimer += dt;
       if (puffTimer > 0.14) {
@@ -1535,7 +1531,7 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
       body.rotation.z = lerp(body.rotation.z, 0, 0.15);
     }
 
-    // Update floating exhaust puffs
+    // Floating exhaust puffs
     for (let i = puffs.length - 1; i >= 0; i--) {
       const p = puffs[i];
       p.life += dt;
@@ -1554,7 +1550,6 @@ export function initPrado3D(containerId = 'prado-3d-stage') {
       }
     }
 
-    // Smooth camera preset glide
     if (cameraTween) {
       camera.position.lerp(cameraTween.toPos, 0.08);
       controls.target.lerp(cameraTween.toTarget, 0.08);

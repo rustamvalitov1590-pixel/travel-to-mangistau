@@ -42,8 +42,9 @@
   />
 
   <link rel="stylesheet" href="/styles/tokens.css?v=12" />
-  <link rel="stylesheet" href="/styles/main.css?v=14" />
-  <link rel="stylesheet" href="/styles/tours.css?v=12" />
+  <link rel="stylesheet" href="/styles/main.css?v=19" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/styles/tours.css?v=22" />
 
   <script defer src="/scripts/analytics.js?v=12"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://traveltomangistau.kz/"},{"@type":"ListItem","position":2,"name":"4x4 Tours","item":"https://traveltomangistau.kz/tours"},{"@type":"ListItem","position":3,"name":"4-Day Intensive Tour","item":"https://traveltomangistau.kz/tours/4-day"}]},{"@type":"TouristTrip","name":"4-Day Intensive Tour","description":"Four intense days: mountains, sand dunes, and sacred places. Dive into the nature and culture of the nomads. Perfect for those who want to see the best of Mangystau in a shorter timeframe.","touristType":["Adventure travelers","Photographers","Small groups","Private 4x4 explorers"],"provider":{"@type":"TravelAgency","name":"Travel to Mangistau","url":"https://traveltomangistau.kz/","telephone":"+7-702-466-3322"},"offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"397","highPrice":"1524","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the duration of the tour?","acceptedAnswer":{"@type":"Answer","text":"The tour lasts 4 days and 3 nights"}},{"@type":"Question","name":"Where is the meeting point?","acceptedAnswer":{"@type":"Answer","text":"The meeting point is Aktau city"}},{"@type":"Question","name":"What should I bring for a comfortable journey?","acceptedAnswer":{"@type":"Answer","text":"Sun protection (hat, sunglasses, sunscreen) Comfortable clothing Sturdy footwear Personal toiletries Cash for personal expenses"}},{"@type":"Question","name":"Are there any restrictions for participants?","acceptedAnswer":{"@type":"Answer","text":"Yes, due to the nature of the tour, it may not be suitable for: Children under 6 years old Pregnant women Individuals using wheelchairs"}},{"@type":"Question","name":"What is included in the tour price?","acceptedAnswer":{"@type":"Answer","text":"Basic Private & Group TourWhat’s Included: Comfortable 4x4 SUV with air conditioning Accommodation in tents Camping equipment: tent, sleeping mat, sleeping bag, chair, tableware Three meals per day (except breakfast on the first day and dinner on the last day) Bottled drinking water Mandatory travel accident insurance All entrance fees to attractions Plus Private TourWhat’s Included: Everything included in the Basic Tour , plus: Airport transfers (arrival & departure) Enhanced camping setup: tent, sleeping mat or inflatable mattress, sleeping bag, pillow, bed linen Camping shower Private portable toilet cabin Dedicated local English-speaking guide 220V power outlet Starlink satellite internet Complimentary camel milk products"}},{"@type":"Question","name":"What is not included in the tour price?","acceptedAnswer":{"@type":"Answer","text":"Flights and accommodation in Aktau Tips for the guide and drivers"}}]}]}</script>
@@ -63,9 +64,10 @@
       <nav class="nav-desktop" aria-label="Primary navigation">
         <a class="nav-desktop__link" href="/attractions">19 Places</a>
         <a class="nav-desktop__link" href="/#quiz">Route Quiz</a>
-        <a class="nav-desktop__link" href="/tours">4×4 Tours</a>
+        <a class="nav-desktop__link" href="/tours" aria-current="page">4×4 Tours</a>
         <a class="nav-desktop__link" href="/about">The Guide</a>
         <a class="nav-desktop__link" href="/reviews">Reviews</a>
+        <a class="nav-desktop__link" href="/faq">FAQ</a>
       </nav>
 
       <div class="header-right">
@@ -159,6 +161,9 @@
           </div>
           
         </header>
+        <!-- Interactive Mangystau Expedition Route Map -->
+        <div id="tour-route-map" class="route-map-wrap" data-map-mode="detail"></div>
+
 
         
       <div class="itinerary-panel" data-itinerary-panel="0">
@@ -411,10 +416,10 @@
   <dialog id="mobile-nav-dialog" class="nav-dialog" aria-label="Navigation menu">
     <div class="nav-dialog__inner">
       <div class="nav-dialog__top">
-        <span class="brand">
+        <a href="/" class="brand" aria-label="Travel to Mangistau — Home">
           <img src="/assets/images/logo-travel-to-mangistau.webp" alt="Travel to Mangistau" class="brand__mark" width="36" height="36" />
           <span class="brand__name">Travel to Mangistau</span>
-        </span>
+        </a>
         <button type="button" id="close-mobile-nav" class="modal-close" aria-label="Close menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -425,16 +430,17 @@
 
       <nav aria-label="Mobile menu links">
         <ul class="nav-dialog__list">
-          <li><a class="nav-dialog__link" href="/">Home <span>01</span></a></li>
-          <li><a class="nav-dialog__link" href="/tours">4×4 Tours <span>02</span></a></li>
-          <li><a class="nav-dialog__link" href="/attractions">19 Places <span>03</span></a></li>
-          <li><a class="nav-dialog__link" href="/#quiz">Route Quiz <span>04</span></a></li>
+          <li><a class="nav-dialog__link" href="/attractions">19 Places <span>01</span></a></li>
+          <li><a class="nav-dialog__link" href="/#quiz">Route Quiz <span>02</span></a></li>
+          <li><a class="nav-dialog__link" href="/tours" aria-current="page">4×4 Tours <span>03</span></a></li>
+          <li><a class="nav-dialog__link" href="/about">The Guide <span>04</span></a></li>
           <li><a class="nav-dialog__link" href="/reviews">Reviews <span>05</span></a></li>
+          <li><a class="nav-dialog__link" href="/faq">FAQ <span>06</span></a></li>
         </ul>
       </nav>
 
       <div class="nav-dialog__footer">
-        <button type="button" class="btn btn--primary" data-open-planner data-preset-days="4">Configure Your 4×4</button>
+        <button type="button" class="btn btn--primary" data-open-planner data-preset-days="4">Book 4×4</button>
         <a href="https://wa.me/77024663322" target="_blank" rel="noopener noreferrer" class="btn btn--glass">WhatsApp +7 702 466 3322</a>
       </div>
     </div>
@@ -567,6 +573,7 @@
     </div>
   </div>
 
-  <script type="module" src="/scripts/tour-page.js?v=14"></script>
+  <script defer src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/scripts/tour-page.js?v=22"></script>
 </body>
 </html>

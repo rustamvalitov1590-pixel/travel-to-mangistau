@@ -42,8 +42,9 @@
   />
 
   <link rel="stylesheet" href="/styles/tokens.css?v=12" />
-  <link rel="stylesheet" href="/styles/main.css?v=14" />
-  <link rel="stylesheet" href="/styles/tours.css?v=12" />
+  <link rel="stylesheet" href="/styles/main.css?v=19" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/styles/tours.css?v=22" />
 
   <script defer src="/scripts/analytics.js?v=12"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://traveltomangistau.kz/"},{"@type":"ListItem","position":2,"name":"Mangystau 4x4 Tours","item":"https://traveltomangistau.kz/tours"}]},{"@type":"ItemList","name":"Mangystau 4x4 Jeep Expeditions (1 to 8 Days)","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"8-Day Hidden Gem Expedition","url":"https://traveltomangistau.kz/tours/8-day"},{"@type":"ListItem","position":2,"name":"7-Day Discovery Tour","url":"https://traveltomangistau.kz/tours/7-day"},{"@type":"ListItem","position":3,"name":"6-Day Adventure Tour","url":"https://traveltomangistau.kz/tours/6-day"},{"@type":"ListItem","position":4,"name":"5-Day Wild Side Tour","url":"https://traveltomangistau.kz/tours/5-day"},{"@type":"ListItem","position":5,"name":"4-Day Intensive Tour","url":"https://traveltomangistau.kz/tours/4-day"},{"@type":"ListItem","position":6,"name":"3-Day Desert Tour","url":"https://traveltomangistau.kz/tours/3-day"},{"@type":"ListItem","position":7,"name":"2-Day Weekend Tour","url":"https://traveltomangistau.kz/tours/2-day"},{"@type":"ListItem","position":8,"name":"1-Day Express Tour","url":"https://traveltomangistau.kz/tours/1-day"}]}]}</script>
@@ -63,9 +64,10 @@
       <nav class="nav-desktop" aria-label="Primary navigation">
         <a class="nav-desktop__link" href="/attractions">19 Places</a>
         <a class="nav-desktop__link" href="/#quiz">Route Quiz</a>
-        <a class="nav-desktop__link" href="/tours">4×4 Tours</a>
+        <a class="nav-desktop__link" href="/tours" aria-current="page">4×4 Tours</a>
         <a class="nav-desktop__link" href="/about">The Guide</a>
         <a class="nav-desktop__link" href="/reviews">Reviews</a>
+        <a class="nav-desktop__link" href="/faq">FAQ</a>
       </nav>
 
       <div class="header-right">
@@ -107,7 +109,10 @@
           </div>
         </header>
 
-        <div class="routes-grid">
+        
+        <!-- Interactive Mangystau Expedition Route Map -->
+        <div id="tour-route-map" class="route-map-wrap" data-map-mode="catalog"></div>
+<div class="routes-grid">
           
       <article class="route-card" data-route-category="deep">
         <a href="/tours/8-day" class="route-card__media" aria-label="View full 8-Day Hidden Gem Expedition itinerary">
@@ -358,10 +363,10 @@
   <dialog id="mobile-nav-dialog" class="nav-dialog" aria-label="Navigation menu">
     <div class="nav-dialog__inner">
       <div class="nav-dialog__top">
-        <span class="brand">
+        <a href="/" class="brand" aria-label="Travel to Mangistau — Home">
           <img src="/assets/images/logo-travel-to-mangistau.webp" alt="Travel to Mangistau" class="brand__mark" width="36" height="36" />
           <span class="brand__name">Travel to Mangistau</span>
-        </span>
+        </a>
         <button type="button" id="close-mobile-nav" class="modal-close" aria-label="Close menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -372,16 +377,17 @@
 
       <nav aria-label="Mobile menu links">
         <ul class="nav-dialog__list">
-          <li><a class="nav-dialog__link" href="/">Home <span>01</span></a></li>
-          <li><a class="nav-dialog__link" href="/tours">4×4 Tours <span>02</span></a></li>
-          <li><a class="nav-dialog__link" href="/attractions">19 Places <span>03</span></a></li>
-          <li><a class="nav-dialog__link" href="/#quiz">Route Quiz <span>04</span></a></li>
+          <li><a class="nav-dialog__link" href="/attractions">19 Places <span>01</span></a></li>
+          <li><a class="nav-dialog__link" href="/#quiz">Route Quiz <span>02</span></a></li>
+          <li><a class="nav-dialog__link" href="/tours" aria-current="page">4×4 Tours <span>03</span></a></li>
+          <li><a class="nav-dialog__link" href="/about">The Guide <span>04</span></a></li>
           <li><a class="nav-dialog__link" href="/reviews">Reviews <span>05</span></a></li>
+          <li><a class="nav-dialog__link" href="/faq">FAQ <span>06</span></a></li>
         </ul>
       </nav>
 
       <div class="nav-dialog__footer">
-        <button type="button" class="btn btn--primary" data-open-planner data-preset-days="4">Configure Your 4×4</button>
+        <button type="button" class="btn btn--primary" data-open-planner>Book 4×4</button>
         <a href="https://wa.me/77024663322" target="_blank" rel="noopener noreferrer" class="btn btn--glass">WhatsApp +7 702 466 3322</a>
       </div>
     </div>
@@ -514,6 +520,7 @@
     </div>
   </div>
 
-  <script type="module" src="/scripts/tour-page.js?v=14"></script>
+  <script defer src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/scripts/tour-page.js?v=22"></script>
 </body>
 </html>

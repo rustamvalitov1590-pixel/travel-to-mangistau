@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Travel to Mangistau — /about Page Controller (3D Prado 120 + Global UX)
+   Travel to Mangistau — /about Page Controller (Global UX & Live Aktau Bar)
    ========================================================================== */
 
 import { initTripPlanner } from './planner.js?v=18';
@@ -126,46 +126,8 @@ function initQuickContact() {
   });
 }
 
-/* 5. Lazy-Load 3D Prado 120 Only When Scrolled Near #expedition-rig */
-function initLazyPrado3D() {
-  const stage = document.getElementById('prado-3d-stage');
-  if (!stage) return;
-
-  let loaded = false;
-  const load = () => {
-    if (loaded) return;
-    loaded = true;
-    import('./prado-3d.js?v=25')
-      .then(({ initPrado3D }) => initPrado3D(stage))
-      .catch((err) => {
-        console.error('Failed to load 3D Prado showcase:', err);
-      });
-  };
-
-  if (window.location.hash === '#expedition-rig' || typeof IntersectionObserver === 'undefined') {
-    load();
-    return;
-  }
-
-  const rigSection = document.getElementById('expedition-rig') || stage;
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        observer.disconnect();
-        load();
-      }
-    },
-    { rootMargin: '320px 0px' }
-  );
-  observer.observe(rigSection);
-
-  // Also trigger immediately if user taps any control button before observer fires
-  rigSection.addEventListener('pointerdown', load, { once: true, passive: true });
-}
-
 initScrollFallbacks();
 initAktauLiveBar();
-initLazyPrado3D();
 initTripPlanner();
 initMobileNav();
 initBackToTop();

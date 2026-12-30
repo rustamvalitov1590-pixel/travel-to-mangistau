@@ -553,9 +553,9 @@ function createPinIcon(L, label, color, isBase = false, isActive = false) {
   return L.divIcon({
     className: 'expedition-pin-wrap',
     html: `<span class="${cls}" style="--pin-color:${color}">${escapeHtml(label)}</span>`,
-    iconSize: isBase ? [34, 34] : [28, 28],
-    iconAnchor: isBase ? [17, 17] : [14, 14],
-    popupAnchor: [0, -16],
+    iconSize: isBase ? [38, 38] : [32, 32],
+    iconAnchor: isBase ? [19, 19] : [16, 16],
+    popupAnchor: [0, -18],
   });
 }
 
@@ -613,13 +613,24 @@ export function initTourRouteMap() {
 
   // Build interactive UI shell inside #tour-route-map
   host.innerHTML = `
-    <div class="route-map-shell">
+    <div class="route-map-shell" id="route-map-shell">
       <div class="route-map-top">
         <div class="route-map-selectors" id="map-route-selectors" aria-label="Route and day filters"></div>
-        <div class="route-map-layers" role="group" aria-label="Map style">
-          <button type="button" class="map-layer-btn" data-map-layer="satellite" aria-pressed="true">Satellite</button>
-          <button type="button" class="map-layer-btn" data-map-layer="topo" aria-pressed="false">Terrain</button>
-          <button type="button" class="map-layer-btn" data-map-layer="roads" aria-pressed="false">Roads</button>
+        <div class="route-map-top-right">
+          <div class="route-map-layers" role="group" aria-label="Map style">
+            <button type="button" class="map-layer-btn" data-map-layer="satellite" aria-pressed="true">Satellite</button>
+            <button type="button" class="map-layer-btn" data-map-layer="topo" aria-pressed="false">Terrain</button>
+            <button type="button" class="map-layer-btn" data-map-layer="roads" aria-pressed="false">Roads</button>
+          </div>
+          <button type="button" class="map-expand-btn" id="map-fullscreen-btn" aria-pressed="false" aria-label="Expand map to fullscreen">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+            <span id="map-fullscreen-label">Fullscreen</span>
+          </button>
         </div>
       </div>
 
@@ -647,6 +658,7 @@ export function initTourRouteMap() {
     </div>
   `;
 
+  const shellEl = document.getElementById('route-map-shell');
   const canvasEl = document.getElementById('mangystau-leaflet-canvas');
   const selectorsEl = document.getElementById('map-route-selectors');
   const statStopsEl = document.getElementById('map-stat-stops');
@@ -654,6 +666,8 @@ export function initTourRouteMap() {
   const focusTagEl = document.getElementById('map-focus-tag');
   const focusTitleEl = document.getElementById('map-focus-title');
   const catalogCtaEl = document.getElementById('map-catalog-cta');
+  const fullscreenBtn = document.getElementById('map-fullscreen-btn');
+  const fullscreenLabel = document.getElementById('map-fullscreen-label');
 
   const map = L.map(canvasEl, {
     center: [43.85, 52.5],
@@ -838,8 +852,8 @@ export function initTourRouteMap() {
         ],
         {
           color: '#0a0b09',
-          weight: dimmed ? 3 : 6,
-          opacity: dimmed ? 0.25 : 0.72,
+          weight: dimmed ? 3.5 : 7.5,
+          opacity: dimmed ? 0.28 : 0.78,
           interactive: false,
         }
       ).addTo(routeLayer);
@@ -852,9 +866,9 @@ export function initTourRouteMap() {
         ],
         {
           color,
-          weight: dimmed ? 1.5 : 3.2,
-          opacity: dimmed ? 0.25 : 0.96,
-          dashArray: dimmed ? '4 8' : '8 6',
+          weight: dimmed ? 2 : 4.2,
+          opacity: dimmed ? 0.28 : 0.98,
+          dashArray: dimmed ? '4 8' : '10 6',
           interactive: false,
         }
       ).addTo(routeLayer);
@@ -934,12 +948,41 @@ export function initTourRouteMap() {
     if (shouldFit) {
       const pts = (currentDayFilter === 0 ? allStops : visibleStops).map((s) => [s.lat, s.lng]);
       if (pts.length >= 2) {
-        map.fitBounds(L.latLngBounds(pts), { padding: [44, 44], maxZoom: 11 });
+        map.fitBounds(L.latLngBounds(pts), { padding: [48, 48], maxZoom: 11 });
       } else if (pts.length === 1) {
         map.setView(pts[0], 10);
       }
     }
   }
+
+  // Fullscreen toggle
+  const setFullscreen = (open) => {
+    if (!shellEl || !fullscreenBtn) return;
+    shellEl.classList.toggle('is-fullscreen', open);
+    document.body.classList.toggle('map-fullscreen-open', open);
+    fullscreenBtn.setAttribute('aria-pressed', String(open));
+    fullscreenBtn.setAttribute('aria-label', open ? 'Exit fullscreen map' : 'Expand map to fullscreen');
+    if (fullscreenLabel) fullscreenLabel.textContent = open ? 'Exit' : 'Fullscreen';
+    if (open) {
+      map.scrollWheelZoom.enable();
+    } else {
+      map.scrollWheelZoom.disable();
+    }
+    setTimeout(() => {
+      map.invalidateSize();
+      if (activeStepIdx < 0) renderRoute(true);
+    }, 80);
+  };
+
+  fullscreenBtn?.addEventListener('click', () => {
+    setFullscreen(!shellEl?.classList.contains('is-fullscreen'));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && shellEl?.classList.contains('is-fullscreen')) {
+      setFullscreen(false);
+    }
+  });
 
   // Stepper buttons (Prev / Next / Full Loop)
   document.getElementById('map-prev-stop')?.addEventListener('click', () => {

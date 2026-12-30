@@ -611,48 +611,48 @@ export function initTourRouteMap() {
 
   if (!routes.length) return;
 
-  // Build interactive UI shell inside #tour-route-map
+  // Build interactive floating-HUD shell directly inside #tour-route-map
   host.innerHTML = `
     <div class="route-map-shell" id="route-map-shell">
-      <div class="route-map-top">
-        <div class="route-map-selectors" id="map-route-selectors" aria-label="Route and day filters"></div>
-        <div class="route-map-top-right">
-          <div class="route-map-layers" role="group" aria-label="Map style">
-            <button type="button" class="map-layer-btn" data-map-layer="satellite" aria-pressed="true">Satellite</button>
-            <button type="button" class="map-layer-btn" data-map-layer="topo" aria-pressed="false">Terrain</button>
-            <button type="button" class="map-layer-btn" data-map-layer="roads" aria-pressed="false">Roads</button>
-          </div>
-          <button type="button" class="map-expand-btn" id="map-fullscreen-btn" aria-pressed="false" aria-label="Expand map to fullscreen">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 3 21 3 21 9" />
-              <polyline points="9 21 3 21 3 15" />
-              <line x1="21" y1="3" x2="14" y2="10" />
-              <line x1="3" y1="21" x2="10" y2="14" />
-            </svg>
-            <span id="map-fullscreen-label">Fullscreen</span>
-          </button>
-        </div>
-      </div>
-
       <div class="route-map-stage">
         <div id="mangystau-leaflet-canvas" class="route-map-canvas" role="region" aria-label="Interactive Mangystau expedition route map"></div>
-        <div class="route-map-telemetry" aria-live="polite">
-          <span class="telemetry-pill"><strong id="map-stat-stops">0</strong> stops</span>
-          <span class="telemetry-pill">~<strong id="map-stat-km">0</strong> km 4×4 loop</span>
-          <span class="telemetry-pill telemetry-pill--hide-sm">Start / Finish: <strong>Aktau</strong></span>
-        </div>
-      </div>
 
-      <div class="route-map-bar">
-        <div class="route-map-focus" id="map-focus-info" aria-live="polite">
-          <span class="route-map-focus__tag" id="map-focus-tag">Mangystau Route Overview</span>
-          <strong class="route-map-focus__title" id="map-focus-title">Tap any numbered pin to inspect the landmark</strong>
+        <div class="route-map-hud-top" id="map-hud-top">
+          <div class="route-map-selectors" id="map-route-selectors" aria-label="Route and day filters"></div>
+          <div class="route-map-top-right">
+            <div class="route-map-layers" role="group" aria-label="Map style">
+              <button type="button" class="map-layer-btn" data-map-layer="satellite" aria-pressed="true">Satellite</button>
+              <button type="button" class="map-layer-btn" data-map-layer="topo" aria-pressed="false">Terrain</button>
+              <button type="button" class="map-layer-btn" data-map-layer="roads" aria-pressed="false">Roads</button>
+            </div>
+            <button type="button" class="map-expand-btn" id="map-fullscreen-btn" aria-pressed="false" aria-label="Expand map to fullscreen">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+              <span id="map-fullscreen-label">Fullscreen</span>
+            </button>
+          </div>
         </div>
-        <div class="route-map-stepper">
-          <button type="button" class="map-step-btn" id="map-prev-stop" aria-label="Previous stop">← Prev</button>
-          <button type="button" class="map-step-btn map-step-btn--primary" id="map-next-stop" aria-label="Next stop">Next Stop →</button>
-          <button type="button" class="map-step-btn" id="map-fit-btn" aria-label="Fit entire route">Full Loop</button>
-          ${isCatalog ? '<a id="map-catalog-cta" class="btn btn--primary map-catalog-cta" href="/tours/3-day">View Tour →</a>' : ''}
+
+        <div class="route-map-hud-bottom" id="map-hud-bottom">
+          <div class="route-map-dock">
+            <div class="route-map-focus" id="map-focus-info" aria-live="polite">
+              <div class="route-map-focus__meta">
+                <span class="route-map-focus__tag" id="map-focus-tag">Mangystau Route</span>
+                <span class="route-map-telemetry-inline">· <strong id="map-stat-stops">0</strong> stops · ~<strong id="map-stat-km">0</strong> km</span>
+              </div>
+              <strong class="route-map-focus__title" id="map-focus-title">Tap any pin or step through stops</strong>
+            </div>
+            <div class="route-map-stepper">
+              <button type="button" class="map-step-btn" id="map-prev-stop" aria-label="Previous stop">← Prev</button>
+              <button type="button" class="map-step-btn map-step-btn--primary" id="map-next-stop" aria-label="Next stop">Next →</button>
+              <button type="button" class="map-step-btn" id="map-fit-btn" aria-label="Fit entire route">Loop</button>
+              ${isCatalog ? '<a id="map-catalog-cta" class="btn btn--primary map-catalog-cta" href="/tours/3-day">View Tour →</a>' : ''}
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -660,6 +660,8 @@ export function initTourRouteMap() {
 
   const shellEl = document.getElementById('route-map-shell');
   const canvasEl = document.getElementById('mangystau-leaflet-canvas');
+  const hudTopEl = document.getElementById('map-hud-top');
+  const hudBottomEl = document.getElementById('map-hud-bottom');
   const selectorsEl = document.getElementById('map-route-selectors');
   const statStopsEl = document.getElementById('map-stat-stops');
   const statKmEl = document.getElementById('map-stat-km');
@@ -669,14 +671,24 @@ export function initTourRouteMap() {
   const fullscreenBtn = document.getElementById('map-fullscreen-btn');
   const fullscreenLabel = document.getElementById('map-fullscreen-label');
 
+  // Keep map gestures separate from floating HUD interactions
+  [hudTopEl, hudBottomEl].forEach((el) => {
+    if (!el) return;
+    L.DomEvent.disableClickPropagation(el);
+    L.DomEvent.disableScrollPropagation(el);
+  });
+
   const map = L.map(canvasEl, {
     center: [43.85, 52.5],
     zoom: 7,
     minZoom: 6,
     maxZoom: 15,
+    zoomControl: false,
     scrollWheelZoom: false,
     attributionControl: true,
   });
+
+  L.control.zoom({ position: 'topright' }).addTo(map);
 
   // Enable scroll zoom only when user clicks/focuses map (prevents page scroll hijacking)
   map.on('click', () => map.scrollWheelZoom.enable());
@@ -700,13 +712,15 @@ export function initTourRouteMap() {
         }
       ),
     ]),
-    topo: L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      {
-        attribution: 'Terrain © Esri',
-        maxZoom: 15,
-      }
-    ),
+    topo: L.layerGroup([
+      L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+        {
+          attribution: 'Terrain © Esri',
+          maxZoom: 15,
+        }
+      ),
+    ]),
     roads: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap contributors',
       maxZoom: 15,
@@ -744,19 +758,20 @@ export function initTourRouteMap() {
     if (isCatalog || isOneDay) {
       routes.forEach((r, idx) => {
         const pressed = idx === currentRouteIdx ? 'true' : 'false';
+        const pillText = isCatalog ? `${r.daysCount}-Day` : r.label;
         parts.push(
-          `<button type="button" class="map-pill" data-map-route="${idx}" aria-pressed="${pressed}">${escapeHtml(r.label)}</button>`
+          `<button type="button" class="map-pill" data-map-route="${idx}" aria-pressed="${pressed}" title="${escapeHtml(r.label)}">${escapeHtml(pillText)}</button>`
         );
       });
     } else {
       // Multi-day detail page: show Day filter pills
       parts.push(
-        `<button type="button" class="map-pill" data-map-day="0" aria-pressed="${currentDayFilter === 0}">All Days (${route.daysCount})</button>`
+        `<button type="button" class="map-pill" data-map-day="0" aria-pressed="${currentDayFilter === 0}">All (${route.daysCount}d)</button>`
       );
       for (let d = 1; d <= route.daysCount; d++) {
         const col = DAY_COLORS[(d - 1) % DAY_COLORS.length];
         parts.push(
-          `<button type="button" class="map-pill" data-map-day="${d}" aria-pressed="${currentDayFilter === d}"><span class="map-pill__dot" style="background:${col}"></span>Day ${d}</button>`
+          `<button type="button" class="map-pill" data-map-day="${d}" aria-pressed="${currentDayFilter === d}"><span class="map-pill__dot" style="background:${col}"></span>D${d}</button>`
         );
       }
     }
@@ -798,29 +813,33 @@ export function initTourRouteMap() {
       m.marker.setZIndexOffset(i === idx ? 1000 : m.stop.isBase ? 500 : 100 + i);
     });
 
+    const isSm = window.innerWidth < 768;
     const targetZoom = Math.max(map.getZoom(), 9);
-    // Shift camera target 120px north of the pin so the 260px photo popup sits centered cleanly inside the frame
+    const yShift = isSm ? 128 : 88;
     const projected = map.project([item.stop.lat, item.stop.lng], targetZoom);
-    const shifted = map.unproject([projected.x, projected.y - 120], targetZoom);
-    map.setView(shifted, targetZoom, { animate: true, duration: 0.45 });
+    const shifted = map.unproject([projected.x, projected.y - yShift], targetZoom);
+    map.setView(shifted, targetZoom, { animate: true, duration: 0.42 });
     item.marker.openPopup();
 
     if (focusTagEl) {
       focusTagEl.textContent = item.stop.isBase
-        ? item.stop.customLabel || 'Aktau · Start & Finish'
-        : `${item.stop.dayLabel} · Stop ${item.stepNum} of ${currentMarkers.length - 1}`;
+        ? item.stop.customLabel || 'Aktau · Base'
+        : `${item.stop.dayLabel} · Stop ${item.stepNum}/${currentMarkers.length - 1}`;
     }
     if (focusTitleEl) {
-      focusTitleEl.textContent = `${item.stop.name} — ${formatCoords(item.stop.lat, item.stop.lng)}`;
+      focusTitleEl.textContent = `${item.stop.name} · ${formatCoords(item.stop.lat, item.stop.lng)}`;
     }
   }
 
-  const popupOpts = {
-    maxWidth: 280,
-    className: 'expedition-leaflet-popup',
-    autoPan: true,
-    autoPanPaddingTopLeft: [16, 16],
-    autoPanPaddingBottomRight: [16, 20],
+  const getPopupOpts = () => {
+    const isSm = window.innerWidth < 768;
+    return {
+      maxWidth: isSm ? 220 : 268,
+      className: 'expedition-leaflet-popup',
+      autoPan: true,
+      autoPanPaddingTopLeft: isSm ? [12, 104] : [20, 76],
+      autoPanPaddingBottomRight: isSm ? [44, 114] : [62, 108],
+    };
   };
 
   function renderRoute(shouldFit = true) {
@@ -885,6 +904,7 @@ export function initTourRouteMap() {
       dayLabel: 'Start & Finish',
       customLabel: 'Aktau · Start & Finish',
     };
+    const popupOpts = getPopupOpts();
     const aktauMarker = L.marker([aktauStop.lat, aktauStop.lng], {
       icon: createPinIcon(L, '★', '#f3efe6', true, false),
       zIndexOffset: 500,
@@ -930,7 +950,7 @@ export function initTourRouteMap() {
     if (statKmEl) statKmEl.textContent = String(km);
     if (focusTagEl) {
       focusTagEl.textContent = isCatalog
-        ? `${route.label} · ~${km} km`
+        ? `${route.label}`
         : currentDayFilter === 0
           ? `${route.label} · Full Route`
           : `${route.label} · Day ${currentDayFilter}`;
@@ -938,7 +958,7 @@ export function initTourRouteMap() {
     if (focusTitleEl) {
       focusTitleEl.textContent = isCatalog
         ? route.subtitle
-        : `${totalSightseeing} landmarks mapped — tap any pin or click “Next Stop”`;
+        : 'Tap any pin or click “Next →” to explore stops';
     }
     if (catalogCtaEl && route.href) {
       catalogCtaEl.href = route.href;
@@ -948,7 +968,12 @@ export function initTourRouteMap() {
     if (shouldFit) {
       const pts = (currentDayFilter === 0 ? allStops : visibleStops).map((s) => [s.lat, s.lng]);
       if (pts.length >= 2) {
-        map.fitBounds(L.latLngBounds(pts), { padding: [48, 48], maxZoom: 11 });
+        const isSm = window.innerWidth < 768;
+        map.fitBounds(L.latLngBounds(pts), {
+          paddingTopLeft: isSm ? [28, 92] : [44, 78],
+          paddingBottomRight: isSm ? [28, 114] : [56, 102],
+          maxZoom: 11,
+        });
       } else if (pts.length === 1) {
         map.setView(pts[0], 10);
       }
@@ -984,7 +1009,7 @@ export function initTourRouteMap() {
     }
   });
 
-  // Stepper buttons (Prev / Next / Full Loop)
+  // Stepper buttons (Prev / Next / Loop) — keep viewport steady, zero page jumping
   document.getElementById('map-prev-stop')?.addEventListener('click', () => {
     focusStop(activeStepIdx <= 0 ? currentMarkers.length - 1 : activeStepIdx - 1);
   });
@@ -1033,10 +1058,10 @@ export function initTourRouteMap() {
         renderSelectors();
         renderRoute(false);
       }
-      host.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      host.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const targetIdx = currentMarkers.findIndex((m) => m.stop.id === stopId);
       if (targetIdx >= 0) {
-        setTimeout(() => focusStop(targetIdx), 260);
+        setTimeout(() => focusStop(targetIdx), 280);
       }
     };
 

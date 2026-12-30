@@ -3,7 +3,7 @@
    ========================================================================== */
 
 import { initTripPlanner } from './planner.js?v=18';
-import { initTourRouteMap } from './tour-map.js?v=24';
+import { initTourRouteMap } from './tour-map.js?v=27';
 import { initAktauLiveBar } from './expedition-widgets.js?v=24';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

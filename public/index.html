@@ -52,9 +52,9 @@
   />
 
   <link rel="stylesheet" href="/styles/tokens.css?v=12" />
-  <link rel="stylesheet" href="/styles/main.css?v=20" />
-  <link rel="stylesheet" href="/styles/tours.css?v=12" />
-  <link rel="stylesheet" href="/styles/reviews.css?v=12" />
+  <link rel="stylesheet" href="/styles/main.css?v=21" />
+  <link rel="stylesheet" href="/styles/tours.css?v=23" />
+  <link rel="stylesheet" href="/styles/reviews.css?v=19" />
   <script defer src="/scripts/analytics.js?v=12"></script>
 
   <!-- Structured Data (Schema.org) -->
@@ -189,10 +189,13 @@
           muted
           loop
           playsinline
-          preload="metadata"
+          webkit-playsinline
+          disablepictureinpicture
+          disableremoteplayback
+          preload="auto"
           poster="/assets/images/landmark-kyzylkup.webp"
         >
-          <source src="/assets/video/hero-mangystau.mp4" type="video/mp4" />
+          <source src="/assets/video/hero-mangystau.mp4?v=2" type="video/mp4" />
         </video>
       </div>
 
@@ -572,20 +575,6 @@
             </svg>
           </button>
         </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         OPEN GROUP 4x4 DEPARTURES (JOIN A SHARED LAND CRUISER)
-         ==================================================================== -->
-    <section id="departures" class="section section--basalt" aria-label="Upcoming open group 4x4 departures">
-      <div class="container">
-        <header class="section-head">
-          <p class="kicker">Open Group Dates · Join Any Seat</p>
-          <h2 class="display-title">Upcoming <span>group departures</span></h2>
-          <p class="section-lead">Traveling solo or as a couple? Grab an open seat in our scheduled small-group 4×4 expeditions from Aktau, or <a href="/tours#departures" style="color:var(--accent-orange);text-decoration:underline;">see all dates</a>.</p>
-        </header>
-        <div id="group-departures-root" data-compact="true"></div>
       </div>
     </section>
 
@@ -1087,6 +1076,6 @@
     </div>
   </div>
 
-  <script type="module" src="/scripts/main.js?v=23"></script>
+  <script type="module" src="/scripts/main.js?v=24"></script>
 </body>
 </html>

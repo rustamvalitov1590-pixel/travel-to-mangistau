@@ -1,17 +1,14 @@
 /* ==========================================================================
    Travel to Mangistau — Shared Expedition Widgets
-   1. Open Group Departures Calendar (Home + /tours)
-   2. Mangystau Weather by Month + Interactive Desert Packing Checklist (/faq)
-   3. Live Aktau Local Time (UTC+5) + Real-Time Mangystau Weather (Open-Meteo)
+   1. Mangystau Weather by Month + Interactive Desert Packing Checklist (/faq)
+   2. Live Aktau Local Time (UTC+5) + Real-Time Mangystau Weather (Open-Meteo)
    ========================================================================== */
 
 import {
-  WHATSAPP_NUMBER,
-  GROUP_DEPARTURES,
   MANGYSTAU_CLIMATE_MONTHS,
   MANGYSTAU_SEASONS,
   PACKING_CHECKLIST,
-} from './data.js?v=23';
+} from './data.js?v=24';
 
 function esc(s) {
   return String(s)
@@ -22,88 +19,7 @@ function esc(s) {
 }
 
 /* ==========================================================================
-   1. OPEN GROUP DEPARTURES (Home & /tours)
-   ========================================================================== */
-export function initGroupDepartures() {
-  const root = document.getElementById('group-departures-root');
-  if (!root || root.dataset.init === '1') return;
-  root.dataset.init = '1';
-
-  const compact = root.dataset.compact === 'true';
-  let activeSeason = 'all';
-
-  const render = () => {
-    const filtered = GROUP_DEPARTURES.filter(
-      (d) => activeSeason === 'all' || d.season === activeSeason
-    );
-    const list = compact && activeSeason === 'all' ? filtered.slice(0, 4) : filtered;
-
-    const cardsHtml = list
-      .map((dep) => {
-        const msg = encodeURIComponent(
-          `Hi Eduard! I'd like to join the open group departure: ${dep.route} (${dep.dates}, $${dep.price}/person). Are seats still available?`
-        );
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-        const badgeCls = dep.urgent ? 'dep-seat dep-seat--urgent' : 'dep-seat';
-        return `
-          <article class="dep-card">
-            <div class="dep-card__top">
-              <span class="dep-card__date">${esc(dep.dates)}</span>
-              <span class="${badgeCls}">${esc(dep.status)}</span>
-            </div>
-            <h3 class="dep-card__title"><a href="${esc(dep.href)}">${esc(dep.route)}</a></h3>
-            <p class="dep-card__highlights">${esc(dep.highlights)}</p>
-            <div class="dep-card__foot">
-              <div class="dep-card__price">
-                <strong>$${dep.price.toLocaleString('en-US')}</strong>
-                <span>/ person · Group 4×4</span>
-              </div>
-              <div class="dep-card__actions">
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary dep-btn">Join Group</a>
-                <a href="${esc(dep.href)}" class="dep-link">Itinerary →</a>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    root.innerHTML = `
-      <div class="dep-controls">
-        <div class="filter-bar" role="group" aria-label="Filter group departures by season">
-          <button type="button" class="filter-btn" data-dep-season="all" aria-pressed="${activeSeason === 'all'}">All 2027 Dates</button>
-          <button type="button" class="filter-btn" data-dep-season="spring" aria-pressed="${activeSeason === 'spring'}">Spring (Apr–May)</button>
-          <button type="button" class="filter-btn" data-dep-season="summer" aria-pressed="${activeSeason === 'summer'}">Summer (Jun–Aug)</button>
-          <button type="button" class="filter-btn" data-dep-season="autumn" aria-pressed="${activeSeason === 'autumn'}">Autumn (Sep–Oct)</button>
-        </div>
-        <button type="button" class="btn btn--outline-light dep-custom-btn" data-open-planner data-preset-tier="group">
-          Request Your Own Date
-        </button>
-      </div>
-      <div class="dep-grid">${cardsHtml}</div>
-      <p class="dep-note">
-        Traveling solo or as a couple? Join an open 4×4 seat above, or message Eduard to open a new group departure on your dates. Private 4×4 tours depart any day of the year.
-      </p>
-    `;
-
-    root.querySelectorAll('[data-dep-season]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeSeason = btn.getAttribute('data-dep-season') || 'all';
-        render();
-      });
-    });
-
-    // Wire dynamically injected planner button to existing #expedition-dialog if present
-    root.querySelector('[data-open-planner]')?.addEventListener('click', () => {
-      document.querySelector('header [data-open-planner]')?.click();
-    });
-  };
-
-  render();
-}
-
-/* ==========================================================================
-   2. SEASON WEATHER GUIDE + INTERACTIVE DESERT PACKING CHECKLIST (/faq)
+   1. SEASON WEATHER GUIDE + INTERACTIVE DESERT PACKING CHECKLIST (/faq)
    ========================================================================== */
 export function initSeasonAndPacking() {
   const root = document.getElementById('season-packing-root');

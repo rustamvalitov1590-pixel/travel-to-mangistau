@@ -14,7 +14,7 @@ import {
   initReviewsShowcase,
   initReviewModal,
 } from './reviews-ui.js?v=12';
-import { initGroupDepartures, initAktauLiveBar } from './expedition-widgets.js?v=23';
+import { initAktauLiveBar } from './expedition-widgets.js?v=24';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -421,26 +421,79 @@ function initHeroVideo() {
 
   if (!video || !toggleBtn) return;
 
-  let paused = REDUCED_MOTION;
+  // Enforce every attribute mobile Safari/Chrome require for muted inline autoplay
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
 
-  const sync = () => {
-    if (paused) {
-      video.pause();
-      if (pauseIcon) pauseIcon.hidden = true;
-      if (playIcon) playIcon.hidden = false;
-      toggleBtn.setAttribute('aria-label', 'Play background video');
-    } else {
-      video.play().catch(() => {});
-      if (pauseIcon) pauseIcon.hidden = false;
-      if (playIcon) playIcon.hidden = true;
-      toggleBtn.setAttribute('aria-label', 'Pause background video');
+  let userPaused = REDUCED_MOTION;
+
+  const updateIcons = (isPlaying) => {
+    if (pauseIcon) pauseIcon.hidden = !isPlaying;
+    if (playIcon) playIcon.hidden = isPlaying;
+    toggleBtn.setAttribute('aria-label', isPlaying ? 'Pause background video' : 'Play background video');
+  };
+
+  const tryPlay = () => {
+    if (userPaused) return;
+    video.muted = true;
+    const p = video.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => updateIcons(true)).catch(() => {
+        updateIcons(false);
+      });
     }
   };
 
-  sync();
-  toggleBtn.addEventListener('click', () => {
-    paused = !paused;
-    sync();
+  const cleanupTouchFallback = () => {
+    window.removeEventListener('touchstart', kickOnFirstTouch);
+    window.removeEventListener('touchend', kickOnFirstTouch);
+    window.removeEventListener('pointerdown', kickOnFirstTouch);
+  };
+
+  video.addEventListener('playing', () => {
+    updateIcons(true);
+    cleanupTouchFallback();
+  });
+  video.addEventListener('pause', () => updateIcons(false));
+  video.addEventListener('loadedmetadata', tryPlay);
+  video.addEventListener('loadeddata', tryPlay);
+  video.addEventListener('canplay', tryPlay);
+
+  if (userPaused) {
+    video.pause();
+    updateIcons(false);
+  } else {
+    tryPlay();
+  }
+
+  // Fallback for iOS Low Power Mode: first tap/scroll gesture starts playback seamlessly
+  function kickOnFirstTouch() {
+    if (!userPaused && video.paused) tryPlay();
+  }
+  if (!userPaused) {
+    window.addEventListener('touchstart', kickOnFirstTouch, { passive: true });
+    window.addEventListener('touchend', kickOnFirstTouch, { passive: true });
+    window.addEventListener('pointerdown', kickOnFirstTouch, { passive: true });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !userPaused && video.paused) tryPlay();
+  });
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (video.paused) {
+      userPaused = false;
+      tryPlay();
+    } else {
+      userPaused = true;
+      video.pause();
+      updateIcons(false);
+    }
   });
 }
 
@@ -574,7 +627,6 @@ initReviewsShowcase({ batchSize: 6 });
 initReviewModal();
 initHeroVideo();
 initRouteFilters();
-initGroupDepartures();
 initAktauLiveBar();
 initMobileNav();
 initVideoLightbox();

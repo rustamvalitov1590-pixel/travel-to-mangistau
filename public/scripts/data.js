@@ -323,90 +323,6 @@ export const STATIC_REVIEWS = [
   ];
 
 /* ==========================================================================
-   Upcoming Open Group 4x4 Departures (Single Source of Truth — Easy to Edit)
-   ========================================================================== */
-export const GROUP_DEPARTURES = [
-  {
-    id: '2027-04-09-4d',
-    season: 'spring',
-    dates: 'Apr 9 – Apr 12, 2027',
-    days: 4,
-    route: '4-Day Intensive Tour',
-    href: '/tours/4-day',
-    highlights: 'Torysh · Sherkala · Tuzbair · Bozzhyra · Kyzylkup',
-    price: 645,
-    seatsLeft: 2,
-    status: '2 seats left',
-    urgent: true,
-  },
-  {
-    id: '2027-04-23-5d',
-    season: 'spring',
-    dates: 'Apr 23 – Apr 27, 2027',
-    days: 5,
-    route: '5-Day Wild Side Tour',
-    href: '/tours/5-day',
-    highlights: 'Zhigylgan · Kapamsay · Sherkala · Tuzbair · Bozzhyra · Senek',
-    price: 810,
-    seatsLeft: 3,
-    status: '3 seats left',
-    urgent: false,
-  },
-  {
-    id: '2027-05-08-3d',
-    season: 'spring',
-    dates: 'May 8 – May 10, 2027',
-    days: 3,
-    route: '3-Day Desert Tour',
-    href: '/tours/3-day',
-    highlights: 'Valley of Balls · Ayrakty · Kyzylkup · Bokty · Bozzhyra Fangs',
-    price: 480,
-    seatsLeft: 2,
-    status: '2 seats left',
-    urgent: true,
-  },
-  {
-    id: '2027-06-04-6d',
-    season: 'summer',
-    dates: 'Jun 4 – Jun 9, 2027',
-    days: 6,
-    route: '6-Day Adventure Tour',
-    href: '/tours/6-day',
-    highlights: 'Caspian Cliffs · Shakpak Ata · Tuzbair · Bozzhyra · Karagiye',
-    price: 980,
-    seatsLeft: 4,
-    status: 'Open · 4 seats',
-    urgent: false,
-  },
-  {
-    id: '2027-09-17-4d',
-    season: 'autumn',
-    dates: 'Sep 17 – Sep 20, 2027',
-    days: 4,
-    route: '4-Day Intensive Tour',
-    href: '/tours/4-day',
-    highlights: 'Sherkala · Ayrakty · Tuzbair Salt Flats · Bozzhyra Fangs',
-    price: 645,
-    seatsLeft: 3,
-    status: '3 seats left',
-    urgent: false,
-  },
-  {
-    id: '2027-10-08-8d',
-    season: 'autumn',
-    dates: 'Oct 8 – Oct 15, 2027',
-    days: 8,
-    route: '8-Day Hidden Gem Expedition',
-    href: '/tours/8-day',
-    highlights: 'Full Grand Loop: Karynzharyk · Beket Ata · Bozzhyra · Tuzbair · Zhigylgan',
-    price: 1350,
-    seatsLeft: 2,
-    status: '2 seats left',
-    urgent: true,
-  },
-];
-
-/* ==========================================================================
    Mangystau Climate by Month & Desert Packing Checklist (/faq#season-packing)
    ========================================================================== */
 export const MANGYSTAU_CLIMATE_MONTHS = [
@@ -444,7 +360,7 @@ export const MANGYSTAU_SEASONS = [
     desc: 'We start early for sunrise viewpoints, ride in air-conditioned Land Cruisers, take shaded lunches under our 2.4m awning, and camp under Milky Way skies.',
   },
   {
-    name: 'Shoulder & Winter (Nov – Mar)',
+    name: 'Winter (Nov – Mar)',
     badge: 'Private Custom Only',
     temps: '-4–12°C day · -6–4°C night',
     desc: 'Zero crowds and surreal frosted chalk cliffs — ideal for photographers and adventurers with warm thermal layers and heated camp gear.',
@@ -480,7 +396,7 @@ export const PACKING_CHECKLIST = [
     ],
   },
   {
-    category: 'Gear & Camp Comfort',
+    category: 'Camp Gear',
     items: [
       { id: 'headlamp', text: 'Compact headlamp or small flashlight for starry desert camp nights' },
       { id: 'powerbank', text: 'Phone cable & power bank (220V & USB charging is inside our Prado)' },

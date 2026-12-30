@@ -68,7 +68,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.15rem;
       align-items: stretch;
-      overflow: visible;
+      overflow: hidden;
       margin-inline: 0;
       padding-inline: 0;
       padding-bottom: 0;
@@ -76,14 +76,22 @@
 
     .video-story {
       flex: initial;
-      height: 100%;
+      width: 100%;
+      min-width: 0;
       aspect-ratio: 16 / 10;
     }
 
     .video-story--featured {
       grid-column: span 2;
       aspect-ratio: auto;
-      min-height: 18.5rem;
+      height: 100%;
+      min-height: 19rem;
+    }
+
+    .video-reel > .video-story:nth-child(2) {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 19rem;
     }
   }
 

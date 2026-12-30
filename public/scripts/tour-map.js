@@ -25,7 +25,7 @@ const LANDMARK_GEO = {
     name: 'Aktau — Caspian Gateway',
     lat: 43.6532,
     lng: 51.1575,
-    img: '/assets/images/tour-1-day.webp',
+    img: '/assets/images/tour-1-day.webp?v=2',
     desc: 'Coastal expedition base on the Caspian Sea — start and finish point for all 4×4 routes.',
     isBase: true,
   },
@@ -50,7 +50,7 @@ const LANDMARK_GEO = {
     name: 'Senek (Tuyesu) Sand Dunes',
     lat: 43.3765,
     lng: 53.3685,
-    img: '/assets/images/tour-6-day.webp',
+    img: '/assets/images/tour-6-day.webp?v=2',
     desc: 'Golden wind-sculpted barchan dunes stretching across the arid steppe near Senek village.',
   },
   shopan_ata: {
@@ -74,7 +74,7 @@ const LANDMARK_GEO = {
     name: 'Onere Desert Oasis',
     lat: 43.3625,
     lng: 54.016,
-    img: '/assets/images/landmark-onere.webp',
+    img: '/assets/images/landmark-onere.webp?v=2',
     desc: 'Unexpected freshwater spring and reed oasis hidden deep in the arid Ustyurt wilderness.',
   },
   karynzharyk: {
@@ -90,7 +90,7 @@ const LANDMARK_GEO = {
     name: 'Bolyoyik Underground Cave',
     lat: 42.852,
     lng: 53.578,
-    img: '/assets/images/landmark-bolyoyik.webp',
+    img: '/assets/images/landmark-bolyoyik.webp?v=2',
     desc: 'Deep karst cavern hiding a cool subterranean turquoise lake beneath the Mangystau plateau.',
   },
   bozzhyra_ridge: {
@@ -122,7 +122,7 @@ const LANDMARK_GEO = {
     name: 'Bozzhyra — Beneath the Fangs',
     lat: 43.407,
     lng: 54.084,
-    img: '/assets/images/tour-8-day.webp',
+    img: '/assets/images/tour-8-day.webp?v=2',
     desc: '4×4 descent onto the white limestone valley floor directly underneath the towering Fangs cliffs.',
   },
   bokty: {
@@ -146,7 +146,7 @@ const LANDMARK_GEO = {
     name: 'Baysary Mountain',
     lat: 43.778,
     lng: 53.685,
-    img: '/assets/images/tour-2-day.webp',
+    img: '/assets/images/tour-2-day.webp?v=2',
     desc: 'Serene chalk plateau and dramatic desert walls far off standard tourist tracks.',
   },
   tuzbair_salt: {
@@ -178,7 +178,7 @@ const LANDMARK_GEO = {
     name: 'Ybykty Sai — Lace Canyon',
     lat: 43.9175,
     lng: 52.345,
-    img: '/assets/images/landmark-ybykty.webp',
+    img: '/assets/images/landmark-ybykty.webp?v=2',
     desc: 'Narrow wind-sculpted limestone gorge whose honeycomb walls glow amber in afternoon sunlight.',
   },
   karaman_ata: {
@@ -194,12 +194,12 @@ const LANDMARK_GEO = {
     name: 'Kogez Ethno-Village & Yurt Camp',
     lat: 44.236,
     lng: 51.976,
-    img: '/assets/images/tour-5-day.webp',
+    img: '/assets/images/tour-5-day.webp?v=2',
     desc: 'Traditional Kazakh yurt camp nestled beneath the Karatau hills near Mount Sherkala.',
   },
   ayrakty: {
     id: 'ayrakty',
-    name: 'Ayrakty — Valley of Castles',
+    name: 'Airakty — Valley of Castles',
     lat: 44.274,
     lng: 52.1045,
     img: '/assets/images/landmark-airakty.webp',
@@ -218,7 +218,7 @@ const LANDMARK_GEO = {
     name: 'Kok-Kala — Jurassic Clays',
     lat: 44.2525,
     lng: 51.908,
-    img: '/assets/images/landmark-kok-kala.webp',
+    img: '/assets/images/landmark-kok-kala.webp?v=2',
     desc: 'Colorful Jurassic clay canyons and white chalk labyrinths preserving ancient seabed strata.',
   },
   torysh: {
@@ -226,7 +226,7 @@ const LANDMARK_GEO = {
     name: 'Torysh — Valley of Balls',
     lat: 44.3075,
     lng: 51.592,
-    img: '/assets/images/landmark-torysh.webp',
+    img: '/assets/images/landmark-torysh.webp?v=2',
     desc: 'Thousands of giant spherical stone concretions scattered mysteriously across the open steppe.',
   },
   shakpak_ata: {
@@ -255,7 +255,7 @@ const LANDMARK_GEO = {
   },
   kenty_baba: {
     id: 'kenty_baba',
-    name: 'Kenty-Baba Ancient Necropolis',
+    name: 'Kenti Baba Ancient Necropolis',
     lat: 44.432,
     lng: 50.951,
     img: '/assets/images/landmark-kenti-baba.webp',
@@ -263,7 +263,7 @@ const LANDMARK_GEO = {
   },
   zhigylgan: {
     id: 'zhigylgan',
-    name: 'Zhigylgan — The Fallen Land',
+    name: 'Zhygylgan — The Fallen Land',
     lat: 44.588,
     lng: 50.822,
     img: '/assets/images/landmark-zhygylgan.webp',
@@ -326,7 +326,7 @@ const CATALOG_OVERVIEW_TOURS = [
     days: 3,
     label: '3-Day Desert',
     href: '/tours/3-day',
-    tagline: 'Most popular loop: Torysh, Sherkala, Ayrakty, Kyzylkup, Bokty & Bozzhyra Fangs.',
+    tagline: 'Most popular loop: Torysh, Sherkala, Airakty, Kyzylkup, Bokty & Bozzhyra Fangs.',
     stops: ['aktau', 'torysh', 'kok_kala', 'sherkala', 'ayrakty', 'karaman_ata', 'ybykty', 'kyzylkup', 'bokty', 'bozzhyra_mars', 'bozzhyra_ridge', 'bozzhyra_fangs_upper', 'aktau'],
   },
   {
@@ -340,7 +340,7 @@ const CATALOG_OVERVIEW_TOURS = [
     days: 5,
     label: '5-Day Wild Side',
     href: '/tours/5-day',
-    tagline: 'Two epic 5-day routes covering coastal Zhigylgan/Kapamsay or Beket Ata & Kogez yurts.',
+    tagline: 'Two epic 5-day routes covering coastal Zhygylgan/Kapamsay or Beket Ata & Kogez yurts.',
     stops: ['aktau', 'zhigylgan', 'kenty_baba', 'sultan_epe', 'kapamsay', 'shakpak_ata', 'torysh', 'kok_kala', 'sherkala', 'ayrakty', 'tuzbair_salt', 'shopan_ata', 'kyzylkup', 'bokty', 'bozzhyra_ridge', 'senek', 'karagiye', 'aktau'],
   },
   {

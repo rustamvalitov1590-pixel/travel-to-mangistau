@@ -8,7 +8,7 @@ import {
   MANGYSTAU_CLIMATE_MONTHS,
   MANGYSTAU_SEASONS,
   PACKING_CHECKLIST,
-} from './data.js?v=24';
+} from './data.js?v=25';
 
 function esc(s) {
   return String(s)

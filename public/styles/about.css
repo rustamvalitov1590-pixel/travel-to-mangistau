@@ -94,4 +94,59 @@
     line-height: 1.5;
     color: var(--ink-light);
   }
+
+  /* Real Desert Camp & 4x4 Photo Showcase */
+  .camp-gallery {
+    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 52rem) {
+    .camp-gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .camp-shot {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface-basalt);
+    border: 1px solid var(--line-dark);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .camp-shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 42%;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .camp-shot__cap {
+    padding: 1.05rem 1.2rem 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .camp-shot__cap strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .camp-shot__cap span {
+    font-size: 0.88rem;
+    line-height: 1.52;
+    color: var(--ink-light-muted);
+  }
 }

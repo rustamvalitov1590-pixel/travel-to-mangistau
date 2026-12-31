@@ -3,7 +3,7 @@
    Accessible 4-tab switcher with URL hash sync + 1-tap IBAN/SWIFT copy
    ========================================================================== */
 
-import { initTripPlanner } from './planner.js?v=17';
+import { initTripPlanner } from './planner.js?v=19';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -3,7 +3,7 @@
    Category filters, 3-photo card switcher, photo lightbox, custom route trigger
    ========================================================================== */
 
-import { initTripPlanner } from './planner.js?v=15';
+import { initTripPlanner } from './planner.js?v=19';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

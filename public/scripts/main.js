@@ -7,14 +7,14 @@ import {
   TOUR_PRICING,
   LANDMARKS,
 } from './data.js?v=25';
-import { initTripPlanner } from './planner.js?v=12';
+import { initTripPlanner } from './planner.js?v=19';
 import {
   initVideoLightbox,
   renderVideoStories,
   initReviewsShowcase,
   initReviewModal,
-} from './reviews-ui.js?v=12';
-import { initAktauLiveBar } from './expedition-widgets.js?v=25';
+} from './reviews-ui.js?v=26';
+import { initAktauLiveBar } from './expedition-widgets.js?v=26';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

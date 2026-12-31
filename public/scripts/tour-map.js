@@ -25,7 +25,7 @@ const LANDMARK_GEO = {
     name: 'Aktau — Caspian Gateway',
     lat: 43.6532,
     lng: 51.1575,
-    img: '/assets/images/tour-1-day.webp?v=2',
+    img: null,
     desc: 'Coastal expedition base on the Caspian Sea — start and finish point for all 4×4 routes.',
     isBase: true,
   },
@@ -42,7 +42,7 @@ const LANDMARK_GEO = {
     name: 'Zhanaozen',
     lat: 43.3412,
     lng: 52.8619,
-    img: '/assets/images/camp-panorama.webp',
+    img: null,
     desc: 'Steppe oasis town en route back from Ustyurt — traditional Kazakh lunch stop and fuel waypoint.',
   },
   senek: {
@@ -50,7 +50,7 @@ const LANDMARK_GEO = {
     name: 'Senek (Tuyesu) Sand Dunes',
     lat: 43.3765,
     lng: 53.3685,
-    img: '/assets/images/tour-6-day.webp?v=2',
+    img: null,
     desc: 'Golden wind-sculpted barchan dunes stretching across the arid steppe near Senek village.',
   },
   shopan_ata: {
@@ -58,7 +58,7 @@ const LANDMARK_GEO = {
     name: 'Shopan Ata Underground Mosque',
     lat: 43.5419,
     lng: 53.4083,
-    img: '/assets/images/landmark-beket-ata.webp',
+    img: null,
     desc: 'Ancient 10th–13th century rock-carved Sufi sanctuary surrounded by a vast historical necropolis.',
   },
   beket_ata: {
@@ -130,7 +130,7 @@ const LANDMARK_GEO = {
     name: 'Mount Bokty',
     lat: 43.5758,
     lng: 53.835,
-    img: '/assets/images/tour-4-day.webp',
+    img: null,
     desc: 'Iconic layered mesa mountain depicted on Kazakhstan’s 1,000-tenge banknote.',
   },
   kyzylkup: {
@@ -146,7 +146,7 @@ const LANDMARK_GEO = {
     name: 'Baysary Mountain',
     lat: 43.778,
     lng: 53.685,
-    img: '/assets/images/tour-2-day.webp?v=2',
+    img: null,
     desc: 'Serene chalk plateau and dramatic desert walls far off standard tourist tracks.',
   },
   tuzbair_salt: {
@@ -194,7 +194,7 @@ const LANDMARK_GEO = {
     name: 'Kogez Ethno-Village & Yurt Camp',
     lat: 44.236,
     lng: 51.976,
-    img: '/assets/images/tour-5-day.webp?v=2',
+    img: null,
     desc: 'Traditional Kazakh yurt camp nestled beneath the Karatau hills near Mount Sherkala.',
   },
   ayrakty: {
@@ -242,7 +242,7 @@ const LANDMARK_GEO = {
     name: 'Kapamsay Chalk Canyon',
     lat: 44.4875,
     lng: 51.0785,
-    img: '/assets/images/landmark-tamshaly.webp',
+    img: null,
     desc: 'Bright white chalk gorge opening into shaded limestone amphitheaters and ancient flint deposits.',
   },
   sultan_epe: {
@@ -250,7 +250,7 @@ const LANDMARK_GEO = {
     name: 'Sultan Epe Underground Mosque',
     lat: 44.4555,
     lng: 50.9585,
-    img: '/assets/images/landmark-kenti-baba.webp',
+    img: null,
     desc: 'Sacred sanctuary and cool freshwater well dedicated to the patron saint of Caspian sailors.',
   },
   kenty_baba: {
@@ -564,12 +564,20 @@ function buildPopupHtml(stop, stepNum, totalStops) {
   const badge = stop.isBase
     ? stop.customLabel || 'Aktau · Start & Finish'
     : `${stop.dayLabel} · Stop ${stepNum} of ${totalStops}`;
-  return `
-    <div class="map-popup">
+  const hasImg = Boolean(stop.img);
+  const headerHtml = hasImg
+    ? `
       <div class="map-popup__media">
-        <img src="${escapeHtml(stop.img)}" alt="${escapeHtml(stop.name)}" loading="lazy" width="320" height="160" />
+        <img src="${escapeHtml(stop.img)}" alt="${escapeHtml(stop.name)}" loading="lazy" width="320" height="180" />
         <span class="map-popup__badge">${escapeHtml(badge)}</span>
-      </div>
+      </div>`
+    : `
+      <div class="map-popup__head-plain">
+        <span class="map-popup__badge-inline">${escapeHtml(badge)}</span>
+      </div>`;
+  return `
+    <div class="map-popup${hasImg ? '' : ' map-popup--no-media'}">
+      ${headerHtml}
       <div class="map-popup__body">
         <h4 class="map-popup__title">${escapeHtml(stop.name)}</h4>
         <p class="map-popup__desc">${escapeHtml(stop.desc)}</p>
@@ -811,11 +819,12 @@ export function initTourRouteMap() {
     currentMarkers.forEach((m, i) => {
       m.marker.setIcon(createPinIcon(L, m.pinLabel, m.color, m.stop.isBase, i === idx));
       m.marker.setZIndexOffset(i === idx ? 1000 : m.stop.isBase ? 500 : 100 + i);
+      m.marker.closeTooltip();
     });
 
     const isSm = window.innerWidth < 768;
     const targetZoom = Math.max(map.getZoom(), 9);
-    const yShift = isSm ? 128 : 88;
+    const yShift = isSm ? 148 : 96;
     const projected = map.project([item.stop.lat, item.stop.lng], targetZoom);
     const shifted = map.unproject([projected.x, projected.y - yShift], targetZoom);
     map.setView(shifted, targetZoom, { animate: true, duration: 0.42 });
@@ -834,11 +843,11 @@ export function initTourRouteMap() {
   const getPopupOpts = () => {
     const isSm = window.innerWidth < 768;
     return {
-      maxWidth: isSm ? 220 : 268,
+      maxWidth: isSm ? 232 : 268,
       className: 'expedition-leaflet-popup',
       autoPan: true,
-      autoPanPaddingTopLeft: isSm ? [12, 104] : [20, 76],
-      autoPanPaddingBottomRight: isSm ? [44, 114] : [62, 108],
+      autoPanPaddingTopLeft: isSm ? [12, 110] : [20, 76],
+      autoPanPaddingBottomRight: isSm ? [44, 108] : [62, 108],
     };
   };
 

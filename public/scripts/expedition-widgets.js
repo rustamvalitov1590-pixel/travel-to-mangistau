@@ -190,16 +190,17 @@ export function initAktauLiveBar() {
     }
   };
 
-  let weatherStr = '';
+  let tempStr = '';
+  let condStr = '';
 
   const paint = () => {
     const t = formatAktauTime();
     nodes.forEach((el) => {
       el.innerHTML = `
         <span class="live-dot" aria-hidden="true"></span>
-        <span>Aktau, Mangystau</span>
+        <span>Aktau<span class="live-region">, Mangystau</span></span>
         <strong>${t} UTC+5</strong>
-        ${weatherStr ? `<span class="live-sep" aria-hidden="true">·</span><strong>${esc(weatherStr)}</strong>` : ''}
+        ${tempStr ? `<span class="live-sep" aria-hidden="true">·</span><strong>${esc(tempStr)}<span class="live-cond"> ${esc(condStr)}</span></strong>` : ''}
       `;
     });
   };
@@ -208,11 +209,12 @@ export function initAktauLiveBar() {
   setInterval(paint, 30000);
 
   // Fetch free Open-Meteo real-time Aktau weather (zero API keys, 20-min sessionStorage cache)
-  const CACHE_KEY = 'mangistau_weather_v1';
+  const CACHE_KEY = 'mangistau_weather_v2';
   try {
     const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-    if (cached && Date.now() - cached.ts < 20 * 60 * 1000 && cached.text) {
-      weatherStr = cached.text;
+    if (cached && Date.now() - cached.ts < 20 * 60 * 1000 && cached.temp) {
+      tempStr = cached.temp;
+      condStr = cached.cond || '';
       paint();
       return;
     }
@@ -226,10 +228,10 @@ export function initAktauLiveBar() {
       const cur = data?.current;
       if (!cur || typeof cur.temperature_2m !== 'number') return;
       const temp = Math.round(cur.temperature_2m);
-      const cond = weatherLabelFromCode(cur.weather_code);
-      weatherStr = `${temp > 0 ? '+' : ''}${temp}°C ${cond}`;
+      tempStr = `${temp > 0 ? '+' : ''}${temp}°C`;
+      condStr = weatherLabelFromCode(cur.weather_code);
       try {
-        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), text: weatherStr }));
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), temp: tempStr, cond: condStr }));
       } catch {}
       paint();
     })

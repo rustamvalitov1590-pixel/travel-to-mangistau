@@ -5,7 +5,7 @@
    - Seasonal Guard: Open March–November, closed Winter (Dec–Feb) due to cold & winds
    ========================================================================== */
 
-import { WHATSAPP_NUMBER, TOUR_PRICING } from './data.js?v=12';
+import { WHATSAPP_NUMBER, TOUR_PRICING } from './data.js?v=25';
 
 const MIN_TRAVELERS = 1;
 const MAX_TRAVELERS = 16;
@@ -89,6 +89,9 @@ export function initTripPlanner() {
   const estimateEl = document.getElementById('planner-estimate');
   const estimateSubEl = document.getElementById('planner-estimate-sub');
   const emailBtn = document.getElementById('planner-email-btn');
+  const consentInput = document.getElementById('planner-consent');
+  const consentWrap = document.getElementById('planner-consent-wrap');
+  const consentError = document.getElementById('planner-consent-error');
   const tierBtns = document.querySelectorAll('[data-tier-choice]');
 
   // Stepper elements
@@ -363,6 +366,28 @@ export function initTripPlanner() {
     );
   };
 
+  const clearConsentError = () => {
+    consentWrap?.classList.remove('is-invalid');
+    if (consentError) consentError.hidden = true;
+  };
+
+  const validateConsent = () => {
+    if (!consentInput) return true;
+    if (consentInput.checked) {
+      clearConsentError();
+      return true;
+    }
+    consentWrap?.classList.add('is-invalid');
+    if (consentError) consentError.hidden = false;
+    consentInput.focus();
+    consentWrap?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return false;
+  };
+
+  consentInput?.addEventListener('change', () => {
+    if (consentInput.checked) clearConsentError();
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!validateDate()) {
@@ -370,6 +395,7 @@ export function initTripPlanner() {
       dateAlertEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       return;
     }
+    if (!validateConsent()) return;
     window.open(
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`,
       '_blank',
@@ -383,6 +409,7 @@ export function initTripPlanner() {
       dateAlertEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       return;
     }
+    if (!validateConsent()) return;
     const subject = encodeURIComponent(
       `Mangystau 4x4 Expedition Inquiry — ${daysSelect.value === 'custom' ? 'Custom Route' : `${daysSelect.value}-Day`}`
     );
@@ -399,6 +426,7 @@ export function initTripPlanner() {
     syncControls();
     updateEstimate();
     validateDate();
+    clearConsentError();
     const mobileNav = document.getElementById('mobile-nav-dialog');
     if (mobileNav?.open) mobileNav.close();
     dialog.showModal();

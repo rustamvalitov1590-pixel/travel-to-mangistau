@@ -52,8 +52,8 @@
   />
 
   <link rel="stylesheet" href="/styles/tokens.css?v=12" />
-  <link rel="stylesheet" href="/styles/main.css?v=21" />
-  <link rel="stylesheet" href="/styles/tours.css?v=27" />
+  <link rel="stylesheet" href="/styles/main.css?v=22" />
+  <link rel="stylesheet" href="/styles/tours.css?v=28" />
   <link rel="stylesheet" href="/styles/reviews.css?v=19" />
   <script defer src="/scripts/analytics.js?v=12"></script>
 
@@ -890,6 +890,14 @@
         <strong id="planner-estimate" class="estimate-box__price">$617 / person</strong>
       </div>
 
+      <p class="form-disclaimer">Price estimates are for informational purposes only and do not constitute a binding public offer. Final availability and total price are confirmed directly by Eduard.</p>
+
+      <label class="form-consent" id="planner-consent-wrap">
+        <input type="checkbox" id="planner-consent" name="consent" required />
+        <span>I agree to the processing of my personal data under the <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy &amp; Booking Terms</a>.</span>
+      </label>
+      <p id="planner-consent-error" class="form-consent__error" role="alert" hidden>Please confirm your consent to the Privacy Policy before sending.</p>
+
       <div class="sheet-actions">
         <button type="submit" class="btn btn--primary">Send via WhatsApp</button>
         <button type="button" id="planner-email-btn" class="btn btn--glass">Send via Email</button>
@@ -965,6 +973,11 @@
           <label for="rev-text">Your Story *</label>
           <textarea id="rev-text" name="review" required placeholder="Tell future travelers about the canyons, the camp, and riding with Eduard..."></textarea>
         </div>
+
+        <label class="form-consent">
+          <input type="checkbox" id="rev-modal-consent" name="consent" required />
+          <span>I consent to publishing my name and review on traveltomangistau.kz and agree to the <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+        </label>
 
         <button type="submit" id="review-submit-btn" class="btn btn--primary">Publish Review</button>
         <button type="button" id="cancel-review-dialog" class="sheet-cancel">Close</button>
@@ -1076,6 +1089,6 @@
     </div>
   </div>
 
-  <script type="module" src="/scripts/main.js?v=25"></script>
+  <script type="module" src="/scripts/main.js?v=26"></script>
 </body>
 </html>

@@ -2,13 +2,13 @@
    Travel to Mangistau — Dedicated /reviews Page Controller
    ========================================================================== */
 
-import { initTripPlanner } from './planner.js?v=12';
+import { initTripPlanner } from './planner.js?v=19';
 import {
   initVideoLightbox,
   renderVideoStories,
   initReviewsShowcase,
   bindReviewForm,
-} from './reviews-ui.js?v=12';
+} from './reviews-ui.js?v=26';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

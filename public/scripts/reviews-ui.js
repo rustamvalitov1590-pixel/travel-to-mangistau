@@ -9,7 +9,7 @@ import {
   REVIEWS_SUBMIT_WEBHOOK,
   VIDEO_REVIEWS,
   STATIC_REVIEWS,
-} from './data.js?v=12';
+} from './data.js?v=25';
 
 export function escapeHtml(str) {
   return String(str ?? '')

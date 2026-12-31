@@ -2,7 +2,7 @@
    Travel to Mangistau — Dedicated /reviews Page Controller
    ========================================================================== */
 
-import { initTripPlanner } from './planner.js?v=19';
+import { initTripPlanner } from './planner.js?v=20';
 import {
   initVideoLightbox,
   renderVideoStories,

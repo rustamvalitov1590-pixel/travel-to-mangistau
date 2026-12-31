@@ -171,12 +171,12 @@
 
   .section-head--row {
     max-width: none;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: end;
     gap: 1.5rem 2rem;
   }
 
-  @media (min-width: 56rem) {
+  @media (min-width: 64rem) {
     .section-head--row {
       grid-template-columns: minmax(0, 1.3fr) auto;
     }
@@ -308,11 +308,13 @@
     transform: translateX(4px);
   }
 
-  /* Filter Pills (Shared by Terrain & Routes) */
+  /* Filter Pills (Shared by Terrain, Routes, Attractions & FAQ) */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .filter-btn {
@@ -327,6 +329,7 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
 
@@ -339,6 +342,49 @@
     background: var(--accent-orange);
     border-color: var(--accent-orange);
     color: #ffffff;
+  }
+
+  @media (max-width: 63.99rem) {
+    .filter-bar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      gap: 0.45rem;
+      width: 100%;
+      padding-block: 0.1rem;
+      padding-inline-end: 0.75rem;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-bar.is-scroll-right:not(.is-scroll-left) {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent 100%);
+      mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent 100%);
+    }
+
+    .filter-bar.is-scroll-left:not(.is-scroll-right) {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 1.85rem);
+      mask-image: linear-gradient(to right, transparent 0%, #000 1.85rem);
+    }
+
+    .filter-bar.is-scroll-left.is-scroll-right {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 1.85rem, #000 calc(100% - 2.5rem), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 1.85rem, #000 calc(100% - 2.5rem), transparent 100%);
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      min-height: 2.3rem;
+      padding: 0.38rem 0.92rem;
+      font-size: 0.75rem;
+      scroll-snap-align: start;
+    }
   }
 
   /* ========================================================================

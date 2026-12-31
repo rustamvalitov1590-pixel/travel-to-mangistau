@@ -7,7 +7,7 @@ import {
   TOUR_PRICING,
   LANDMARKS,
 } from './data.js?v=25';
-import { initTripPlanner } from './planner.js?v=19';
+import { initTripPlanner } from './planner.js?v=20';
 import {
   initVideoLightbox,
   renderVideoStories,

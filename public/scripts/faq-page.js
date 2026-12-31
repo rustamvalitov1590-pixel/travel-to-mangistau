@@ -2,7 +2,7 @@
    Travel to Mangistau — /faq Interactive Search & Category Filter Controller
    ========================================================================== */
 
-import { initTripPlanner } from './planner.js?v=19';
+import { initTripPlanner } from './planner.js?v=20';
 import { initSeasonAndPacking, initAktauLiveBar } from './expedition-widgets.js?v=26';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

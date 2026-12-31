@@ -2,7 +2,7 @@
    Travel to Mangistau — /about Page Controller (Global UX & Live Aktau Bar)
    ========================================================================== */
 
-import { initTripPlanner } from './planner.js?v=19';
+import { initTripPlanner } from './planner.js?v=20';
 import { initAktauLiveBar } from './expedition-widgets.js?v=26';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

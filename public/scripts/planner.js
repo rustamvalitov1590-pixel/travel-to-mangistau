@@ -72,7 +72,46 @@ function getSeasonGuidance(month) {
   return 'Shoulder season (Mar / Nov) — quiet trails & fresh steppe air; bring a warm jacket.';
 }
 
+function initScrollableTabRails() {
+  const rails = document.querySelectorAll('.filter-bar, .legal-tabs-bar');
+  if (!rails.length) return;
+
+  const updateRailFades = (rail) => {
+    const maxScroll = rail.scrollWidth - rail.clientWidth;
+    if (maxScroll <= 3) {
+      rail.classList.remove('is-scroll-left', 'is-scroll-right');
+      return;
+    }
+    rail.classList.toggle('is-scroll-left', rail.scrollLeft > 4);
+    rail.classList.toggle('is-scroll-right', rail.scrollLeft < maxScroll - 4);
+  };
+
+  rails.forEach((rail) => {
+    if (rail.dataset.railInit === '1') return;
+    rail.dataset.railInit = '1';
+
+    rail.addEventListener('scroll', () => updateRailFades(rail), { passive: true });
+    rail.addEventListener('click', (event) => {
+      const btn = event.target.closest?.('.filter-btn, .legal-tab');
+      if (!btn || rail.scrollWidth <= rail.clientWidth + 3) return;
+      const railRect = rail.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const targetLeft =
+        rail.scrollLeft + (btnRect.left - railRect.left) - (railRect.width - btnRect.width) / 2;
+      rail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    });
+
+    updateRailFades(rail);
+  });
+
+  const refreshAll = () => rails.forEach(updateRailFades);
+  window.addEventListener('resize', refreshAll, { passive: true });
+  requestAnimationFrame(refreshAll);
+  document.fonts?.ready?.then(refreshAll).catch(() => {});
+}
+
 export function initTripPlanner() {
+  initScrollableTabRails();
   const dialog = document.getElementById('expedition-dialog');
   const closeBtn = document.getElementById('close-planner-dialog');
   const cancelBtn = document.getElementById('cancel-planner-dialog');
